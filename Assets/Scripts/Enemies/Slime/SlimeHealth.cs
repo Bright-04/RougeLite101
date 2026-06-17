@@ -3,7 +3,7 @@ using System.Collections;
 using RougeLite.Combat.Damage;
 
 [RequireComponent(typeof(EnemyDeathNotifier))]
-public class SlimeHealth : MonoBehaviour, IDamageable
+public class SlimeHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
 {
     [SerializeField] private float expReward = 3;
     [SerializeField] private int goldReward = 25;
@@ -31,6 +31,21 @@ public class SlimeHealth : MonoBehaviour, IDamageable
         currentHealth = startingHealth;
         
         // Initialize healthbar
+        if (healthBar != null)
+        {
+            healthBar.Initialize(transform, startingHealth);
+        }
+    }
+
+    public void InitializeDda(DdaRuntimeModifiers modifiers)
+    {
+        if (modifiers == null) return;
+        
+        startingHealth = Mathf.Max(startingHealth, 150); // Enforce minimum base health
+        startingHealth = Mathf.RoundToInt(startingHealth * modifiers.HealthMultiplier);
+        startingHealth = Mathf.Max(1, startingHealth);
+        currentHealth = startingHealth;
+
         if (healthBar != null)
         {
             healthBar.Initialize(transform, startingHealth);

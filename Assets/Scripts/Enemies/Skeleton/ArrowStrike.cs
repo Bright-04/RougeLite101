@@ -15,7 +15,9 @@ public class ArrowStrike : MonoBehaviour
 
         if (player != null)
         {
-            player.TakeDamage(damage);
+            float multiplier = DdaTelemetryService.Instance != null ? DdaTelemetryService.Instance.currentModifiers.DamageMultiplier : 1f;
+            float actualDamage = Mathf.Max(damage, 25f) * multiplier;
+            player.TakeDamage(actualDamage);
             hasDamaged = true;
             
         }

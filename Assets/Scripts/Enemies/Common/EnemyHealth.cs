@@ -6,7 +6,7 @@ using System.Collections;
 /// Handles damage, hit reactions (flash + knockback), and death animation.
 /// </summary>
 [RequireComponent(typeof(EnemyDeathNotifier))]
-public class EnemyHealth : MonoBehaviour
+public class EnemyHealth : MonoBehaviour, IDdaAdaptiveEnemy
 {
     [Header("Health Settings")]
     [SerializeField] private int startingHealth = 10;
@@ -23,6 +23,7 @@ public class EnemyHealth : MonoBehaviour
     private EnemyDeathNotifier notifier;
     private EnemyDeathAnimation deathAnimation;
     private bool dead;
+    private bool isDdaApplied;
 
     private void Awake()
     {
@@ -34,14 +35,34 @@ public class EnemyHealth : MonoBehaviour
 
     private void Start()
     {
+        if (!isDdaApplied)
+        {
+            currentHealth = startingHealth;
+            
+            // Initialize healthbar if present
+            if (healthBar != null)
+            {
+                healthBar.Initialize(transform, startingHealth);
+            }
+        }
+    }
+
+    public void InitializeDda(DdaRuntimeModifiers modifiers)
+    {
+        if (isDdaApplied || modifiers == null) return;
+        isDdaApplied = true;
+
+        startingHealth = Mathf.Max(startingHealth, 150); // Enforce higher base health
+        startingHealth = Mathf.RoundToInt(startingHealth * modifiers.HealthMultiplier);
+        startingHealth = Mathf.Max(1, startingHealth);
         currentHealth = startingHealth;
-        
-        // Initialize healthbar if present
+
         if (healthBar != null)
         {
             healthBar.Initialize(transform, startingHealth);
         }
     }
+
 
     public void TakeDamage(int damage)
     {

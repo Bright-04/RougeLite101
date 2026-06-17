@@ -32,7 +32,9 @@ public class SkeletonProjectile : MonoBehaviour
 
             if (damageable != null)
             {
-                damageable.TakeDamage(damage);
+                float multiplier = DdaTelemetryService.Instance != null ? DdaTelemetryService.Instance.currentModifiers.DamageMultiplier : 1f;
+                float actualDamage = Mathf.Max(damage, 25f) * multiplier;
+                damageable.TakeDamage((int)actualDamage);
             }
 
             Destroy(gameObject);

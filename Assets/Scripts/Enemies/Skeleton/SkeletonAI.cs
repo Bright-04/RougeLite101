@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class SkeletonAI : MonoBehaviour
+public class SkeletonAI : MonoBehaviour, IDdaAdaptiveEnemy
 {
     private enum State
     {
@@ -31,6 +31,12 @@ public class SkeletonAI : MonoBehaviour
     private Vector2 moveDirection;
     private bool playerDetected;
     private State currentState;
+    private float baseMoveSpeed;
+    private bool isDdaApplied;
+    private float baseIdleTime;
+    private float baseWalkTime;
+    private float baseDetectRange;
+    private float currentSpeedMultiplier = 1f;
 
     public bool IsAttacking => currentState == State.Attack;
 
@@ -45,12 +51,31 @@ public class SkeletonAI : MonoBehaviour
             bowAnimator = bow.GetComponent<Animator>();
             Debug.Log("Bố mày gay" +  bowAnimator);
         }
+
+        baseMoveSpeed = moveSpeed;
+        baseIdleTime = idleTime;
+        baseWalkTime = walkTime;
+        baseDetectRange = detectRange;
     }
 
     private void Start()
     {
         player = PlayerMovement.Instance.transform;
         StartCoroutine(AIRoutine());
+    }
+
+    public void InitializeDda(DdaRuntimeModifiers modifiers)
+    {
+        if (isDdaApplied || modifiers == null) return;
+        isDdaApplied = true;
+
+        currentSpeedMultiplier = modifiers.SpeedMultiplier;
+        moveSpeed = baseMoveSpeed * currentSpeedMultiplier;
+        idleTime = baseIdleTime / currentSpeedMultiplier;
+        walkTime = baseWalkTime / currentSpeedMultiplier;
+        detectRange = baseDetectRange * currentSpeedMultiplier;
+
+        Debug.Log($"[DDA] SkeletonAI speed={moveSpeed:F2} detect={detectRange:F2} cooldownMult={currentSpeedMultiplier:F2}", this);
     }
 
     private void Update()
@@ -111,7 +136,7 @@ public class SkeletonAI : MonoBehaviour
 
                 attackBehaviour.FinishAttackAnimation();
 
-                yield return new WaitForSeconds(attackBehaviour.AttackCooldown);
+                yield return new WaitForSeconds(attackBehaviour.AttackCooldown / currentSpeedMultiplier);
             }
         }
     }

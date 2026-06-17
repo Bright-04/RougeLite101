@@ -41,11 +41,11 @@ public sealed class DdaScoreCalculator
     }
 
     [Header("Weights")]
-    [SerializeField] private float hpWeight = 0.25f;
-    [SerializeField] private float damageTakenWeight = 0.30f;
-    [SerializeField] private float hitsTakenWeight = 0.25f;
-    [SerializeField] private float clearTimeWeight = 0.15f;
-    [SerializeField] private float killWeight = 0.05f;
+    [SerializeField] private float hpWeight = 0.35f;
+    [SerializeField] private float damageTakenWeight = 0.40f;
+    [SerializeField] private float hitsTakenWeight = 0.20f;
+    [SerializeField] private float clearTimeWeight = 0.04f;
+    [SerializeField] private float killWeight = 0.01f;
 
     [Header("Clear Time Benchmarks")]
     [SerializeField] private float normalRoomFastClearSeconds = 20f;
@@ -74,8 +74,9 @@ public sealed class DdaScoreCalculator
 
         float maxHp = Mathf.Max(1f, sample.playerMaxHp);
         float hpRatio = Mathf.Clamp01(sample.playerHpEnd / maxHp);
-        float damageTakenScore = 1f - Mathf.Clamp01(sample.damageTaken / maxHp);
-        float hitsTakenScore = CalculateHitsTakenScore(sample.hitsTaken, sample.isBossRoom);
+        // Amplified penalties: taking 12.5% of max HP or getting hit a few times drops score to near zero
+        float damageTakenScore = 1f - Mathf.Clamp01((sample.damageTaken * 8.0f) / maxHp);
+        float hitsTakenScore = 1f - Mathf.Clamp01((sample.hitsTaken * 4.0f) / (sample.isBossRoom ? bossRoomExpectedHitsTaken : normalRoomExpectedHitsTaken));
         float clearTimeScore = CalculateClearTimeScore(sample.clearTime, sample.isBossRoom);
         float killScore = CalculateKillScore(sample.enemiesKilled, sample.isBossRoom);
 

@@ -1263,7 +1263,9 @@ public class SlimeAI : MonoBehaviour, IDdaAdaptiveEnemy
 
         hasAppliedAttackDamage = true;
         attackHitCount++;
-        playerStats.TakeDamage(attackDamage);
+        float multiplier = DdaTelemetryService.Instance != null ? DdaTelemetryService.Instance.currentModifiers.DamageMultiplier : 1f;
+        float actualDamage = Mathf.Max(attackDamage, 25f) * multiplier;
+        playerStats.TakeDamage(actualDamage);
 
         if (playerTransform.TryGetComponent(out Knockback playerKnockback))
         {
@@ -1311,31 +1313,25 @@ public class SlimeAI : MonoBehaviour, IDdaAdaptiveEnemy
         EnterDead();
     }
 
-    public void ApplyDdaProfile(DdaDifficultyProfile profile)
+    public void InitializeDda(DdaRuntimeModifiers modifiers)
     {
         if (!ddaRuntimeValuesInitialized)
         {
             InitializeDdaRuntimeValues();
         }
 
-        if (profile == null)
-        {
-            profile = DdaDifficultyProfile.Balanced();
-        }
+        if (modifiers == null) return;
 
-        currentChaseSpeedMultiplier = baseChaseSpeedMultiplier * DdaDifficultyProfile.ClampChaseSpeed(profile.chaseSpeedMultiplier);
-        currentAttackCooldown = baseAttackCooldown * DdaDifficultyProfile.ClampAttackCooldown(profile.attackCooldownMultiplier);
-        currentAttackRecoverDuration = baseAttackRecoverDuration * DdaDifficultyProfile.ClampRecoveryTime(profile.recoveryTimeMultiplier);
-        currentDetectionRange = baseDetectionRange * DdaDifficultyProfile.ClampDetectionRange(profile.detectionRangeMultiplier);
+        currentChaseSpeedMultiplier = baseChaseSpeedMultiplier * modifiers.SpeedMultiplier;
+        currentAttackCooldown = baseAttackCooldown / modifiers.SpeedMultiplier;
+        currentAttackRecoverDuration = baseAttackRecoverDuration / modifiers.SpeedMultiplier;
+        currentDetectionRange = baseDetectionRange * modifiers.SpeedMultiplier;
 
         Debug.Log(
-            $"[DDA] SlimeAI {name} profile={profile.profileName} " +
-            $"chase={baseChaseSpeedMultiplier:0.##}->{currentChaseSpeedMultiplier:0.##} " +
-            $"cooldown={baseAttackCooldown:0.##}->{currentAttackCooldown:0.##} " +
-            $"recovery={baseAttackRecoverDuration:0.##}->{currentAttackRecoverDuration:0.##} " +
-            $"detection={baseDetectionRange:0.##}->{currentDetectionRange:0.##}",
+            $"[DDA] SlimeAI {name} chase={baseChaseSpeedMultiplier:0.##}->{currentChaseSpeedMultiplier:0.##} cooldown={baseAttackCooldown:0.##}->{currentAttackCooldown:0.##} detection={baseDetectionRange:0.##}->{currentDetectionRange:0.##}",
             this);
     }
+
 
     private void InitializeDdaRuntimeValues()
     {

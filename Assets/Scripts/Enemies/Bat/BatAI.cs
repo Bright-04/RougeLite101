@@ -32,11 +32,13 @@ public class BatAI : MonoBehaviour, IDdaAdaptiveEnemy
     [SerializeField] private GameObject fireballProjectilePrefab;
     [SerializeField] private Transform firePoint;
 
+#pragma warning disable 0414
     [Header("Legacy Charge Tuning")]
     [SerializeField] private float prepareTime = 0.6f;
     [SerializeField] private float chargeSpeed = 12f;
     [SerializeField] private float chargeDuration = 0.5f;
     [SerializeField] private float cooldownTime = 1.0f;
+#pragma warning restore 0414
 
     [Header("Visual Effects")]
     [SerializeField] private float prepareFlashSpeed = 10f;
@@ -354,32 +356,25 @@ public class BatAI : MonoBehaviour, IDdaAdaptiveEnemy
         currentProjectileDamage = baseProjectileDamage;
     }
 
-    public void ApplyDdaProfile(DdaDifficultyProfile profile)
+    public void InitializeDda(DdaRuntimeModifiers modifiers)
     {
-        if (profile == null)
-        {
-            profile = DdaDifficultyProfile.Balanced();
-        }
+        if (modifiers == null) return;
 
-        currentDetectionRange = baseDetectionRange * DdaDifficultyProfile.ClampDetectionRange(profile.detectionRangeMultiplier);
-        currentPreferredAttackRange = basePreferredAttackRange * DdaDifficultyProfile.ClampDetectionRange(profile.detectionRangeMultiplier);
+        currentDetectionRange = baseDetectionRange * modifiers.SpeedMultiplier;
+        currentPreferredAttackRange = basePreferredAttackRange;
         currentMinimumDistanceFromPlayer = baseMinimumDistanceFromPlayer;
-        currentRepositionSpeed = baseRepositionSpeed * DdaDifficultyProfile.ClampChaseSpeed(profile.chaseSpeedMultiplier);
-        currentShootCooldown = baseShootCooldown * DdaDifficultyProfile.ClampAttackCooldown(profile.attackCooldownMultiplier);
-        currentAimWindupTime = baseAimWindupTime;
-        currentPostShotRecoveryTime = basePostShotRecoveryTime * DdaDifficultyProfile.ClampRecoveryTime(profile.recoveryTimeMultiplier);
-        currentProjectileSpeed = baseProjectileSpeed;
-        currentProjectileDamage = baseProjectileDamage * DdaDifficultyProfile.ClampDamage(profile.damageMultiplier);
+        currentRepositionSpeed = baseRepositionSpeed * modifiers.SpeedMultiplier;
+        currentAimWindupTime = baseAimWindupTime / modifiers.SpeedMultiplier;
+        currentPostShotRecoveryTime = basePostShotRecoveryTime / modifiers.SpeedMultiplier;
+        currentProjectileSpeed = baseProjectileSpeed * modifiers.SpeedMultiplier;
+        currentProjectileDamage = baseProjectileDamage * modifiers.DamageMultiplier;
+        currentShootCooldown = baseShootCooldown / modifiers.SpeedMultiplier;
 
         Debug.Log(
-            $"[DDA] BatAI profile={profile.profileName} " +
-            $"detection={baseDetectionRange:0.##}->{currentDetectionRange:0.##} " +
-            $"reposition={baseRepositionSpeed:0.##}->{currentRepositionSpeed:0.##} " +
-            $"shootCooldown={baseShootCooldown:0.##}->{currentShootCooldown:0.##} " +
-            $"recovery={basePostShotRecoveryTime:0.##}->{currentPostShotRecoveryTime:0.##} " +
-            $"projectileDamage={baseProjectileDamage:0.##}->{currentProjectileDamage:0.##}",
+            $"[DDA] BatAI speed={currentRepositionSpeed:0.##} cooldown={currentShootCooldown:0.##} projDamage={currentProjectileDamage:0.##} projSpeed={currentProjectileSpeed:0.##}",
             this);
     }
+
 
     private void OnDisable()
     {

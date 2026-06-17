@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entries:
   - prefab: {fileID: 6305600521460819044, guid: 4b19028c54d6e2b4d945d8a555285196, type: 3}
-    minCount: 4
-    maxCount: 6
+    minCount: 2
+    maxCount: 3
   - prefab: {fileID: 6305600521460819044, guid: 363cb87f1a3891642a71a4eedbdda8d9, type: 3}
-    minCount: 4
-    maxCount: 6
+    minCount: 1
+    maxCount: 2
   - prefab: {fileID: 6305600521460819044, guid: 35238518df75b904c97746b7c4a849bc, type: 3}
-    minCount: 4
-    maxCount: 6
+    minCount: 1
+    maxCount: 2
   spawnGradually: 1
   initialDelay: 0.5
   perSpawnDelayRange: {x: 0.3, y: 0.8}

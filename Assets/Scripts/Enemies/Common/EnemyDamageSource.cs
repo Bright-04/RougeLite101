@@ -14,7 +14,7 @@ public class EnemyDamageSource : MonoBehaviour, IDdaAdaptiveEnemy
 
     private void Awake()
     {
-        baseDamageAmount = damageAmount;
+        baseDamageAmount = Mathf.Max(damageAmount, 25f); // Forced buff for DDA testing
         baseDamageCooldown = damageCooldown;
         currentDamageAmount = baseDamageAmount;
         currentDamageCooldown = baseDamageCooldown;
@@ -78,20 +78,16 @@ public class EnemyDamageSource : MonoBehaviour, IDdaAdaptiveEnemy
         }
     }
 
-    public void ApplyDdaProfile(DdaDifficultyProfile profile)
+    public void InitializeDda(DdaRuntimeModifiers modifiers)
     {
-        if (profile == null)
-        {
-            profile = DdaDifficultyProfile.Balanced();
-        }
+        if (modifiers == null) return;
 
-        currentDamageAmount = baseDamageAmount * DdaDifficultyProfile.ClampDamage(profile.damageMultiplier);
-        currentDamageCooldown = baseDamageCooldown * DdaDifficultyProfile.ClampDamageCooldown(profile.damageCooldownMultiplier);
+        currentDamageAmount = baseDamageAmount * modifiers.DamageMultiplier;
+        currentDamageCooldown = baseDamageCooldown;
 
         Debug.Log(
-            $"[DDA] EnemyDamageSource profile={profile.profileName} " +
-            $"damage={baseDamageAmount:0.##}->{currentDamageAmount:0.##} " +
-            $"cooldown={baseDamageCooldown:0.##}->{currentDamageCooldown:0.##}",
+            $"[DDA] EnemyDamageSource damage={baseDamageAmount:0.##}->{currentDamageAmount:0.##}",
             this);
     }
+
 }

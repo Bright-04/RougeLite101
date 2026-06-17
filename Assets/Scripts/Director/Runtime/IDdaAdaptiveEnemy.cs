@@ -5,5 +5,6 @@
 /// </summary>
 public interface IDdaAdaptiveEnemy
 {
-    void ApplyDdaProfile(DdaDifficultyProfile profile);
+    void InitializeDda(DdaRuntimeModifiers modifiers);
 }
+

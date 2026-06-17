@@ -142,15 +142,12 @@ public class PlayerStats : MonoBehaviour
 
     public float GetRegenHP()
     {
-        if((hpRegen + buffHpRegen) <= 0){
-            return 1;
-        }
-        return hpRegen + buffHpRegen;
+        return 0f; // Disabled per user request for DDA correctness
     }
 
     public float GetNoBuffRegenHP()
     {
-        return hpRegen;
+        return 0f; // Disabled per user request for DDA correctness
     }
 
     public float GetMaxMana()
@@ -514,11 +511,10 @@ public class PlayerStats : MonoBehaviour
 
         if (damageTimer > 0)
         {
-            Debug.Log("Damage blocked by cooldown");
             return;
         }
 
-        float reducedDamage = Mathf.Max(0, damage - GetDefense());
+        float reducedDamage = damage > 0f ? Mathf.Max(1f, damage - GetDefense()) : 0f;
         currentHP -= reducedDamage;
 
         if (reducedDamage > 0f)
@@ -584,6 +580,7 @@ public class PlayerStats : MonoBehaviour
     public void ResetStatsOnRespawn()
     {
         Debug.Log("RESET STATS CALLED");
+        DdaTelemetryService.Instance?.ResetTelemetry();
         isDead = false;
         //reset buffs
         ResetAllBuffs();

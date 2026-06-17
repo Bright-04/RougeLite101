@@ -63,12 +63,12 @@ public sealed class DdaDifficultyProfile
     {
         return new DdaDifficultyProfile(
             DdaProfileType.Assist,
-            0.90f,
-            1.25f,
-            1.20f,
-            0.90f,
-            0.95f,
-            1.20f,
+            0.60f,
+            1.50f,
+            1.50f,
+            0.70f,
+            0.50f,
+            1.50f,
             reason,
             sourceScore);
     }
@@ -91,50 +91,51 @@ public sealed class DdaDifficultyProfile
     {
         return new DdaDifficultyProfile(
             DdaProfileType.Challenge,
-            1.08f,
-            0.85f,
-            0.85f,
-            1.15f,
-            1.05f,
-            0.90f,
+            1.50f,
+            0.50f,
+            0.50f,
+            1.50f,
+            1.50f,
+            0.50f,
             reason,
             sourceScore);
     }
 
     public static float ClampMultiplier(float value)
     {
-        return Mathf.Clamp(value, MinMultiplier, MaxMultiplier);
+        return Mathf.Clamp(value, 0.40f, 1.60f);
     }
 
     public static float ClampChaseSpeed(float value)
     {
-        return Mathf.Clamp(ClampMultiplier(value), 0.90f, 1.12f);
+        return Mathf.Clamp(ClampMultiplier(value), 0.50f, 1.50f);
     }
 
     public static float ClampAttackCooldown(float value)
     {
-        return Mathf.Clamp(ClampMultiplier(value), 0.85f, 1.25f);
+        return Mathf.Clamp(ClampMultiplier(value), 0.50f, 1.50f);
     }
 
     public static float ClampRecoveryTime(float value)
     {
-        return Mathf.Clamp(ClampMultiplier(value), 0.85f, 1.25f);
+        return Mathf.Clamp(ClampMultiplier(value), 0.50f, 1.50f);
     }
 
     public static float ClampDetectionRange(float value)
     {
-        return Mathf.Clamp(ClampMultiplier(value), 0.90f, 1.15f);
+        return Mathf.Clamp(ClampMultiplier(value), 0.50f, 1.50f);
     }
 
     public static float ClampDamage(float value)
     {
-        return Mathf.Clamp(ClampMultiplier(value), 0.95f, 1.05f);
+        return Mathf.Clamp(ClampMultiplier(value), 0.50f, 1.50f);
     }
 
     public static float ClampDamageCooldown(float value)
     {
-        return Mathf.Clamp(ClampMultiplier(value), 0.90f, 1.20f);
+        return Mathf.Clamp(ClampMultiplier(value), 0.50f, 1.50f);
     }
+
 
     public DdaDifficultyProfile ClampedCopy()
     {
