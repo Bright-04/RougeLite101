@@ -57,6 +57,9 @@ public class DungeonManager : MonoBehaviour
         _rng = new System.Random(finalSeed);
         Debug.Log($"DungeonManager using seed: {finalSeed}");
 
+        // A new run starts here. Resetting now, not on death, keeps the history exportable after a loss.
+        DdaTelemetryService.Instance?.ResetTelemetry();
+
         GenerateFloor();
     }
 

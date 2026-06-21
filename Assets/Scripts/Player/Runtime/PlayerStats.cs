@@ -537,7 +537,7 @@ public class PlayerStats : MonoBehaviour
     private void Die()
     {
         Debug.Log("Player is dead");
-        ResetStatsOnRespawn();
+        currentHP = 0f;
         isDead = true;
         if (inventoryController != null)
         {
@@ -568,24 +568,21 @@ public class PlayerStats : MonoBehaviour
         var player = GameObject.FindGameObjectWithTag("Player");
         if (player)
         {
-            ResetTransientState(player);
-
-            ResetStatsOnRespawn();
+            RestoreForHub();
             player.transform.position = new Vector3(0f, 9f, 0f);
 
             SceneManager.LoadScene(fallbackHubSceneName);
         }
     }
 
-    public void ResetStatsOnRespawn()
+    /// <summary>
+    /// Makes the player ready for a new run. Every way back to the hub must call this.
+    /// </summary>
+    public void RestoreForHub()
     {
-        Debug.Log("RESET STATS CALLED");
-        DdaTelemetryService.Instance?.ResetTelemetry();
         isDead = false;
-        //reset buffs
-        ResetAllBuffs();
-        equipmentManager?.ReapplyWeaponBuffs();
-        armorController?.ReapplyArmorBuffs();
+        ResetTransientState();
+        RebuildAllBuffs();
 
         currentHP = GetMaxHP();
         currentMana = GetMaxMana();

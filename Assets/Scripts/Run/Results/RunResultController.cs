@@ -207,7 +207,7 @@ public class RunResultController : MonoBehaviour
             PlayerStats playerStats = player.GetComponent<PlayerStats>();
             if (playerStats != null)
             {
-                playerStats.RebuildAllBuffs();
+                playerStats.RestoreForHub();
             }
         }
         Debug.Log("return to hub");

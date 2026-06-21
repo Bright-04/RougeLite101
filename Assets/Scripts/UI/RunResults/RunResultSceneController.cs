@@ -76,7 +76,7 @@ public class RunResultSceneController : MonoBehaviour
         PlayerStats playerStats = player.GetComponent<PlayerStats>();
         if (playerStats != null)
         {
-            playerStats.RebuildAllBuffs();
+            playerStats.RestoreForHub();
         }
 
         if (logRunResultSummary)
