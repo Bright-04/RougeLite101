@@ -51,13 +51,13 @@ public class BossHealthBar : MonoBehaviour
         bossHealthSlider.maxValue = health;
         bossHealthSlider.value = health;
 
-        UpdateHealthUI(0);
+        SetHealth(health);
         ShowHealthBar();
     }
 
-    public void UpdateHealthUI(float damage)
+    public void SetHealth(float current)
     {
-        currentHealth -= damage;
+        currentHealth = Mathf.Max(0f, current);
         if (bossHealthSlider != null)
         {
             bossHealthSlider.maxValue = maxHealth;

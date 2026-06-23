@@ -8,6 +8,7 @@ public class SlimeKingHealth : MonoBehaviour, IDamageable
     [SerializeField] private string bossName = "Slime King";
     [SerializeField] private float maxHealth = 200f;
     private float currentHealth;
+    public float CurrentHealth => currentHealth;
     [SerializeField] private float expReward = 10;
     [SerializeField] private int goldReward = 100;
 
@@ -46,14 +47,12 @@ public class SlimeKingHealth : MonoBehaviour, IDamageable
     public void TakeDamage(int damage)
     {
         TakeDamageInternal(damage, PlayerMovement.Instance.transform);
-        BossHealthBar.Instance.UpdateHealthUI(damage);
     }
 
     // Optional extended version with damageSource
     public void TakeDamage(float amount, Transform damageSource)
     {
         TakeDamageInternal(amount, damageSource);
-        BossHealthBar.Instance.UpdateHealthUI(amount);
     }
 
     private void TakeDamageInternal(float amount, Transform source)
@@ -65,6 +64,11 @@ public class SlimeKingHealth : MonoBehaviour, IDamageable
             return;
 
         currentHealth -= amount;
+
+        if (BossHealthBar.Instance != null)
+        {
+            BossHealthBar.Instance.SetHealth(currentHealth);
+        }
 
         // effects
         if (flash != null)

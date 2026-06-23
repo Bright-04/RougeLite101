@@ -11,6 +11,7 @@ public class BnnyHealth : MonoBehaviour, IDamageable
     //[SerializeField] private EnemyHealthBar healthBar;
 
     private float currentHealth;
+    public float CurrentHealth => currentHealth;
     private Knockback knockback;
     private Flash flash;
     private EnemyDeathNotifier notifier;
@@ -43,7 +44,7 @@ public class BnnyHealth : MonoBehaviour, IDamageable
 
         if (BossHealthBar.Instance != null)
         {
-            BossHealthBar.Instance.UpdateHealthUI(damage);
+            BossHealthBar.Instance.SetHealth(currentHealth);
         }   
 
         if (knockback)

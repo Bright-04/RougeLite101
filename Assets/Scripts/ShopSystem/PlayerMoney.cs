@@ -48,6 +48,6 @@ public class PlayerMoney : MonoBehaviour
             Debug.LogWarning("PlayerMoney: LoadFromData called with null data.", this);
             return;
         }
-        Gold = data.goldData; 
+        SetGold(data.goldData);
     }
 }
