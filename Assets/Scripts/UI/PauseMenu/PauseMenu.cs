@@ -61,7 +61,8 @@ public class PauseMenu : MonoBehaviour
 
         // Disable gameplay inputs
         InputManager.Instance.EnableUIMap();
-        
+        GamePause.Request(this);
+
         if (logPauseState)
         {
             Debug.Log("Game PAUSED");
@@ -78,6 +79,7 @@ public class PauseMenu : MonoBehaviour
 
         // Enable gameplay inputs
         InputManager.Instance.DisableUIMap();
+        GamePause.Release(this);
 
         if (logPauseState)
         {
@@ -94,6 +96,7 @@ public class PauseMenu : MonoBehaviour
 
         isPaused = false;
         pauseCanvas.SetActive(false);
+        GamePause.Release(this);
     }
 
     public void Quit()
@@ -106,7 +109,7 @@ public class PauseMenu : MonoBehaviour
             GameManager.Instance.CleanupBeforeQuit();
             SceneManager.LoadScene("MainMenu");
         }
-        else if(activeScene.name == "Dungeon")
+        else
         {
             var player = GameObject.FindGameObjectWithTag("Player");
             if (player)
@@ -114,15 +117,6 @@ public class PauseMenu : MonoBehaviour
                 player.transform.position = new Vector3(0f, 9f, 0f);
                 PlayerStats playerStats = player.GetComponent<PlayerStats>();
                 playerStats.RestoreForHub();
-                SceneManager.LoadScene("GameHome");
-            }
-        }
-        else
-        {
-            var player = GameObject.FindGameObjectWithTag("Player");
-            if (player)
-            {
-                player.transform.position = new Vector3(0f, 9f, 0f);
                 SceneManager.LoadScene("GameHome");
             }
         }

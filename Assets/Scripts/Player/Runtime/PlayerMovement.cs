@@ -90,6 +90,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        // Keep the character still, including its aim, while a menu has stopped the game.
+        if (GamePause.IsPaused) return;
+
         // 1. Cập nhật Input ngay lập tức để có hướng mới nhất cho Dash
         PlayerInput();
         UpdateAimDirection();

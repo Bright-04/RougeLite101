@@ -11,7 +11,7 @@ public class RunResultSceneController : MonoBehaviour
 
     private void Start()
     {
-        Time.timeScale = 1f;
+        GamePause.Clear();
         if (logRunResultSummary)
         {
             Debug.Log($"RunResultSceneController: Start with HasResult={RunResultSession.HasResult}, ResultType={RunResultSession.ResultType}, Stars={RunResultSession.Stars}.");
@@ -47,7 +47,7 @@ public class RunResultSceneController : MonoBehaviour
     public void ReturnToHub()
     {
         RunResultSession.Clear();
-        Time.timeScale = 1f;
+        GamePause.Clear();
 
         MovePlayerToHubSpawn();
 

@@ -350,6 +350,7 @@ public class InventoryController : MonoBehaviour
             }
             // Disable gameplay inputs
             InputManager.Instance.EnableUIMap();
+            GamePause.Request(this);
             Debug.Log("OPEN inventory");
         }
     }
@@ -361,6 +362,7 @@ public class InventoryController : MonoBehaviour
             inventoryUI.HideInventory();
             // Enable gameplay inputs
             InputManager.Instance.DisableUIMap();
+            GamePause.Release(this);
             Debug.Log("CLOSE inventory");
         }
     }
