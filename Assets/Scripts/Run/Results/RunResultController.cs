@@ -82,7 +82,7 @@ public class RunResultController : MonoBehaviour
             return true;
         }
 
-        string summary = RunResultRules.BuildSummaryText(RunResultType.Lose, 0, playerStats);
+        string summary = RunResultRules.BuildSummaryText(RunResultType.Lose, 0, playerStats, GetCurrentFloor());
         return TransitionToRunResultScene(RunResultType.Lose, 0, summary, playerStats);
     }
 
@@ -100,7 +100,7 @@ public class RunResultController : MonoBehaviour
         }
 
         int stars = starRatingCalculator.CalculateStars(playerStats);
-        string summary = RunResultRules.BuildSummaryText(RunResultType.Win, stars, playerStats);
+        string summary = RunResultRules.BuildSummaryText(RunResultType.Win, stars, playerStats, GetCurrentFloor());
 
         return TransitionToRunResultScene(RunResultType.Win, stars, summary, playerStats);
     }
@@ -134,9 +134,15 @@ public class RunResultController : MonoBehaviour
         }
 
         int stars = starRatingCalculator.CalculateStars(playerStats);
-        string summary = RunResultRules.BuildSummaryText(RunResultType.Win, stars, playerStats);
+        string summary = RunResultRules.BuildSummaryText(RunResultType.Win, stars, playerStats, GetCurrentFloor());
         Debug.Log($"RunResultController: Completing run from exit portal on floor {dungeonManager.currentFloor}/{dungeonManager.maxFloor} with {stars} stars.", this);
         return TransitionToRunResultScene(RunResultType.Win, stars, summary, playerStats);
+    }
+
+    private static int GetCurrentFloor()
+    {
+        DungeonManager dungeonManager = FindAnyObjectByType<DungeonManager>();
+        return dungeonManager != null ? dungeonManager.currentFloor : 0;
     }
 
     public void OnRestartPressed()
@@ -175,7 +181,7 @@ public class RunResultController : MonoBehaviour
 
         IsRunFinished = true;
         IsResultActive = true;
-        Time.timeScale = 0f;
+        GamePause.Request(this);
 
         PauseMenu pauseMenu = FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
         if (pauseMenu != null)
@@ -196,7 +202,6 @@ public class RunResultController : MonoBehaviour
         // UI reset, scene flow, and persistence orchestration stay here.
         ResetViewState();
         RestoreGameplayState();
-        Time.timeScale = 1f;
         AutoSaveManager.TrySaveActiveSceneState();
         
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -216,10 +221,7 @@ public class RunResultController : MonoBehaviour
 
     private void RestoreGameplayState()
     {
-        if (Time.timeScale != 1f)
-        {
-            Time.timeScale = 1f;
-        }
+        GamePause.Clear();
 
         if (InputManager.Instance != null)
         {

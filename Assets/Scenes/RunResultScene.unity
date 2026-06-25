@@ -375,6 +375,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5307238418132256239, guid: 4ccb16da6e5317d4192c4b2c458ac1f2, type: 3}
     - target: {fileID: 4239021071924465939, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: restartButtonPairedX
+      value: -173
+      objectReference: {fileID: 0}
+    - target: {fileID: 4239021071924465939, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
       propertyPath: usePreparedPanelVisuals
       value: 1
       objectReference: {fileID: 0}
@@ -482,6 +486,18 @@ PrefabInstance:
       propertyPath: pauseCanvas
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6381488067714993132, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 6381488067714993132, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6381488067714993132, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -255
+      objectReference: {fileID: 0}
     - target: {fileID: 6666810616063920238, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -554,6 +570,18 @@ PrefabInstance:
       propertyPath: m_text
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8934650863926193910, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934650863926193910, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8934650863926193910, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5
+      objectReference: {fileID: 0}
     - target: {fileID: 9026903295753111264, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -565,6 +593,30 @@ PrefabInstance:
     - target: {fileID: 9185663451949066389, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
       propertyPath: m_text
       value: Preview Summary
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185663451949066389, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_fontSize
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185663451949066389, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185663451949066389, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185663451949066389, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.24
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185663451949066389, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185663451949066389, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: -7256364541792028779, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
@@ -612,6 +664,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RunResultSceneController
   resultUI: {fileID: 0}
   hubSceneName: GameHome
+  hubSpawnPosition: {x: 0, y: 0, z: 0}
+  logRunResultSummary: 0
 --- !u!1 &1386025622 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4577567580239000170, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}

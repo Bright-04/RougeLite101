@@ -100,20 +100,20 @@ public static class RunResultRules
         return playerStats != null && !playerStats.IsDead && playerStats.GetCurrentHP() > 0f;
     }
 
-    public static string BuildSummaryText(RunResultType resultType, int stars, PlayerStats playerStats)
+    public static string BuildSummaryText(RunResultType resultType, int stars, PlayerStats playerStats, int floor)
     {
+        if (resultType == RunResultType.Lose)
+        {
+            return floor > 0 ? $"Reached floor {floor}" : "Try again from the hub.";
+        }
+
         if (playerStats == null)
         {
-            return resultType == RunResultType.Win ? $"Stars Earned: {stars}" : "Try again from the hub.";
+            return $"Stars Earned: {stars}";
         }
 
         int currentHp = Mathf.Max(0, Mathf.RoundToInt(playerStats.GetCurrentHP()));
         int maxHp = Mathf.Max(1, Mathf.RoundToInt(playerStats.GetMaxHP()));
-
-        if (resultType == RunResultType.Win)
-        {
-            return $"Stars Earned: {stars}\nHP Remaining: {currentHp}/{maxHp}";
-        }
 
         return $"HP Remaining: {currentHp}/{maxHp}";
     }

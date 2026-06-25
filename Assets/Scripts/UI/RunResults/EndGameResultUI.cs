@@ -25,6 +25,10 @@ public class EndGameResultUI : MonoBehaviour
     [SerializeField] private TMP_Text nextButtonText;
     [SerializeField] private Button closeButton;
 
+    [Header("Layout")]
+    [Tooltip("Horizontal position of the restart button when the next button is shown beside it. It is centred when alone.")]
+    [SerializeField] private float restartButtonPairedX = 0f;
+
     public bool IsConfigured =>
         resultRoot != null &&
         winOneStarPanel != null &&
@@ -74,17 +78,17 @@ public class EndGameResultUI : MonoBehaviour
         if (usePreparedPanelVisuals)
         {
             titleText.gameObject.SetActive(false);
-            summaryText.gameObject.SetActive(false);
         }
         else
         {
             titleText.gameObject.SetActive(true);
-            summaryText.gameObject.SetActive(true);
             titleText.text = isWin ? "Victory" : "Defeat";
-            summaryText.text = string.IsNullOrWhiteSpace(summary)
-                ? (isWin ? "The run is complete." : "The run has ended.")
-                : summary;
         }
+
+        summaryText.gameObject.SetActive(true);
+        summaryText.text = string.IsNullOrWhiteSpace(summary)
+            ? (isWin ? "The run is complete." : "The run has ended.")
+            : summary;
 
         if (usePreparedPanelVisuals)
         {
@@ -109,6 +113,7 @@ public class EndGameResultUI : MonoBehaviour
         }
 
         restartButton.gameObject.SetActive(true);
+        PlaceRestartButton(besideNextButton: isWin && showNextButton);
         if (restartButtonText != null)
         {
             restartButtonText.gameObject.SetActive(!usePreparedPanelVisuals);
@@ -137,6 +142,12 @@ public class EndGameResultUI : MonoBehaviour
         }
 
         return true;
+    }
+
+    private void PlaceRestartButton(bool besideNextButton)
+    {
+        RectTransform rect = (RectTransform)restartButton.transform;
+        rect.anchoredPosition = new Vector2(besideNextButton ? restartButtonPairedX : 0f, rect.anchoredPosition.y);
     }
 
     private void SetPanelState(RunResultType resultType, int stars)
