@@ -2227,7 +2227,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: e0a592513e527ca47ba44d5c740b6bed, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -4148,9 +4148,9 @@ RectTransform:
   - {fileID: 1426753690881810323}
   m_Father: {fileID: 656579496017617565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 699, y: -423.3}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -261, y: 116.7}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2649222610833932674
@@ -5452,6 +5452,7 @@ MonoBehaviour:
   nextButton: {fileID: 5663736228374722126}
   nextButtonText: {fileID: 8431346096082702820}
   closeButton: {fileID: 7632671462506160809}
+  restartButtonPairedX: 0
 --- !u!1 &4716469656425197510
 GameObject:
   m_ObjectHideFlags: 0
@@ -8667,7 +8668,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: ec73c536d8351864d96dee4d2b23ca03, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -8972,7 +8973,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 45c895f4dd765c04186fdcd3ad0f4ed9, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -9868,9 +9869,9 @@ RectTransform:
   - {fileID: 26371063421556124}
   m_Father: {fileID: 656579496017617565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -676, y: -376}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 284, y: 164}
   m_SizeDelta: {x: 224, y: 56}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &843830238478448996
