@@ -181,11 +181,16 @@ public class WeaponDefinitionSO : EquipmentDefinitionSO
         EquipmentManager equipmentManager = character.GetComponent<EquipmentManager>();
         if (equipmentManager != null)
         {
+            if (!equipmentManager.EquipWeapon(this))
+            {
+                return false;
+            }
+
             foreach (ModifierData data in modifiersData)
             {
                 data.statModifier.AffectCharacter(character, data.value);
             }
-            return equipmentManager.EquipWeapon(this);          
+            return true;
         }
         return false;
     }

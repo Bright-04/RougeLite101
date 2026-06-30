@@ -31,11 +31,15 @@ public class ArmorDefinitionSO : EquipmentDefinitionSO
             return false;
         }
 
+        if (!armorController.Equip(this))
+        {
+            return false;
+        }
+
         foreach (ModifierData data in modifiersData)
         {
             data.statModifier.AffectCharacter(character, data.value);
         }
-        armorController.Equip(this);
         return true;
     }
 

@@ -248,15 +248,26 @@ public class InventoryController : MonoBehaviour
         IItemAction itemAction = inventoryItem.item as IItemAction;
         if (itemAction != null)
         {
+            // Free the slot first, so a replaced weapon or armor piece can take it when the bag is full.
+            bool isConsumed = inventoryItem.item is IDestroyableItem;
+            if (isConsumed)
+            {
+                CurrentInventoryData.RemoveItem(itemIndex, 1);
+            }
+
             bool actionPerformed = itemAction.PerformAction(gameObject);
             if (!actionPerformed)
             {
+                if (isConsumed)
+                {
+                    CurrentInventoryData.SetItemAt(itemIndex, inventoryItem.item, inventoryItem.quantity);
+                }
                 return;
             }
 
-            if (inventoryItem.item is IDestroyableItem)
+            if (inventoryUI == null)
             {
-                CurrentInventoryData.RemoveItem(itemIndex, 1);
+                return;
             }
 
             //audioSource.PlayOneShot(itemAction.actionSFX);
@@ -376,6 +387,21 @@ public class InventoryController : MonoBehaviour
     {
         isPlayerDead = true;
         dungeonInventoryData.Clear();
+    }
+
+    public void ResetForNewGame()
+    {
+        // The bag assets can contain leftover items from development.
+        dungeonInventoryData.Clear();
+        safeInventoryData.Clear();
+
+        foreach (InventoryItem item in initialItems)
+        {
+            if (!item.IsEmpty)
+            {
+                safeInventoryData.AddItem(item);
+            }
+        }
     }
 
     //========== LOAD SAFE INVENTORY =============

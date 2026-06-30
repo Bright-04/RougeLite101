@@ -27,92 +27,72 @@ public class ArmorController : MonoBehaviour
         }
     }
 
-    public void Equip(ArmorDefinitionSO armour)
+    /// <returns>False when the piece being replaced has no room in the bag. Nothing changes then.</returns>
+    public bool Equip(ArmorDefinitionSO armour)
     {
-        ArmorDefinitionSO removedOldArmour = null;
-
-        switch (armour.ArmorType)
+        ArmorDefinitionSO replaced = GetArmor(armour.ArmorType);
+        if (!TryReturnToBag(replaced))
         {
-            case ArmorType.Helmet:
-                if (Helmet != null)
-                {
-                    removedOldArmour = Helmet;
-                }
-                Helmet = armour;
-                break;
-
-            case ArmorType.Chestplate:
-                if (Chestplate != null)
-                {
-                    removedOldArmour = Chestplate;
-                }
-                Chestplate = armour;
-                break;
-
-            case ArmorType.Leggings:
-                if (Leggings != null)
-                {
-                    removedOldArmour = Leggings;
-                }
-                Leggings = armour;
-                break;
-
-            case ArmorType.Boots:
-                if (Boots != null)
-                {
-                    removedOldArmour = Boots;
-                }
-                Boots = armour;
-                break;
+            return false;
         }
 
-        if (removedOldArmour != null && inventoryController != null)
-        {
-            removedOldArmour.ResetModifierData(gameObject);
-            inventoryController.CurrentInventoryData.AddItem(removedOldArmour, 1);
-        }
-
+        SetArmor(armour.ArmorType, armour);
         OnArmourChanged?.Invoke();
+        return true;
     }
 
-    public void Unequip(ArmorType type)
+    /// <returns>False when the slot is empty or the bag has no room. The armor stays on then.</returns>
+    public bool Unequip(ArmorType type)
     {
-        ArmorDefinitionSO removed = null;
+        ArmorDefinitionSO removed = GetArmor(type);
+        if (removed == null || !TryReturnToBag(removed))
+        {
+            return false;
+        }
 
+        SetArmor(type, null);
+        OnArmourChanged?.Invoke();
+        return true;
+    }
+
+    private bool TryReturnToBag(ArmorDefinitionSO armor)
+    {
+        if (armor == null)
+        {
+            return true;
+        }
+
+        InventorySO bag = inventoryController != null ? inventoryController.CurrentInventoryData : null;
+        if (bag == null || !bag.CanFit(armor, 1))
+        {
+            return false;
+        }
+
+        armor.ResetModifierData(gameObject);
+        bag.AddItem(armor, 1);
+        return true;
+    }
+
+    private ArmorDefinitionSO GetArmor(ArmorType type)
+    {
         switch (type)
         {
-            case ArmorType.Helmet:
-                if (Helmet == null) break;
-                removed = Helmet;
-                Helmet = null;
-                break;
-
-            case ArmorType.Chestplate:
-                if (Chestplate == null) break;
-                removed = Chestplate;
-                Chestplate = null;
-                break;
-
-            case ArmorType.Leggings:
-                if (Leggings == null) break;
-                removed = Leggings;
-                Leggings = null;
-                break;
-
-            case ArmorType.Boots:
-                if (Boots == null) break;
-                removed = Boots;
-                Boots = null;
-                break;
+            case ArmorType.Helmet: return Helmet;
+            case ArmorType.Chestplate: return Chestplate;
+            case ArmorType.Leggings: return Leggings;
+            default: return Boots;
         }
+    }
 
-        if (removed != null && inventoryController != null)
+    private void SetArmor(ArmorType type, ArmorDefinitionSO armor)
+    {
+        switch (type)
         {
-            removed.ResetModifierData(gameObject);
-            inventoryController.CurrentInventoryData.AddItem(removed, 1);
+            case ArmorType.Helmet: Helmet = armor; break;
+            case ArmorType.Chestplate: Chestplate = armor; break;
+            case ArmorType.Leggings: Leggings = armor; break;
+            case ArmorType.Boots: Boots = armor; break;
         }
-
-        OnArmourChanged?.Invoke();
     }
 
     public void LoadArmour(EquipmentSaveData data)

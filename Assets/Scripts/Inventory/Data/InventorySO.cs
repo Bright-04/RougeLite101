@@ -104,6 +104,34 @@ public class InventorySO : ScriptableObject
     public bool IsInventoryFull()
             => inventoryItems.Where(item => item.IsEmpty).Any() == false;
 
+    /// <summary>True when the whole quantity would fit, counting free slots and room left in stacks.</summary>
+    public bool CanFit(ItemSO item, int quantity)
+    {
+        EnsureInitialized();
+
+        int slotCapacity = item.IsStackable ? item.MaxStackSize : 1;
+        int remaining = quantity;
+
+        foreach (InventoryItem slot in inventoryItems)
+        {
+            if (slot.IsEmpty)
+            {
+                remaining -= slotCapacity;
+            }
+            else if (item.IsStackable && slot.item.ID == item.ID)
+            {
+                remaining -= item.MaxStackSize - slot.quantity;
+            }
+
+            if (remaining <= 0)
+            {
+                return true;
+            }
+        }
+
+        return remaining <= 0;
+    }
+
     public Dictionary<int, InventoryItem> GetCurrentInventoryState()
     {
         EnsureInitialized();

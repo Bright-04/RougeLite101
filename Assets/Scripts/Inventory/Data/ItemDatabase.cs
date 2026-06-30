@@ -21,6 +21,11 @@ public class ItemDatabase : ScriptableObject
 
     public ItemSO GetItem(string id)
     {
+        if (string.IsNullOrEmpty(id))
+        {
+            return null;
+        }
+
         if (lookup == null)
         {
             Initialize();
