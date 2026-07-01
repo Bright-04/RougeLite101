@@ -9,7 +9,7 @@ public class ShopManager : MonoBehaviour
     {
         foreach (var shop in shops)
         {
-            ShopSaveData data = SaveSystem.LoadShop(shop.ShopId);
+            ShopSaveData data = SaveSystem.FindShop(shop.ShopId);
 
             if (data != null)
             {
@@ -17,7 +17,7 @@ public class ShopManager : MonoBehaviour
             }
             else
             {
-                shop.Initialize();
+                shop.StartFresh(System.DateTime.UtcNow);
             }
         }
     }
@@ -26,7 +26,7 @@ public class ShopManager : MonoBehaviour
     {
         foreach (var shop in shops)
         {
-            shop.CheckRestock();
+            shop.CheckRestock(System.DateTime.UtcNow);
         }
     }
 
@@ -39,7 +39,9 @@ public class ShopManager : MonoBehaviour
     {
         foreach (var shop in shops)
         {
-            SaveSystem.SaveShop(shop);
+            SaveSystem.StoreShop(shop);
         }
+
+        SaveSystem.Write();
     }
 }

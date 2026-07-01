@@ -88,11 +88,7 @@ public class ShopController : MonoBehaviour
         }
         else if (currentState == ShopState.Sell)
         {
-            var items =inventoryController.CurrentInventoryData.GetNonEmptyItems();
-            for (int i = 0; i < items.Count; i++)
-            {
-                shopUI.UpdateData(i, items[i].item.ItemImage, items[i].quantity);
-            }
+            ShowSellList();
             inventoryController.CurrentInventoryData.OnInventoryUpdated += UpdateInventoryUI;
         }
         
@@ -101,9 +97,16 @@ public class ShopController : MonoBehaviour
     private void UpdateInventoryUI(Dictionary<int, InventoryItem> inventoryState)
     {
         shopUI.ResetAllItems();
-        foreach (var item in inventoryState)
+        ShowSellList();
+    }
+
+    // The sell list shows filled slots only, so its positions differ from bag slot numbers.
+    private void ShowSellList()
+    {
+        var items = inventoryController.CurrentInventoryData.GetNonEmptyItems();
+        for (int i = 0; i < items.Count; i++)
         {
-            shopUI.UpdateData(item.Key, item.Value.item.ItemImage, item.Value.quantity);
+            shopUI.UpdateData(i, items[i].item.ItemImage, items[i].quantity);
         }
     }
 
@@ -187,42 +190,50 @@ public class ShopController : MonoBehaviour
 
     private void BuyItem(int itemIndex, int amount)
     {
-        ShopItem shopItem = CurrentShopData.GetItemAt(itemIndex);
-        if (shopItem.IsEmpty) return;
-        if (!CurrentShopData.CanBuy(itemIndex, amount)) return;
+        PurchaseResult result = ShopTransaction.TryBuy(
+            CurrentShopData, itemIndex, amount, playerMoney, inventoryController.CurrentInventoryData);
 
-        int totalCost = shopItem.item.BuyPrice * amount;
-        if (!playerMoney.SpendGold(totalCost))
+        switch (result)
         {
-            Debug.Log("Not enough gold!");
-            return;
-        }
+            case PurchaseResult.Success:
+                shopUI.ResetSelection(); // reset description
+                SaveTrade();
+                RefreshCurrentView();
+                break;
 
-        shopUI.ResetSelection(); // reset description
-        inventoryController.CurrentInventoryData.AddItem(shopItem.item, amount);
-        CurrentShopData.RemoveStock(itemIndex, amount);
-        SaveSystem.SaveShop(CurrentShopData);
-        RefreshCurrentView();
+            case PurchaseResult.NoRoom:
+                ShowPurchaseProblem(itemIndex, "Not enough room in your bag.");
+                break;
+
+            case PurchaseResult.NotEnoughGold:
+                ShowPurchaseProblem(itemIndex, "Not enough gold.");
+                break;
+        }
+    }
+
+    private void ShowPurchaseProblem(int itemIndex, string message)
+    {
+        ShopItem shopItem = CurrentShopData.GetItemAt(itemIndex);
+        shopUI.UpdateDescription(itemIndex, shopItem.item.Name, $"<b>{message}</b>\n\n{PrepareDescription(shopItem)}");
     }
 
     private void SellItem(int itemIndex, int amount)
     {
-        var items = inventoryController.CurrentInventoryData.GetNonEmptyItemsWithIndex();
-
-        var entry = items[itemIndex];
-
-        int realSlot = entry.slotIndex;
-        InventoryItem invItem = entry.item;
-
-        if (invItem.IsEmpty) return;
-        amount = Mathf.Min(amount, invItem.quantity);
-        int totalGain = invItem.item.SellPrice * amount;
-        playerMoney.AddGold(totalGain);
+        if (!ShopTransaction.TrySell(inventoryController.CurrentInventoryData, itemIndex, amount, playerMoney))
+        {
+            return;
+        }
 
         shopUI.ResetSelection(); // reset description
-        inventoryController.CurrentInventoryData.RemoveItem(realSlot, amount);
+        SaveTrade();
         RefreshCurrentView();
-        Debug.Log($"Sold {invItem.item.Name} x{amount}");
+    }
+
+    // The player and the shop go into the same save, so gold, items and stock always agree.
+    private void SaveTrade()
+    {
+        SaveSystem.StoreShop(CurrentShopData);
+        AutoSaveManager.TrySaveActiveSceneState();
     }
 
     private void RefreshCurrentView()

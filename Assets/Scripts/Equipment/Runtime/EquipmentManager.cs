@@ -43,6 +43,7 @@ public class EquipmentManager : MonoBehaviour
     private SpriteRenderer playerSpriteRenderer;
 
     private bool isUsingLeftHand;
+    private bool hasLoadedWeapons;
     private int currentWeaponSortingOrder = int.MinValue;
 
     public event Action<WeaponSlot, WeaponDefinitionSO> OnWeaponChanged;
@@ -117,13 +118,24 @@ public class EquipmentManager : MonoBehaviour
             swapWeaponAction.performed += OnSwapWeaponPerformed;
         }
 
-        if (mainWeaponDef == null && subWeaponDef == null)
+        // A loaded player who carries no weapons chose that, so don't hand out new ones.
+        if (!hasLoadedWeapons)
         {
-            if (startingMainWeapon != null) EquipIntoSlot(WeaponSlot.Main, startingMainWeapon);
-            if (startingSubWeapon != null) EquipIntoSlot(WeaponSlot.Sub, startingSubWeapon);
+            EquipStartingWeapons();
         }
 
         SetActiveSlot(activeSlot, true);
+    }
+
+    public void EquipStartingWeapons()
+    {
+        if (mainWeaponDef != null || subWeaponDef != null)
+        {
+            return;
+        }
+
+        if (startingMainWeapon != null) EquipIntoSlot(WeaponSlot.Main, startingMainWeapon);
+        if (startingSubWeapon != null) EquipIntoSlot(WeaponSlot.Sub, startingSubWeapon);
     }
 
     private void Update()
@@ -665,6 +677,7 @@ public class EquipmentManager : MonoBehaviour
     //LOAD WEAPON
     public void LoadWeapons(EquipmentSaveData data)
     {
+        hasLoadedWeapons = true;
         ClearLoadedWeapons();
 
         ApplyLoadedWeapon(WeaponSlot.Main, weaponRegistry.GetById(data.mainWeaponId));

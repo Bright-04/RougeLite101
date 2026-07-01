@@ -33,12 +33,11 @@ public class ShopInventorySO : ScriptableObject
     public event Action<Dictionary<int, ShopItem>> OnShopInventoryUpdated;
 
 
-    public void Initialize()
+    /// <summary>Full stock, used when no save exists for this shop.</summary>
+    public void StartFresh(DateTime utcNow)
     {
-        if (nextRestockTime == default)
-        {
-            nextRestockTime = DateTime.UtcNow.AddMinutes(restockMinutes);
-        }
+        ScheduleNextRestock(utcNow);
+        RestockAllItems();
     }
 
     public Dictionary<int, ShopItem> GetCurrentShopInventoryState()
@@ -104,13 +103,25 @@ public class ShopInventorySO : ScriptableObject
 
 
     //RESTOCK LOGIC
-    public void CheckRestock()
+    public void CheckRestock(DateTime utcNow)
     {
-        while (DateTime.UtcNow >= nextRestockTime)
+        if (utcNow >= nextRestockTime)
         {
+            ScheduleNextRestock(utcNow);
             RestockAllItems();
-            nextRestockTime = nextRestockTime.AddMinutes(restockMinutes);
         }
+        else if (nextRestockTime > utcNow.AddMinutes(RestockInterval))
+        {
+            // The system clock was moved back. Don't make the player wait for the old time.
+            ScheduleNextRestock(utcNow);
+        }
+    }
+
+    private int RestockInterval => Mathf.Max(1, restockMinutes);
+
+    private void ScheduleNextRestock(DateTime utcNow)
+    {
+        nextRestockTime = utcNow.AddMinutes(RestockInterval);
     }
 
     public void RestockAllItems()
@@ -153,11 +164,14 @@ public class ShopInventorySO : ScriptableObject
 
         nextRestockTime = new DateTime(data.nextRestockTicks, DateTimeKind.Utc);
 
-        for (int i = 0; i < items.Count && i < data.items.Count; i++)
+        foreach (ShopItem shopItem in items)
         {
-            items[i].CurrentStock = data.items[i].currentStock;
+            if (shopItem == null || shopItem.IsEmpty) continue;
+
+            ShopItemSaveData saved = data.items.Find(entry => entry.itemId == shopItem.item.ItemId);
+            shopItem.CurrentStock = saved != null ? saved.currentStock : shopItem.MaxStock;
         }
-        CheckRestock();
+        CheckRestock(DateTime.UtcNow);
         InformAboutChange();
     }
 

@@ -41,6 +41,11 @@ public class PlayerMoney : MonoBehaviour
     }
 
     // ============ SAVE/LOAD METHODS ============
+    public void ResetForNewGame()
+    {
+        SetGold(startingGold);
+    }
+
     public void LoadFromData(PlayerMoneySaveData data)
     {
         if (data == null)
