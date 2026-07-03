@@ -61,7 +61,8 @@ public class PlayerStats : MonoBehaviour
 
     private bool hasLoadedSave;
 
-    private void Start()
+    // In Awake, because the save manager needs these in its Start.
+    private void Awake()
     {
         if (equipmentManager == null)
         {
@@ -77,7 +78,10 @@ public class PlayerStats : MonoBehaviour
         {
             inventoryController = GetComponent<InventoryController>();
         }
+    }
 
+    private void Start()
+    {
         if (hasLoadedSave) return;
         currentHP = GetMaxHP();
         currentMana = GetMaxMana();
