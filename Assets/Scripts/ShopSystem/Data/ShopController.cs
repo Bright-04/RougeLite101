@@ -76,8 +76,7 @@ public class ShopController : MonoBehaviour
 
     private void PrepareShopData(ShopState currentState)
     {
-        inventoryController.CurrentInventoryData.OnInventoryUpdated -= UpdateInventoryUI;
-        CurrentShopData.OnShopInventoryUpdated -= UpdateShopInventoryUI;
+        StopListening();
         if (currentState == ShopState.Buy)
         {
             foreach (var item in CurrentShopData.GetCurrentShopInventoryState())
@@ -92,6 +91,19 @@ public class ShopController : MonoBehaviour
             inventoryController.CurrentInventoryData.OnInventoryUpdated += UpdateInventoryUI;
         }
         
+    }
+
+    private void StopListening()
+    {
+        if (inventoryController != null)
+        {
+            inventoryController.CurrentInventoryData.OnInventoryUpdated -= UpdateInventoryUI;
+        }
+
+        if (CurrentShopData != null)
+        {
+            CurrentShopData.OnShopInventoryUpdated -= UpdateShopInventoryUI;
+        }
     }
 
     private void UpdateInventoryUI(Dictionary<int, InventoryItem> inventoryState)
@@ -275,6 +287,7 @@ public class ShopController : MonoBehaviour
         if (InputManager.Instance.IsUIActive())
         {
             shopUI.HideShop();
+            StopListening();
             inventoryController = null;
             playerMoney = null;
             // Enable gameplay inputs
