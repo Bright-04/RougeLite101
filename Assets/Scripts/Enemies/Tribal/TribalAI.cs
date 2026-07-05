@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class TribalAI : MonoBehaviour, IDdaAdaptiveEnemy
+public class TribalAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 {
     private enum State
     {

@@ -1,5 +1,4 @@
 using NUnit.Framework;
-using System.Reflection;
 using UnityEngine;
 
 public class HudValueTests
@@ -26,38 +25,5 @@ public class HudValueTests
 
         Assert.AreEqual(3200, money.Gold);
         Assert.AreEqual(3200, notified);
-    }
-
-    // Unity does not call Awake on components added in edit mode.
-    private SlimeKingHealth CreateBoss()
-    {
-        SlimeKingHealth boss = testObject.AddComponent<SlimeKingHealth>();
-        typeof(SlimeKingHealth)
-            .GetMethod("Awake", BindingFlags.NonPublic | BindingFlags.Instance)
-            .Invoke(boss, null);
-        return boss;
-    }
-
-    [Test]
-    public void SlimeKing_InvulnerableHit_KeepsHealth()
-    {
-        SlimeKingHealth boss = CreateBoss();
-        float before = boss.CurrentHealth;
-
-        boss.SetInvulnerable(true);
-        boss.TakeDamage(10f, testObject.transform);
-
-        Assert.AreEqual(before, boss.CurrentHealth);
-    }
-
-    [Test]
-    public void SlimeKing_NormalHit_LowersHealth()
-    {
-        SlimeKingHealth boss = CreateBoss();
-        float before = boss.CurrentHealth;
-
-        boss.TakeDamage(10f, testObject.transform);
-
-        Assert.AreEqual(before - 10f, boss.CurrentHealth);
     }
 }

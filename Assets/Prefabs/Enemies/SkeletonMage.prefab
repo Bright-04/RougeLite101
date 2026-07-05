@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 3826556944601256723}
   - component: {fileID: 6537479812704570387}
   - component: {fileID: 5580114410154048876}
+  - component: {fileID: 5073890412472745299}
+  - component: {fileID: 7924402259302156949}
   m_Layer: 0
   m_Name: SkeletonMage
   m_TagString: Untagged
@@ -238,12 +240,43 @@ MonoBehaviour:
   m_GameObject: {fileID: 2197446007706723712}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f12a33735d651284db9c26e5acaf9cf4, type: 3}
+  m_Script: {fileID: 11500000, guid: 0dff1063438cc874ea96cb3b1de1e6d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkeletonHealth
-  startingHealth: 20
+  maxHealth: 20
+  hitKnockbackForce: 15
   goldReward: 10
   expReward: 5
+  healthBar: {fileID: 0}
+--- !u!114 &5073890412472745299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2197446007706723712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddd53aa8743128c45a22c2568ad2b7ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathNotifier
+--- !u!114 &7924402259302156949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2197446007706723712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1973170c86d21a4dbfa112796bd0dc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathAnimation
+  deathKnockbackForce: 20
+  fadeOutDuration: 0.5
+  deathDelay: 0.1
+  disableAnimatorOnDeath: 1
+  fadeRenderers: []
 --- !u!1 &6732880497823874605
 GameObject:
   m_ObjectHideFlags: 0

@@ -20,7 +20,6 @@ GameObject:
   - component: {fileID: 8399633098070433257}
   - component: {fileID: 8636447101793700851}
   - component: {fileID: 7520443862588216942}
-  - component: {fileID: 3979708243118343304}
   - component: {fileID: 5460594735217813450}
   m_Layer: 6
   m_Name: Bat
@@ -46,6 +45,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8185652428523317716
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -64,6 +64,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -85,9 +87,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -697763020151794088, guid: 9aab5fab385e42c46a9702053a666e87, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -97,7 +101,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!95 &9157229224874282704
 Animator:
@@ -263,11 +266,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1416822661671252518}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6920e3641955d4a4398055ae345bc17d, type: 3}
+  m_Script: {fileID: 11500000, guid: 0dff1063438cc874ea96cb3b1de1e6d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxHealth: 30
+  hitKnockbackForce: 18
+  goldReward: 25
   expReward: 4
-  startingHealth: 30
   healthBar: {fileID: 0}
 --- !u!114 &8399633098070433257
 MonoBehaviour:
@@ -299,6 +304,7 @@ MonoBehaviour:
   restoreDefaultMatTime: 0.2
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   forceColorFlash: 0
+  targetRenderer: {fileID: 0}
 --- !u!114 &7520443862588216942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,18 +320,6 @@ MonoBehaviour:
   damageAmount: 10
   damageCooldown: 0.5
   knockbackForce: 10
---- !u!114 &3979708243118343304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1416822661671252518}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ddd53aa8743128c45a22c2568ad2b7ab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &5460594735217813450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -341,3 +335,5 @@ MonoBehaviour:
   deathKnockbackForce: 15
   fadeOutDuration: 0.5
   deathDelay: 0.1
+  disableAnimatorOnDeath: 1
+  fadeRenderers: []

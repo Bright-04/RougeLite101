@@ -11,7 +11,7 @@ public enum BatAIState
     Dead
 }
 
-public class BatAI : MonoBehaviour, IDdaAdaptiveEnemy
+public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 {
     private const float ThinkInterval = 0.05f;
 

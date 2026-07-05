@@ -162,6 +162,8 @@ GameObject:
   - component: {fileID: 4195360955563276290}
   - component: {fileID: 1320318853995307215}
   - component: {fileID: 3732929692210655700}
+  - component: {fileID: 303177520152310500}
+  - component: {fileID: 8944608676591317037}
   m_Layer: 6
   m_Name: Skeleton Archer
   m_TagString: Untagged
@@ -263,10 +265,7 @@ MonoBehaviour:
   attackCooldown: 5
   targetZonePrefab: {fileID: 6732982517423490798, guid: 4371034f58c37a14aa279ec54a0d73dd, type: 3}
   arrowPrefab: {fileID: 353946707331569961, guid: 9d20e57902a60cc44b270107a3213d28, type: 3}
-  followDuration: 1
   lockDuration: 0.5
-  impactRadius: 1
-  damage: 30
   playerLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -391,12 +390,43 @@ MonoBehaviour:
   m_GameObject: {fileID: 7420480789630801852}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f12a33735d651284db9c26e5acaf9cf4, type: 3}
+  m_Script: {fileID: 11500000, guid: 0dff1063438cc874ea96cb3b1de1e6d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkeletonHealth
-  startingHealth: 20
+  maxHealth: 20
+  hitKnockbackForce: 15
   goldReward: 10
   expReward: 5
+  healthBar: {fileID: 0}
+--- !u!114 &303177520152310500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7420480789630801852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddd53aa8743128c45a22c2568ad2b7ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathNotifier
+--- !u!114 &8944608676591317037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7420480789630801852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1973170c86d21a4dbfa112796bd0dc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathAnimation
+  deathKnockbackForce: 20
+  fadeOutDuration: 0.5
+  deathDelay: 0.1
+  disableAnimatorOnDeath: 1
+  fadeRenderers: []
 --- !u!1 &7569702880944947150
 GameObject:
   m_ObjectHideFlags: 0

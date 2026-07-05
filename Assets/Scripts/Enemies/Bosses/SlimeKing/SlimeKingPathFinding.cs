@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class SlimeKingPathFinding : MonoBehaviour
+public class SlimeKingPathFinding : MonoBehaviour, IEnemyBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2.5f;

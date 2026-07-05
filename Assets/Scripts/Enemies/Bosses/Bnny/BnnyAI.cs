@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BnnyAI : MonoBehaviour
+public class BnnyAI : MonoBehaviour, IEnemyBehaviour
 {
     [Header("General")]
     [SerializeField] private float detectionRange = 8f;

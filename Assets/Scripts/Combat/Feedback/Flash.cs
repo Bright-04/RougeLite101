@@ -16,7 +16,6 @@ public class Flash : MonoBehaviour
     [SerializeField] private SpriteRenderer targetRenderer;
 
     private SpriteRenderer spriteRenderer;
-    private MonoBehaviour healthComponent;
     private Color originalColor;
 
     public event Action StartedFlashing;
@@ -24,7 +23,6 @@ public class Flash : MonoBehaviour
 
     private void Awake()
     {
-        healthComponent = GetComponent<SlimeHealth>();
         spriteRenderer = targetRenderer != null ? targetRenderer : GetComponent<SpriteRenderer>();
         if (spriteRenderer != null)
         {
@@ -109,11 +107,6 @@ public class Flash : MonoBehaviour
             spriteRenderer.color = flashColor;
             yield return new WaitForSeconds(restoreDefaultMatTime);
             spriteRenderer.color = originalColor;
-        }
-
-        if (healthComponent is SlimeHealth slimeHealth)
-        {
-            slimeHealth.DetectDeath();
         }
 
         FinishedFlashing?.Invoke();

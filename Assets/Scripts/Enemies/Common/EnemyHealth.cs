@@ -1,101 +1,110 @@
+using RougeLite.Combat.Damage;
 using UnityEngine;
-using System.Collections;
+using UnityEngine.Serialization;
 
 /// <summary>
-/// Generic health component for enemies. Can be used for any enemy type.
-/// Handles damage, hit reactions (flash + knockback), and death animation.
+/// Health, hit reaction, rewards and death for every enemy.
+/// Values that differ between enemies are set on their prefabs.
 /// </summary>
 [RequireComponent(typeof(EnemyDeathNotifier))]
-public class EnemyHealth : MonoBehaviour, IDdaAdaptiveEnemy
+[RequireComponent(typeof(EnemyDeathAnimation))]
+public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
 {
-    [Header("Health Settings")]
-    [SerializeField] private int startingHealth = 10;
-    
-    [Header("Hit Reaction Settings")]
+    [FormerlySerializedAs("startingHealth")]
+    [SerializeField, Min(1)] private int maxHealth = 20;
     [SerializeField] private float hitKnockbackForce = 15f;
-    
-    [Header("References (Optional)")]
+
+    [Header("Rewards")]
+    [SerializeField] private int goldReward = 10;
+    [SerializeField] private float expReward = 5f;
+
+    [Header("Optional")]
     [SerializeField] private EnemyHealthBar healthBar;
 
-    private int currentHealth;
     private Knockback knockback;
     private Flash flash;
-    private EnemyDeathNotifier notifier;
-    private EnemyDeathAnimation deathAnimation;
-    private bool dead;
     private bool isDdaApplied;
+
+    public int MaxHealth => maxHealth;
+    public int CurrentHealth { get; private set; }
+    public bool IsDead { get; private set; }
 
     private void Awake()
     {
-        flash = GetComponent<Flash>();
         knockback = GetComponent<Knockback>();
-        notifier = GetComponent<EnemyDeathNotifier>();
-        deathAnimation = GetComponent<EnemyDeathAnimation>();
+        flash = GetComponent<Flash>();
+        CurrentHealth = maxHealth;
     }
 
+    // Runs after InitializeDda, so the bar starts with the final health.
     private void Start()
     {
-        if (!isDdaApplied)
-        {
-            currentHealth = startingHealth;
-            
-            // Initialize healthbar if present
-            if (healthBar != null)
-            {
-                healthBar.Initialize(transform, startingHealth);
-            }
-        }
+        ShowHealthBar();
     }
 
     public void InitializeDda(DdaRuntimeModifiers modifiers)
     {
-        if (isDdaApplied || modifiers == null) return;
-        isDdaApplied = true;
-
-        startingHealth = Mathf.Max(startingHealth, 150); // Enforce higher base health
-        startingHealth = Mathf.RoundToInt(startingHealth * modifiers.HealthMultiplier);
-        startingHealth = Mathf.Max(1, startingHealth);
-        currentHealth = startingHealth;
-
-        if (healthBar != null)
+        if (isDdaApplied || modifiers == null)
         {
-            healthBar.Initialize(transform, startingHealth);
+            return;
         }
-    }
 
+        isDdaApplied = true;
+        maxHealth = Mathf.Max(1, Mathf.RoundToInt(maxHealth * LimitHealthMultiplier(modifiers.HealthMultiplier)));
+        CurrentHealth = maxHealth;
+    }
 
     public void TakeDamage(int damage)
     {
-        if (dead) return;
-        
-        currentHealth -= damage;
-        
-        // Update healthbar
-        if (healthBar != null)
+        if (IsDead || !CanTakeDamage)
         {
-            healthBar.UpdateHealth(currentHealth);
+            return;
         }
-        
-        // Play hit reactions (knockback + flash)
-        PlayHitReaction();
 
-        // Check if dead
-        if (currentHealth <= 0)
+        CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
+        UpdateHealthBar();
+
+        if (CurrentHealth == 0)
         {
             Die();
+            return;
+        }
+
+        ReactToHit();
+    }
+
+    protected virtual bool CanTakeDamage => true;
+
+    protected virtual float LimitHealthMultiplier(float multiplier) => multiplier;
+
+    protected virtual void ShowHealthBar()
+    {
+        if (healthBar != null)
+        {
+            healthBar.Initialize(transform, maxHealth);
         }
     }
 
-    private void PlayHitReaction()
+    protected virtual void UpdateHealthBar()
     {
-        // Knockback effect
-        if (knockback && PlayerMovement.Instance != null)
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealth(CurrentHealth);
+        }
+    }
+
+    protected virtual void HideHealthBar()
+    {
+    }
+
+    private void ReactToHit()
+    {
+        if (knockback != null && PlayerMovement.Instance != null)
         {
             knockback.GetKnockedBack(PlayerMovement.Instance.transform, hitKnockbackForce);
         }
-        
-        // Flash white effect
-        if (flash)
+
+        if (flash != null)
         {
             StartCoroutine(flash.FlashRoutine());
         }
@@ -103,34 +112,26 @@ public class EnemyHealth : MonoBehaviour, IDdaAdaptiveEnemy
 
     private void Die()
     {
-        if (dead) return;
-        dead = true;
+        IsDead = true;
+        HideHealthBar();
+        GiveRewards();
 
-        // Inform the DungeonManager
-        notifier?.NotifyDied();
+        GetComponent<EnemyDeathNotifier>().NotifyDied();
 
-        // Play death animation if available
-        if (deathAnimation != null)
-        {
-            deathAnimation.PlayDeathAnimation(PlayerMovement.Instance?.transform);
-        }
-        else
-        {
-            // Fallback: just destroy immediately
-            Destroy(gameObject);
-        }
+        Transform player = PlayerMovement.Instance != null ? PlayerMovement.Instance.transform : null;
+        GetComponent<EnemyDeathAnimation>().PlayDeathAnimation(player);
     }
 
-    public void DetectDeath()
+    private void GiveRewards()
     {
-        if (currentHealth <= 0)
+        if (PlayerMovement.Instance != null && PlayerMovement.Instance.TryGetComponent(out PlayerMoney money))
         {
-            Die();
+            money.AddGold(goldReward);
+        }
+
+        if (ExpManager.Instance != null)
+        {
+            ExpManager.Instance.GainExperience(expReward);
         }
     }
-
-    // Public getters for other systems
-    public int CurrentHealth => currentHealth;
-    public int MaxHealth => startingHealth;
-    public bool IsDead => dead;
 }

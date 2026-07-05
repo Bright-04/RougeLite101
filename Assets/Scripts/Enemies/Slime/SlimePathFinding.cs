@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SlimePathFinding : MonoBehaviour
+public class SlimePathFinding : MonoBehaviour, IEnemyBehaviour
 {
     public enum MovementStatus
     {

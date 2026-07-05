@@ -560,12 +560,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 6305600521460819044}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab82ebfec86171747b6f9d0482109ee5, type: 3}
+  m_Script: {fileID: 11500000, guid: 0dff1063438cc874ea96cb3b1de1e6d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  expReward: 3
+  maxHealth: 32
+  hitKnockbackForce: 15
   goldReward: 25
-  startingHealth: 32
+  expReward: 3
   healthBar: {fileID: 0}
 --- !u!114 &5777189423867992261
 MonoBehaviour:

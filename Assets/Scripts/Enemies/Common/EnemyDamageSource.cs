@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class EnemyDamageSource : MonoBehaviour, IDdaAdaptiveEnemy
+public class EnemyDamageSource : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 {
     [SerializeField] private float damageAmount = 10; // Increased from 3 to be more noticeable
     [SerializeField] private float damageCooldown = 0.5f;

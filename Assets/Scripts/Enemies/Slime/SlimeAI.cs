@@ -12,7 +12,7 @@ public enum EnemyAIState
     Dead
 }
 
-public class SlimeAI : MonoBehaviour, IDdaAdaptiveEnemy
+public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 {
     private enum BehaviorPreset
     {

@@ -13,7 +13,6 @@ public class EnemyDeathAnimation : MonoBehaviour
     [SerializeField] private bool disableAnimatorOnDeath = true;
     [SerializeField] private SpriteRenderer[] fadeRenderers;
 
-    private SpriteRenderer spriteRenderer;
     private SpriteRenderer[] resolvedFadeRenderers;
     private Rigidbody2D rb;
     private Collider2D[] colliders;
@@ -21,12 +20,11 @@ public class EnemyDeathAnimation : MonoBehaviour
 
     private void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
         resolvedFadeRenderers = fadeRenderers != null && fadeRenderers.Length > 0
             ? fadeRenderers
-            : (spriteRenderer != null ? new[] { spriteRenderer } : GetComponentsInChildren<SpriteRenderer>(true));
+            : GetComponentsInChildren<SpriteRenderer>(true);
         rb = GetComponent<Rigidbody2D>();
-        colliders = GetComponents<Collider2D>();
+        colliders = GetComponentsInChildren<Collider2D>(true);
     }
 
     public void PlayDeathAnimation(Transform damageSource)
@@ -112,22 +110,12 @@ public class EnemyDeathAnimation : MonoBehaviour
 
     private void DisableEnemyBehavior()
     {
-        SlimeAI slimeAI = GetComponent<SlimeAI>();
-        if (slimeAI)
+        foreach (IEnemyBehaviour behaviour in GetComponentsInChildren<IEnemyBehaviour>(true))
         {
-            slimeAI.enabled = false;
-        }
-
-        SlimePathFinding slimePathFinding = GetComponent<SlimePathFinding>();
-        if (slimePathFinding)
-        {
-            slimePathFinding.enabled = false;
-        }
-
-        EnemyDamageSource enemyDamageSource = GetComponent<EnemyDamageSource>();
-        if (enemyDamageSource)
-        {
-            enemyDamageSource.enabled = false;
+            // Disabling a script does not stop its coroutines, so an attack could still go off.
+            MonoBehaviour script = (MonoBehaviour)behaviour;
+            script.StopAllCoroutines();
+            script.enabled = false;
         }
 
         Animator animator = GetComponent<Animator>();

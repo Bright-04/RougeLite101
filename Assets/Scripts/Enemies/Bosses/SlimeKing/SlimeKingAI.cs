@@ -1,11 +1,11 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(SlimeKingPathFinding))]
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
-public class SlimeKingAI : MonoBehaviour
+public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
 {
     [SerializeField] private string bossLayerName = "Enemy";
     [SerializeField] private string playerLayerName = "Player";
@@ -47,7 +47,7 @@ public class SlimeKingAI : MonoBehaviour
     private float attackTimer;
 
     // NEW: boss health for invulnerability control
-    private SlimeKingHealth slimeKingHealth;
+    private BossHealth health;
 
     // specific colliders for body vs body collision ignore
     private Collider2D bossCollider;
@@ -59,15 +59,15 @@ public class SlimeKingAI : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         bossCollider = GetComponent<Collider2D>();   // main boss collider
-        slimeKingHealth = GetComponent<SlimeKingHealth>();
+        health = GetComponent<BossHealth>();
 
         if (rb != null) rb.freezeRotation = true;
 
         if (path == null)
             Debug.LogError("[SlimeKingAI] Missing SlimeKingPathFinding!");
 
-        if (slimeKingHealth == null)
-            Debug.LogError("[SlimeKingAI] Missing SlimeKingHealth!");
+        if (health == null)
+            Debug.LogError("[SlimeKingAI] Missing BossHealth!");
 
         // Use inspector layer name values to initialize playerLayer if unset
         if (playerLayer == 0 && !string.IsNullOrEmpty(playerLayerName))
@@ -219,8 +219,8 @@ public class SlimeKingAI : MonoBehaviour
         if (playerTransform == null) yield break;
 
         // Make boss invulnerable during the whole jump + landing phase
-        if (slimeKingHealth != null)
-            slimeKingHealth.SetInvulnerable(true);
+        if (health != null)
+            health.SetInvulnerable(true);
 
         // disable body collision for whole jump (weapons still work, but damage is ignored)
         DisableBossPlayerCollision();
@@ -301,8 +301,8 @@ public class SlimeKingAI : MonoBehaviour
         yield return new WaitForSeconds(0.3f);
 
         // Boss becomes hittable again
-        if (slimeKingHealth != null)
-            slimeKingHealth.SetInvulnerable(false);
+        if (health != null)
+            health.SetInvulnerable(false);
     }
 
     // =========================
@@ -362,6 +362,24 @@ public class SlimeKingAI : MonoBehaviour
 
         // small recover delay
         yield return new WaitForSeconds(0.3f);
+    }
+
+    private void OnEnable()
+    {
+        GetComponent<EnemyDeathNotifier>().Died += RemoveProjectiles;
+    }
+
+    private void OnDisable()
+    {
+        GetComponent<EnemyDeathNotifier>().Died -= RemoveProjectiles;
+    }
+
+    private static void RemoveProjectiles(EnemyDeathNotifier _)
+    {
+        foreach (SlimeKingProjectile projectile in FindObjectsByType<SlimeKingProjectile>(FindObjectsSortMode.None))
+        {
+            Destroy(projectile.gameObject);
+        }
     }
 
     // Draw jump impact radius in editor

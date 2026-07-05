@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BatPathFinding : MonoBehaviour
+public class BatPathFinding : MonoBehaviour, IEnemyBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 3.5f; 

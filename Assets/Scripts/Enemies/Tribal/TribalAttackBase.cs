@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public abstract class TribalAttackBase : MonoBehaviour
+public abstract class TribalAttackBase : MonoBehaviour, IEnemyBehaviour
 {
     [SerializeField] protected float attackCooldown = 5f;
 

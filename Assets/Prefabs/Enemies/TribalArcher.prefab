@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 6266798242059478075}
   - component: {fileID: 4212394879206847378}
   - component: {fileID: 4300619635641614900}
+  - component: {fileID: 2457904676438728857}
+  - component: {fileID: 2545642192120629670}
   m_Layer: 0
   m_Name: TribalArcher
   m_TagString: Untagged
@@ -196,12 +198,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 3949669605055768581}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54a57f9490e081640816fbcb215dfd15, type: 3}
+  m_Script: {fileID: 11500000, guid: 0dff1063438cc874ea96cb3b1de1e6d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TribalHealth
-  startingHealth: 20
+  maxHealth: 20
+  hitKnockbackForce: 15
   goldReward: 10
   expReward: 5
+  healthBar: {fileID: 0}
 --- !u!114 &4212394879206847378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,6 +246,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2457904676438728857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3949669605055768581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddd53aa8743128c45a22c2568ad2b7ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathNotifier
+--- !u!114 &2545642192120629670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3949669605055768581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1973170c86d21a4dbfa112796bd0dc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathAnimation
+  deathKnockbackForce: 20
+  fadeOutDuration: 0.5
+  deathDelay: 0.1
+  disableAnimatorOnDeath: 1
+  fadeRenderers: []
 --- !u!1 &4285554798994156785
 GameObject:
   m_ObjectHideFlags: 0
