@@ -15,9 +15,9 @@ MonoBehaviour:
   buffName: War
   modifiersData:
   - StatModifier: {fileID: 11400000, guid: a383538e6c191484fb288c210e74a149, type: 2}
-    value: 20
+    value: 0.2
   - StatModifier: {fileID: 11400000, guid: 9c20b747caade794487bd1f202cb294e, type: 2}
-    value: 50
+    value: 0.5
   - StatModifier: {fileID: 11400000, guid: f1fa5a31f0a30e1418c6e63144e9b296, type: 2}
     value: -50
   - StatModifier: {fileID: 11400000, guid: 889ee5822107d38479bb48f31d70060a, type: 2}
