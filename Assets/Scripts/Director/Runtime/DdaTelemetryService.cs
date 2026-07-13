@@ -153,8 +153,8 @@ public sealed class DdaTelemetryService : MonoBehaviour
             PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
             if (playerStats != null)
             {
-                activeRoom.playerHpEnd = playerStats.GetCurrentHP();
-                activeRoom.playerMaxHp = Mathf.Max(1f, playerStats.GetMaxHP());
+                activeRoom.playerHpEnd = playerStats.CurrentHealth;
+                activeRoom.playerMaxHp = Mathf.Max(1f, playerStats.MaxHealth);
             }
             float elapsed = Mathf.Max(0f, Time.time - activeRoom.startTime);
             float originalClearTime = activeRoom.clearTime;
@@ -186,8 +186,8 @@ public sealed class DdaTelemetryService : MonoBehaviour
         }
 
         PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
-        float currentHp = playerStats != null ? playerStats.GetCurrentHP() : 0f;
-        float maxHp = playerStats != null ? Mathf.Max(1f, playerStats.GetMaxHP()) : 1f;
+        float currentHp = playerStats != null ? playerStats.CurrentHealth : 0f;
+        float maxHp = playerStats != null ? Mathf.Max(1f, playerStats.MaxHealth) : 1f;
 
         activeRoom = new RoomTelemetrySample
         {
@@ -225,8 +225,8 @@ public sealed class DdaTelemetryService : MonoBehaviour
         PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
         if (playerStats != null)
         {
-            activeRoom.playerHpEnd = playerStats.GetCurrentHP();
-            activeRoom.playerMaxHp = Mathf.Max(1f, playerStats.GetMaxHP());
+            activeRoom.playerHpEnd = playerStats.CurrentHealth;
+            activeRoom.playerMaxHp = Mathf.Max(1f, playerStats.MaxHealth);
         }
 
         activeRoom.clearTime = Mathf.Max(0f, Time.time - activeRoom.startTime);

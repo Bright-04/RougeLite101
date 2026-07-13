@@ -5,18 +5,7 @@ public class StatSheetTests
     private StatSheet sheet;
 
     [SetUp]
-    public void SetUp()
-    {
-        StatValues start = new StatValues
-        {
-            [StatType.MaxHealth] = 100f,
-            [StatType.AttackDamage] = 4f,
-            [StatType.CritChance] = 0.1f,
-            [StatType.CritDamage] = 1.5f
-        };
-        StatValues growth = new StatValues { [StatType.MaxHealth] = 10f, [StatType.AttackDamage] = 2f };
-        sheet = new StatSheet(start, growth);
-    }
+    public void SetUp() => sheet = TestPlayer.CreateSheet();
 
     [TestCase(0f, 0.1f)]
     [TestCase(0.2f, 0.3f)]

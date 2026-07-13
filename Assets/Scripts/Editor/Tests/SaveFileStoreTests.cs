@@ -49,7 +49,7 @@ public class SaveFileStoreTests
 
         Assert.IsTrue(loaded.hasPlayer);
         Assert.AreEqual(3200, loaded.money.goldData);
-        Assert.AreEqual(data.stats.maxHP, loaded.stats.maxHP);
+        Assert.AreEqual(data.stats.level, loaded.stats.level);
         Assert.AreEqual(1, loaded.safeInventory.items.Count);
         Assert.AreEqual(3, loaded.safeInventory.items[0].slotIndex);
         Assert.AreEqual("potion", loaded.safeInventory.items[0].itemId);
@@ -115,6 +115,16 @@ public class SaveFileStoreTests
 
         LogAssert.Expect(LogType.Error, new Regex("could not be saved"));
         Assert.IsFalse(store.Save(CreateSave(100)));
+    }
+
+    [Test]
+    public void SaveWithoutPlayerStats_IsNotUsed()
+    {
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(store.SavePath, "{\"version\":2,\"hasPlayer\":true}");
+
+        LogAssert.Expect(LogType.Error, new Regex("could not be read"));
+        Assert.IsFalse(store.Load()?.hasPlayer ?? false);
     }
 
     [Test]

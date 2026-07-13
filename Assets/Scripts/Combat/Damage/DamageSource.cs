@@ -42,11 +42,11 @@ public class DamageSource : MonoBehaviour
             PlayerStats stats = PlayerMovement.Instance.GetComponent<PlayerStats>();
             if (stats != null)
             {
-                finalDamage += stats.GetAttackDamage();
+                finalDamage += stats.Get(StatType.AttackDamage);
 
-                if (stats.TryCrit())
+                if (Random.value < stats.Get(StatType.CritChance))
                 {
-                    finalDamage *= stats.GetCritDamage();
+                    finalDamage *= stats.Get(StatType.CritDamage);
                 }
             }
 

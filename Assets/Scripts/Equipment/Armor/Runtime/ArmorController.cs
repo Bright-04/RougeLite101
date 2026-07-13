@@ -130,10 +130,7 @@ public class ArmorController : MonoBehaviour
                 break;
         }
 
-        foreach (ModifierData data in armor.modifiersData)
-        {
-            data.statModifier.AffectCharacter(gameObject, data.value);
-        }
+        PlayerStatModifierSO.ApplyAll(armor.modifiersData, gameObject);
     }
 
     private void ClearLoadedArmor()
@@ -153,10 +150,7 @@ public class ArmorController : MonoBehaviour
     {
         if (armor == null) return;
 
-        foreach (ModifierData data in armor.modifiersData)
-        {
-            data.statModifier.AffectCharacter(gameObject, -data.value);
-        }
+        PlayerStatModifierSO.RemoveAll(armor.modifiersData, gameObject);
     }
 
     public void ReapplyArmorBuffs()
@@ -172,9 +166,6 @@ public class ArmorController : MonoBehaviour
         if (armor == null)
             return;
 
-        foreach (ModifierData data in armor.modifiersData)
-        {
-            data.statModifier.AffectCharacter(gameObject, data.value);
-        }
+        PlayerStatModifierSO.ApplyAll(armor.modifiersData, gameObject);
     }
 }

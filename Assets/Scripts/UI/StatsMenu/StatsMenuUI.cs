@@ -1,7 +1,8 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Shows the player's stats while the stats screen is open.</summary>
 public class StatsMenuUI : MonoBehaviour
 {
     [Header("Player Reference")]
@@ -14,7 +15,7 @@ public class StatsMenuUI : MonoBehaviour
     [Header("Core Stats")]
     public TMP_Text maxHpText;
     public TMP_Text maxManaText;
-    public TMP_Text maxStaminaText;
+    public TMP_Text manaRegenText;
 
     [Header("Combat Stats")]
     public TMP_Text attackDamageText;
@@ -24,92 +25,54 @@ public class StatsMenuUI : MonoBehaviour
     public TMP_Text critDamageText;
     public TMP_Text luckText;
 
-    [Header("Regeneration Stats")]
-    public TMP_Text hpRegenText;
-    public TMP_Text manaRegenText;
-    public TMP_Text staminaRegenText;
-
     [Header("Progress Bars")]
     public Slider expBar;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start()
+    private void Update()
     {
-        // Tự động tìm PlayerStats nếu chưa được gán
         if (playerStats == null)
         {
             playerStats = FindAnyObjectByType<PlayerStats>();
             if (playerStats == null)
             {
-                Debug.LogError("StatsMenuUI: PlayerStats not found! Please assign it in the inspector.");
+                return;
             }
         }
+
+        ShowProgress(playerStats.Sheet);
+        ShowStats(playerStats.Sheet);
     }
 
-    private void Update()
+    private void ShowProgress(StatSheet sheet)
     {
-        // Cập nhật real-time khi menu đang mở
-        if (gameObject.activeInHierarchy)
+        SetText(levelText, $"Level: {sheet.Level}");
+        SetText(expText, $"EXP: {sheet.Experience:F0} / {sheet.ExperienceToNextLevel:F0}");
+
+        if (expBar != null)
         {
-            UpdateStatsDisplay();
+            expBar.maxValue = sheet.ExperienceToNextLevel;
+            expBar.value = sheet.Experience;
         }
     }
 
-    private void UpdateStatsDisplay()
+    private void ShowStats(StatSheet sheet)
     {
-        if (playerStats == null) return;
+        SetText(maxHpText, $"Max HP: {sheet.Get(StatType.MaxHealth):F0}");
+        SetText(maxManaText, $"Max Mana: {sheet.Get(StatType.MaxMana):F0}");
+        SetText(manaRegenText, $"Mana Regen: {sheet.Get(StatType.ManaRegen):F1}/s");
+        SetText(attackDamageText, $"Attack Damage: {sheet.Get(StatType.AttackDamage):F0}");
+        SetText(abilityPowerText, $"Ability Power: {sheet.Get(StatType.AbilityPower):F0}");
+        SetText(defenseText, $"Defense: {sheet.Get(StatType.Defense):F0}");
+        SetText(critChanceText, $"Crit Chance: {sheet.Get(StatType.CritChance) * 100f:F0}%");
+        SetText(critDamageText, $"Crit Damage: {sheet.Get(StatType.CritDamage) * 100f:F0}%");
+        SetText(luckText, $"Luck: {sheet.Get(StatType.Luck):F0}");
+    }
 
-        // Level & Experience
-        if (levelText != null)
-            levelText.text = $"Level: {playerStats.GetLevel()}";
-
-        if (expText != null)
-            expText.text = $"EXP: {playerStats.GetCurrentExp():F0} / {playerStats.GetLevelUpExp():F0}";
-
-        // Core Stats
-        if (maxHpText != null)
-            maxHpText.text = $"Max HP: {playerStats.GetMaxHP():F0}";
-
-        if (maxManaText != null)
-            maxManaText.text = $"Max Mana: {playerStats.GetMaxMana():F0}";
-
-        if (maxStaminaText != null)
-            maxStaminaText.text = $"Max Stamina: {playerStats.GetMaxStamina():F0}";
-
-        // Combat Stats
-        if (attackDamageText != null)
-            attackDamageText.text = $"Attack Damage: {playerStats.GetAttackDamage():F0}";
-
-        if (abilityPowerText != null)
-            abilityPowerText.text = $"Ability Power: {playerStats.GetAbilityPower():F0}";
-
-        if (defenseText != null)
-            defenseText.text = $"Defense: {playerStats.GetDefense():F0}";
-
-        if (critChanceText != null)
-            critChanceText.text = $"Crit Chance: {(playerStats.GetCritChance() * 100f):F1}%";
-
-        if (critDamageText != null)
-            critDamageText.text = $"Crit Damage: {(playerStats.GetCritDamage() * 100f):F0}%";
-
-        if (luckText != null)
-            luckText.text = $"Luck: {playerStats.GetLuck():F0}";
-
-        // Regeneration Stats
-        if (hpRegenText != null)
-            hpRegenText.text = $"HP Regen: {playerStats.GetRegenHP():F1}/s";
-
-        if (manaRegenText != null)
-            manaRegenText.text = $"Mana Regen: {playerStats.GetRegenMana():F1}/s";
-
-        if (staminaRegenText != null)
-            staminaRegenText.text = $"Stamina Regen: {playerStats.GetRegenStamina():F1}/s";
-
-        // EXP Bar
-        if (expBar != null)
+    private static void SetText(TMP_Text label, string text)
+    {
+        if (label != null)
         {
-            expBar.maxValue = playerStats.GetLevelUpExp();
-            expBar.value = playerStats.GetCurrentExp();
+            label.text = text;
         }
     }
 }

@@ -80,7 +80,7 @@ public class Chest : MonoBehaviour, IInteractable
 
         if (playerStats != null)
         {
-            rollCount += Mathf.FloorToInt(playerStats.GetLuck());
+            rollCount += Mathf.FloorToInt(playerStats.Get(StatType.Luck));
         }
 
         Rarity bestRarity = Rarity.Common;

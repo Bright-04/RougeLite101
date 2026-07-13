@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 public class InventoryController : MonoBehaviour
 {
@@ -132,23 +131,9 @@ public class InventoryController : MonoBehaviour
         }
 
         ItemSO item = inventoryItem.item;
-        string description = PrepareDescription(inventoryItem);
+        string description = item.DescribeWithModifiers();
         inventoryUI.UpdateDescription(itemIndex, item.ItemImage, item.Name, description);
 
-    }
-
-    private string PrepareDescription(InventoryItem inventoryItem)
-    {
-        StringBuilder sb = new StringBuilder();
-        sb.Append(inventoryItem.item.Description);
-        sb.AppendLine();
-        for (int i = 0; i < inventoryItem.item.modifiersData.Count; i++)
-        {
-            sb.Append($"{inventoryItem.item.modifiersData[i].StatModifier.ModifierName} " +
-                $": {inventoryItem.item.modifiersData[i].value}");
-            sb.AppendLine();
-        }
-        return sb.ToString();
     }
 
     private void HandleSwapItems(int itemIndex_1, int itemIndex_2)

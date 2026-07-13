@@ -186,10 +186,7 @@ public class WeaponDefinitionSO : EquipmentDefinitionSO
                 return false;
             }
 
-            foreach (ModifierData data in modifiersData)
-            {
-                data.statModifier.AffectCharacter(character, data.value);
-            }
+            PlayerStatModifierSO.ApplyAll(modifiersData, character);
             return true;
         }
         return false;
@@ -200,10 +197,7 @@ public class WeaponDefinitionSO : EquipmentDefinitionSO
         EquipmentManager equipmentManager = character.GetComponent<EquipmentManager>();
         if (equipmentManager != null)
         {
-            foreach (ModifierData data in modifiersData)
-            {
-                data.statModifier.AffectCharacter(character, -data.value);
-            }
+            PlayerStatModifierSO.RemoveAll(modifiersData, character);
             return true;
         }
         return false;

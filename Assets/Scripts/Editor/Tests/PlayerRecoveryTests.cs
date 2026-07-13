@@ -1,3 +1,4 @@
+using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -11,14 +12,11 @@ public class PlayerRecoveryTests
     public void SetUp()
     {
         playerObject = new GameObject("TestPlayer");
-        stats = playerObject.AddComponent<PlayerStats>();
+        stats = TestPlayer.AddTo(playerObject);
     }
 
     [TearDown]
-    public void TearDown()
-    {
-        Object.DestroyImmediate(playerObject);
-    }
+    public void TearDown() => Object.DestroyImmediate(playerObject);
 
     [Test]
     public void RestoreForHub_AfterDeath_PlayerIsAliveAndTakesDamage()
@@ -28,40 +26,104 @@ public class PlayerRecoveryTests
         stats.RestoreForHub();
 
         Assert.IsFalse(stats.IsDead);
-        Assert.AreEqual(stats.GetMaxHP(), stats.GetCurrentHP());
-
-        stats.TakeDamage(10f);
-        Assert.Less(stats.GetCurrentHP(), stats.GetMaxHP());
+        Assert.AreEqual(100f, stats.CurrentHealth);
+        Assert.IsTrue(stats.TakeDamage(10f));
+        Assert.AreEqual(90f, stats.CurrentHealth);
     }
 
     [Test]
-    public void RestoreForHub_ClearsTemporaryBuffs()
+    public void RestoreForHub_ClearsBlessings()
     {
-        float baseDamage = stats.GetAttackDamage();
-        stats.BuffAttackDamage(20f);
-
+        stats.AddBonus(StatType.AttackDamage, 20f);
         stats.RestoreForHub();
-
-        Assert.AreEqual(baseDamage, stats.GetAttackDamage());
+        Assert.AreEqual(4f, stats.Get(StatType.AttackDamage));
     }
 
     [Test]
-    public void LoadFromData_WithZeroHp_RestoresFullHp()
+    public void SecondHit_RightAfterTheFirst_DoesNothing()
     {
+        Assert.IsTrue(stats.TakeDamage(10f));
+        Assert.IsFalse(stats.TakeDamage(10f));
+        Assert.AreEqual(90f, stats.CurrentHealth);
+    }
+
+    [Test]
+    public void Dash_DoesNotShortenProtectionAfterAHit()
+    {
+        stats.TriggerInvincibility(5f);
+        stats.TriggerInvincibility(0.2f);
+        Assert.AreEqual(5f, (float)typeof(PlayerStats).GetField("damageTimer", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(stats));
+    }
+
+    [Test]
+    public void Defense_LowersDamage_ButEveryHitHurts()
+    {
+        stats.AddBonus(StatType.Defense, 50f);
+        stats.TakeDamage(10f);
+        Assert.AreEqual(99f, stats.CurrentHealth);
+    }
+
+    [Test]
+    public void LosingMaxHealth_NeverLeavesMoreThanTheMaximum()
+    {
+        stats.AddBonus(StatType.MaxHealth, -50f);
+        Assert.AreEqual(50f, stats.CurrentHealth);
+        stats.AddBonus(StatType.MaxHealth, 50f);
+        Assert.AreEqual(100f, stats.CurrentHealth);
+    }
+
+    [Test]
+    public void SavedPlayer_KeepsLevel_AndStartsHealthy()
+    {
+        stats.GainExperience(30f);
         SetDead();
-        PlayerStatsData data = new PlayerStatsData(stats);
-        Assert.AreEqual(0f, data.currentHP);
+        string json = JsonUtility.ToJson(new PlayerStatsData(stats));
 
-        stats.LoadFromData(data);
+        stats.LoadFromData(JsonUtility.FromJson<PlayerStatsData>(json));
 
-        Assert.AreEqual(stats.GetMaxHP(), stats.GetCurrentHP());
+        Assert.IsFalse(stats.IsDead);
+        Assert.AreEqual(2, stats.Sheet.Level);
+        Assert.AreEqual(5f, stats.Sheet.Experience);
+        Assert.AreEqual(120f, stats.CurrentHealth);
+    }
+
+    [Test]
+    public void SaveFromBeforeTheStatSheet_StillLoads()
+    {
+        const string json = "{\"level\":2.0,\"currentExp\":5.0,\"levelUpExp\":22.0,\"maxHP\":120.0,\"maxStamina\":60.0}";
+        stats.LoadFromData(JsonUtility.FromJson<PlayerStatsData>(json));
+        Assert.AreEqual(2, stats.Sheet.Level);
+        Assert.AreEqual(8f, stats.Get(StatType.AttackDamage));
+    }
+
+    [Test]
+    public void WarBlessing_GivesItsWrittenBonuses()
+    {
+        BuffSO war = AssetDatabase.LoadAssetAtPath<BuffSO>("Assets/ScriptableObjects/Buff/War.asset");
+        PlayerStatModifierSO.ApplyAll(war.modifiersData, playerObject);
+
+        Assert.AreEqual(0.3f, stats.Get(StatType.CritChance), 0.0001f);
+        Assert.AreEqual(2f, stats.Get(StatType.CritDamage), 0.0001f);
+        Assert.AreEqual(50f, stats.MaxHealth);
+        Assert.AreEqual(24f, stats.Get(StatType.AttackDamage));
+        Assert.AreEqual(25f, stats.Get(StatType.AbilityPower));
+        Assert.AreEqual(30f, stats.Get(StatType.Defense));
+    }
+
+    [Test]
+    public void PlayerPrefab_HasItsStats()
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Scenes Management/Player.prefab");
+        StatSheet sheet = prefab.GetComponent<PlayerStats>().Sheet;
+        Assert.AreEqual(100f, sheet.Get(StatType.MaxHealth));
+        Assert.AreEqual(4f, sheet.Get(StatType.AttackDamage));
+        Assert.AreEqual(10f, sheet.Get(StatType.MoveSpeed));
+        Assert.AreEqual(10f, sheet.ExperienceToNextLevel);
     }
 
     private void SetDead()
     {
-        SerializedObject serialized = new SerializedObject(stats);
-        serialized.FindProperty("isDead").boolValue = true;
-        serialized.FindProperty("currentHP").floatValue = 0f;
-        serialized.ApplyModifiedPropertiesWithoutUndo();
+        TestItems.SetPrivate(stats, nameof(PlayerStats.IsDead), true);
+        TestItems.SetPrivate(stats, nameof(PlayerStats.CurrentHealth), 0f);
     }
 }

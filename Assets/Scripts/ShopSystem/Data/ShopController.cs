@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 public class ShopController : MonoBehaviour
 {
@@ -149,7 +148,7 @@ public class ShopController : MonoBehaviour
         shopUI.SetupBuyAmount(shopItem.CurrentStock);
 
         ItemSO item = shopItem.item;
-        string description = PrepareDescription(shopItem);
+        string description = DescribeForBuying(item);
         shopUI.UpdateDescription(itemIndex, item.Name, description);
     }
 
@@ -164,40 +163,13 @@ public class ShopController : MonoBehaviour
         shopUI.SetupSellAmount(shopItem.quantity);
 
         ItemSO item = shopItem.item;
-        string description = PrepareDescription(shopItem);
+        string description = $"{item.DescribeWithModifiers()}\nSelling Price: {item.SellPrice}";
         shopUI.UpdateDescription(itemIndex, item.Name, description);
     }
 
-    private string PrepareDescription(InventoryItem shopItem)
+    private static string DescribeForBuying(ItemSO item)
     {
-        StringBuilder sb = new StringBuilder();
-        sb.Append(shopItem.item.Description);
-        sb.AppendLine();
-        for (int i = 0; i < shopItem.item.modifiersData.Count; i++)
-        {
-            sb.Append($"{shopItem.item.modifiersData[i].StatModifier.ModifierName} " +
-                $": {shopItem.item.modifiersData[i].value}");
-            sb.AppendLine();
-        }
-        sb.AppendLine();
-        sb.Append("Selling Price: " + shopItem.item.SellPrice);
-        return sb.ToString();
-    }
-
-    private string PrepareDescription(ShopItem shopItem)
-    {
-        StringBuilder sb = new StringBuilder();
-        sb.Append(shopItem.item.Description);
-        sb.AppendLine();
-        for (int i = 0; i < shopItem.item.modifiersData.Count; i++)
-        {
-            sb.Append($"{shopItem.item.modifiersData[i].StatModifier.ModifierName} " +
-                $": {shopItem.item.modifiersData[i].value}");
-            sb.AppendLine();
-        }
-        sb.AppendLine();
-        sb.Append("Buying Price: " + shopItem.item.BuyPrice);
-        return sb.ToString();
+        return $"{item.DescribeWithModifiers()}\nBuying Price: {item.BuyPrice}";
     }
 
     private void BuyItem(int itemIndex, int amount)
@@ -226,7 +198,7 @@ public class ShopController : MonoBehaviour
     private void ShowPurchaseProblem(int itemIndex, string message)
     {
         ShopItem shopItem = CurrentShopData.GetItemAt(itemIndex);
-        shopUI.UpdateDescription(itemIndex, shopItem.item.Name, $"<b>{message}</b>\n\n{PrepareDescription(shopItem)}");
+        shopUI.UpdateDescription(itemIndex, shopItem.item.Name, $"<b>{message}</b>\n\n{DescribeForBuying(shopItem.item)}");
     }
 
     private void SellItem(int itemIndex, int amount)

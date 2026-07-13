@@ -1,42 +1,25 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
+/// <summary>Gives its blessing to the player once.</summary>
 public class BuffStatue : MonoBehaviour, IInteractable
 {
     [SerializeField] private BuffSO buff;
 
-    private bool used = false;
+    private bool used;
 
     public void Interact(GameObject interactor)
     {
-        Debug.Log("Tương tác được");
-
         if (used || buff == null)
         {
-            Debug.Log("Không cộng chỉ số được");
             return;
         }
 
-        foreach (BuffModifierData modifier in buff.modifiersData)
-        {
-            if (modifier.StatModifier != null)
-            {
-                modifier.StatModifier.AffectCharacter(
-                    interactor,
-                    modifier.value
-                );
-            }
-        }
-
+        PlayerStatModifierSO.ApplyAll(buff.modifiersData, interactor);
         used = true;
-
-        Debug.Log("Đã nhận buff");
     }
 
     public string GetInteractionText(GameObject interactor)
     {
-        if (used) return "";
-
-        return $"[F] Receive {buff.buffName} Blessing";
+        return used || buff == null ? "" : $"[F] Receive {buff.buffName} Blessing";
     }
 }

@@ -468,10 +468,10 @@ public class MeleeWeapon : Weapon
 
         if (stats != null)
         {
-            finalDamage += stats.GetAttackDamage();
-            if (stats.TryCrit())
+            finalDamage += stats.Get(StatType.AttackDamage);
+            if (Random.value < stats.Get(StatType.CritChance))
             {
-                finalDamage *= stats.GetCritDamage();
+                finalDamage *= stats.Get(StatType.CritDamage);
             }
         }
 

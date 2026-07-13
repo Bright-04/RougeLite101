@@ -11,7 +11,7 @@ public class RunResultSummaryTests
     public void SetUp()
     {
         playerObject = new GameObject("TestPlayer");
-        stats = playerObject.AddComponent<PlayerStats>();
+        stats = TestPlayer.AddTo(playerObject);
     }
 
     [TearDown]
@@ -26,6 +26,6 @@ public class RunResultSummaryTests
     [Test]
     public void Win_ShowsRemainingHp()
     {
-        Assert.AreEqual($"HP Remaining: 0/{stats.GetMaxHP()}", RunResultRules.BuildSummaryText(RunResultType.Win, 3, stats, 15));
+        Assert.AreEqual("HP Remaining: 100/100", RunResultRules.BuildSummaryText(RunResultType.Win, 3, stats, 15));
     }
 }

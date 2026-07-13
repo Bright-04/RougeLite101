@@ -156,7 +156,7 @@ public class AutoSaveManager : MonoBehaviour
         playerStats.LoadFromData(save.stats);
         armorController.LoadArmour(save.equipment);
         equipmentManager.LoadWeapons(save.equipment);
-        playerStats.RefreshAfterEquipmentLoad();
+        playerStats.RefillHealthAndMana();
 
         playerMoney.LoadFromData(save.money);
         inventoryController.LoadSafeInventory(save.safeInventory);

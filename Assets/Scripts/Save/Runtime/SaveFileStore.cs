@@ -103,7 +103,7 @@ public sealed class SaveFileStore
     {
         return data != null
             && data.version == GameSaveData.CurrentVersion
-            && (!data.hasPlayer || (data.stats != null && data.stats.maxHP > 0f));
+            && (!data.hasPlayer || (data.stats != null && data.stats.level >= 0f));
     }
 
     private void SetAside(string path)

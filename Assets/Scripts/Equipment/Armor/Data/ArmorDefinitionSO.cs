@@ -36,10 +36,7 @@ public class ArmorDefinitionSO : EquipmentDefinitionSO
             return false;
         }
 
-        foreach (ModifierData data in modifiersData)
-        {
-            data.statModifier.AffectCharacter(character, data.value);
-        }
+        PlayerStatModifierSO.ApplyAll(modifiersData, character);
         return true;
     }
 
@@ -48,10 +45,7 @@ public class ArmorDefinitionSO : EquipmentDefinitionSO
         ArmorController armorController = character.GetComponent<ArmorController>();
         if (armorController != null)
         {
-            foreach (ModifierData data in modifiersData)
-            {
-                data.statModifier.AffectCharacter(character, -data.value);
-            }
+            PlayerStatModifierSO.RemoveAll(modifiersData, character);
             return true;
         }
         return false;

@@ -85,7 +85,7 @@ public class SpellCaster : MonoBehaviour
             return;
         }
 
-        if (stats.GetCurrentMana() < spell.manaCost)
+        if (stats.CurrentMana < spell.manaCost)
         {
             return;
         }

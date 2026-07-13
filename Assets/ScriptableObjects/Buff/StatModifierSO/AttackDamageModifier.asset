@@ -11,5 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cec09fa959418534688a55e1e4341469, type: 3}
   m_Name: AttackDamageModifier
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatAttackDamageModifierSO
+  m_EditorClassIdentifier: Assembly-CSharp::StatBonusModifierSO
   modifierName: Buff Attack Damage
+  stat: 3

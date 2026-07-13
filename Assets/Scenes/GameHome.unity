@@ -106310,25 +106310,9 @@ PrefabInstance:
       propertyPath: interactableLayer.m_Bits
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 6449599854977480468, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6449599854977480468, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
-      propertyPath: expMultiplier
-      value: 1.5
-      objectReference: {fileID: 0}
     - target: {fileID: 6781368395977323218, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
       propertyPath: inventoryUI
       value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7337046418264200616, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
-      propertyPath: maxHP
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 7337046418264200616, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
-      propertyPath: moveSpeed
-      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7707758155450303520, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
       propertyPath: inventoryUI

@@ -25,7 +25,7 @@ public static class WinFlowValidator {
 
         // Helper to trigger win and log stars based on HP ratio
         void TestWin(float hpRatio, string label) {
-            playerStats.WinFlowSetCurrentHP(hpRatio);
+            typeof(PlayerStats).GetProperty(nameof(PlayerStats.CurrentHealth)).SetValue(playerStats, playerStats.MaxHealth * hpRatio);
             int bossClearedCount = 0;
             void OnBossCleared() => bossClearedCount++;
             encounter.BossCleared += OnBossCleared;

@@ -13,10 +13,7 @@ public class ConsumableItemSO : ItemSO, IDestroyableItem, IItemAction
 
     public bool PerformAction(GameObject character)
     {
-        foreach (ModifierData data in modifiersData)
-        {
-            data.statModifier.AffectCharacter(character, data.value);
-        }
+        PlayerStatModifierSO.ApplyAll(modifiersData, character);
         return true;
     }
 }

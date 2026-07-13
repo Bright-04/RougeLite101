@@ -11,5 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 11fe0c639086c1345af89fb0283ab5fd, type: 3}
   m_Name: HealthModifier
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatHealthModifierSO
+  m_EditorClassIdentifier: Assembly-CSharp::RestoreModifierSO
   modifierName: Restored HP
+  resource: 0

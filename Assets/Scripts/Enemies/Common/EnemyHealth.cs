@@ -124,14 +124,19 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
 
     private void GiveRewards()
     {
-        if (PlayerMovement.Instance != null && PlayerMovement.Instance.TryGetComponent(out PlayerMoney money))
+        if (PlayerMovement.Instance == null)
+        {
+            return;
+        }
+
+        if (PlayerMovement.Instance.TryGetComponent(out PlayerMoney money))
         {
             money.AddGold(goldReward);
         }
 
-        if (ExpManager.Instance != null)
+        if (PlayerMovement.Instance.TryGetComponent(out PlayerStats stats))
         {
-            ExpManager.Instance.GainExperience(expReward);
+            stats.GainExperience(expReward);
         }
     }
 }

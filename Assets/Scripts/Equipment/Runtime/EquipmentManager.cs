@@ -693,10 +693,7 @@ public class EquipmentManager : MonoBehaviour
 
         EquipIntoSlot(slot, weapon);
 
-        foreach (ModifierData data in weapon.modifiersData)
-        {
-            data.statModifier.AffectCharacter(gameObject, data.value);
-        }
+        PlayerStatModifierSO.ApplyAll(weapon.modifiersData, gameObject);
     }
 
     private void ClearLoadedWeapons()
@@ -712,10 +709,7 @@ public class EquipmentManager : MonoBehaviour
     {
         if (weapon == null) return;
 
-        foreach (ModifierData data in weapon.modifiersData)
-        {
-            data.statModifier.AffectCharacter(gameObject, -data.value);
-        }
+        PlayerStatModifierSO.RemoveAll(weapon.modifiersData, gameObject);
     }
 
     public void ReapplyWeaponBuffs()
@@ -729,9 +723,6 @@ public class EquipmentManager : MonoBehaviour
         if (weapon == null)
             return;
 
-        foreach (ModifierData data in weapon.modifiersData)
-        {
-            data.statModifier.AffectCharacter(gameObject, data.value);
-        }
+        PlayerStatModifierSO.ApplyAll(weapon.modifiersData, gameObject);
     }
 }

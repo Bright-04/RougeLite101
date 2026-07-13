@@ -19,7 +19,6 @@ GameObject:
   - component: {fileID: 1339241568981859123}
   - component: {fileID: 4215567663166107315}
   - component: {fileID: 6630334986598602266}
-  - component: {fileID: 6449599854977480468}
   - component: {fileID: -4104276699102849048}
   - component: {fileID: 7707758155450303520}
   - component: {fileID: 8703753072280480964}
@@ -119,7 +118,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18a609612324908469e60e62fed14b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 10
   aimPivot: {fileID: 0}
   dashSpeed: 10
   dashDuration: 0.2
@@ -226,41 +224,32 @@ MonoBehaviour:
   armorController: {fileID: 0}
   inventoryController: {fileID: 0}
   fallbackHubSceneName: GameHome
-  maxHP: 100
-  currentHP: 0
-  hpRegen: 0
-  maxMana: 100
-  currentMana: 0
-  manaRegen: 1
-  maxStamina: 50
-  currentStamina: 0
-  staminaRegen: 2
-  attackDamage: 4
-  abilityPower: 5
-  defense: 1
-  critChance: 0.1
-  critDamage: 1.5
-  luck: 0
+  sheet:
+    baseValues:
+      maxHealth: 100
+      maxMana: 100
+      manaRegen: 1
+      attackDamage: 4
+      abilityPower: 5
+      defense: 1
+      critChance: 0.1
+      critDamage: 1.5
+      luck: 0
+      moveSpeed: 10
+    growthPerLevel:
+      maxHealth: 10
+      maxMana: 20
+      manaRegen: 0.2
+      attackDamage: 2
+      abilityPower: 1
+      defense: 1
+      critChance: 0
+      critDamage: 0
+      luck: 0
+      moveSpeed: 0
+    firstLevelExperience: 10
+    experienceGrowth: 1.5
   damageCooldown: 0.75
-  damageTimer: 0
-  isDead: 0
-  moveSpeed: 10
-  currentExp: 0
-  levelUpExp: 10
-  level: 0
-  buffMaxHP: 0
-  buffHpRegen: 0
-  buffMaxMana: 0
-  buffManaRegen: 0
-  buffMaxStamina: 0
-  buffStaminaRegen: 0
-  buffAttackDamage: 0
-  buffAbilityPower: 0
-  buffDefense: 0
-  buffCritChance: 0
-  buffCritDamage: 0
-  buffLuck: 0
-  buffSpeed: 0
 --- !u!114 &6817578523957917170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331,29 +320,6 @@ MonoBehaviour:
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   forceColorFlash: 0
   targetRenderer: {fileID: 0}
---- !u!114 &6449599854977480468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1918963932709273604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2a80d75678f37241910668e0457a09a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerStats: {fileID: 7337046418264200616}
-  expMultiplier: 1.5
-  hpGrowth: 10
-  manaGrowth: 20
-  staminaGrowth: 5
-  attackDamageGrowth: 2
-  abilityPowerGrowth: 1
-  defenseGrowth: 1
-  hpRegenGrowth: 0.1
-  manaRegenGrowth: 0.2
-  staminaRegenGrowth: 0.1
 --- !u!96 &-4104276699102849048
 TrailRenderer:
   serializedVersion: 4

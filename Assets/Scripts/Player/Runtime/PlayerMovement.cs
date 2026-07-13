@@ -11,7 +11,6 @@ public class PlayerMovement : MonoBehaviour
 
     public static PlayerMovement Instance;
 
-    [SerializeField] private float moveSpeed = 10f;
     [SerializeField] private Transform aimPivot;
     
     private PlayerControls playerControls;
@@ -47,11 +46,6 @@ public class PlayerMovement : MonoBehaviour
         mySpriteRender = GetComponent<SpriteRenderer>();
         knockback = GetComponent<Knockback>();
         playerStats = GetComponent<PlayerStats>();
-        if(playerStats != null)
-        {
-            moveSpeed = playerStats.GetMoveSpeed();
-        }
-
         EnsureAimPivot();
     }
 
@@ -240,12 +234,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Move()
     {
-        rb.MovePosition(rb.position + movement * (GetTotalMoveSpeed() * Time.fixedDeltaTime));
-    }
-
-    private float GetTotalMoveSpeed()
-    {
-        return Mathf.Max(0f, moveSpeed);
+        rb.MovePosition(rb.position + movement * (playerStats.Get(StatType.MoveSpeed) * Time.fixedDeltaTime));
     }
 
     private void EnsureAimPivot()

@@ -9,7 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd8e19a62f664af4cbff8c4ca65a7eb6, type: 3}
+  m_Script: {fileID: 11500000, guid: cec09fa959418534688a55e1e4341469, type: 3}
   m_Name: CritDamageModifier
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatCritDamageModifierSO
+  m_EditorClassIdentifier: Assembly-CSharp::StatBonusModifierSO
   modifierName: Buff Crit Damage
+  stat: 7

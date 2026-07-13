@@ -45,13 +45,13 @@ public class PlayerUI : MonoBehaviour
         
         if (healthSlider != null)
         {
-            healthSlider.maxValue = playerStats.GetMaxHP();
-            healthSlider.value = playerStats.GetCurrentHP();
+            healthSlider.maxValue = playerStats.MaxHealth;
+            healthSlider.value = playerStats.CurrentHealth;
         }
 
         if (hpText != null)
         {
-            hpText.text = $"{Mathf.FloorToInt(playerStats.GetCurrentHP())} / {playerStats.GetMaxHP()}";
+            hpText.text = $"{Mathf.FloorToInt(playerStats.CurrentHealth)} / {playerStats.MaxHealth}";
         }
             
     }
@@ -62,13 +62,13 @@ public class PlayerUI : MonoBehaviour
 
         if (manaSlider != null)
         {
-            manaSlider.maxValue = playerStats.GetMaxMana();
-            manaSlider.value = playerStats.GetCurrentMana();
+            manaSlider.maxValue = playerStats.MaxMana;
+            manaSlider.value = playerStats.CurrentMana;
         }
 
         if (manaText != null)
         {
-            manaText.text = $"{Mathf.FloorToInt(playerStats.GetCurrentMana())} / {playerStats.GetMaxMana()}";
+            manaText.text = $"{Mathf.FloorToInt(playerStats.CurrentMana)} / {playerStats.MaxMana}";
         }
             
     }
