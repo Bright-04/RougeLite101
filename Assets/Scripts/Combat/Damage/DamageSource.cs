@@ -23,11 +23,6 @@ public class DamageSource : MonoBehaviour
         alreadyHit.Clear();
     }
 
-    private void OnDisable()
-    {
-        // Damage source deactivated
-    }
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (alreadyHit.Contains(other)) return;
@@ -36,22 +31,9 @@ public class DamageSource : MonoBehaviour
         {
             alreadyHit.Add(other); // Add to the block list so we only hit once per activation
 
-            float finalDamage = baseDamage;
-
-            // Get the player's stats for AD and Crit
-            PlayerStats stats = PlayerMovement.Instance.GetComponent<PlayerStats>();
-            if (stats != null)
-            {
-                finalDamage += stats.Get(StatType.AttackDamage);
-
-                if (Random.value < stats.Get(StatType.CritChance))
-                {
-                    finalDamage *= stats.Get(StatType.CritDamage);
-                }
-            }
-
-            damageable.TakeDamage(Mathf.RoundToInt(finalDamage));
-            DdaTelemetryService.Instance?.RecordDamageDealt(finalDamage, nameof(DamageSource));
+            PlayerMovement player = PlayerMovement.Instance;
+            PlayerStats stats = player != null ? player.GetComponent<PlayerStats>() : null;
+            PlayerDamage.Hit(damageable, PlayerDamage.Weapon(baseDamage, stats));
         }
     }
 

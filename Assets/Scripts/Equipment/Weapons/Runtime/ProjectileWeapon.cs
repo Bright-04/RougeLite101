@@ -9,14 +9,13 @@ public class ProjectileWeapon : Weapon
     [SerializeField] private Transform defaultShootPoint;
 
     protected float projectileSpeed = 15f;
-    protected int projectileDamage = 1;
+    protected int weaponDamage = 1;
     protected float projectileRange = 10f;
     protected int projectileCount = 1;
     protected float spreadAngle = 0f;
 
     private SpriteRenderer spriteRenderer;
     private WeaponController weaponController;
-    private Quaternion aimRotation = Quaternion.identity;
     private Vector2 aimDirection = Vector2.right;
 
     private void Awake()
@@ -47,7 +46,7 @@ public class ProjectileWeapon : Weapon
         }
 
         projectileSpeed = definition.ProjectileSpeed;
-        projectileDamage = definition.Damage;
+        weaponDamage = definition.Damage;
         projectileRange = definition.Range;
         projectileCount = Mathf.Max(1, definition.ProjectileCount);
         spreadAngle = definition.SpreadAngle;
@@ -84,44 +83,22 @@ public class ProjectileWeapon : Weapon
             return;
         }
 
+        PlayerStats player = GetComponentInParent<PlayerStats>();
         int count = Mathf.Max(1, projectileCount);
         float angleStep = count > 1 ? spreadAngle / (count - 1) : 0f;
         float startAngle = count > 1 ? -spreadAngle * 0.5f : 0f;
 
         for (int i = 0; i < count; i++)
         {
-            Quaternion rotation = aimRotation * Quaternion.Euler(0f, 0f, startAngle + angleStep * i);
-            if (projectilePrefab.GetComponent<FireballSpell>() != null)
+            Vector2 direction = Quaternion.Euler(0f, 0f, startAngle + angleStep * i) * aimDirection;
+            GameObject projectile = ProjectilePool.Instance.Get(projectilePrefab, GetProjectileSpawnPosition(), Quaternion.identity);
+            if (projectile.TryGetComponent(out PlayerProjectile playerProjectile))
             {
-                rotation *= Quaternion.Euler(0f, 0f, 180f);
+                playerProjectile.Launch(direction, PlayerDamage.Weapon(weaponDamage, player), projectileSpeed, projectileRange);
             }
 
-            Vector3 spawnPos = GetProjectileSpawnPosition();
-            GameObject projectile = ProjectilePool.Instance.Get(projectilePrefab, spawnPos, rotation);
-            if (projectile == null)
-            {
-                continue;
-            }
-
-            InitializeProjectile(projectile);
             ApplyProjectileSorting(projectile, sortingSource);
             projectile.SetActive(true);
-        }
-    }
-
-    private void InitializeProjectile(GameObject projectile)
-    {
-        WeaponProjectile weaponProjectile = projectile.GetComponent<WeaponProjectile>();
-        if (weaponProjectile != null)
-        {
-            weaponProjectile.Initialize(projectileSpeed, projectileDamage, projectileRange);
-            return;
-        }
-
-        FireballSpell fireballSpell = projectile.GetComponent<FireballSpell>();
-        if (fireballSpell != null)
-        {
-            fireballSpell.Initialize(projectileSpeed, projectileDamage, projectileRange);
         }
     }
 
@@ -181,8 +158,6 @@ public class ProjectileWeapon : Weapon
         }
 
         aimDirection = currentAimDirection.normalized;
-        float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
-        aimRotation = Quaternion.Euler(0f, 0f, angle);
     }
 
     private Vector3 GetProjectileSpawnPosition()

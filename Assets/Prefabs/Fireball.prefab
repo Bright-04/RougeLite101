@@ -157,9 +157,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7383606399532893072}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a13b836e896d454a821d3a1f45a9741, type: 3}
+  m_Script: {fileID: 11500000, guid: edc8bb069d30439ca2ee656f4253b055, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
   lifetime: 2
-  damage: 10
+  spriteAngle: 180

@@ -437,9 +437,7 @@ public class MeleeWeapon : Weapon
         }
 
         proceduralHitTargets.Add(damageableComponent.gameObject.GetInstanceID());
-        int finalDamage = ComputeFinalDamage();
-        damageable.TakeDamage(finalDamage);
-        DdaTelemetryService.Instance?.RecordDamageDealt(finalDamage, nameof(MeleeWeapon));
+        PlayerDamage.Hit(damageable, ComputeFinalDamage());
 
         if (weaponDefinition != null && weaponDefinition.Knockback > 0f)
         {
@@ -459,23 +457,9 @@ public class MeleeWeapon : Weapon
 
     private int ComputeFinalDamage()
     {
-        float finalDamage = weaponDefinition != null ? weaponDefinition.Damage : 1f;
-        PlayerStats stats = playerMovement != null ? playerMovement.GetComponent<PlayerStats>() : null;
-        if (stats == null && PlayerMovement.Instance != null)
-        {
-            stats = PlayerMovement.Instance.GetComponent<PlayerStats>();
-        }
-
-        if (stats != null)
-        {
-            finalDamage += stats.Get(StatType.AttackDamage);
-            if (Random.value < stats.Get(StatType.CritChance))
-            {
-                finalDamage *= stats.Get(StatType.CritDamage);
-            }
-        }
-
-        return Mathf.RoundToInt(finalDamage);
+        PlayerMovement player = playerMovement != null ? playerMovement : PlayerMovement.Instance;
+        PlayerStats stats = player != null ? player.GetComponent<PlayerStats>() : null;
+        return PlayerDamage.Weapon(weaponDefinition != null ? weaponDefinition.Damage : 1f, stats);
     }
 
     private static bool TryResolveDamageable(Collider2D target, out IDamageable damageable, out Component damageableComponent)

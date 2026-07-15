@@ -103,23 +103,23 @@ public class SpellCaster : MonoBehaviour
         if (!string.IsNullOrEmpty(spell.castAnimation))
             animator.SetTrigger(spell.castAnimation);
 
-        if (spell.spellPrefab != null)
+        if (spell.spellPrefab == null)
         {
-            if (spell.spellPrefab.GetComponent<FireballSpell>())
-            {
-                Vector2 spawnPos = (Vector2)transform.position + Vector2.up * 0.5f;
-                Vector2 dir = (mouseWorldPos - spawnPos).normalized;
-                GameObject proj = Instantiate(spell.spellPrefab, spawnPos, Quaternion.identity);
+            return;
+        }
 
-                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-                proj.transform.rotation = Quaternion.Euler(0, 0, angle + 180);
-            }
-            else if (spell.spellPrefab.GetComponent<LightningSpell>())
-            {
-                Instantiate(spell.spellPrefab, mouseWorldPos, Quaternion.identity);
-            }
+        int damage = PlayerDamage.Spell(spell.damage, stats.Sheet);
+        Vector2 handPosition = (Vector2)transform.position + Vector2.up * 0.5f;
+        bool isThrown = spell.spellPrefab.GetComponent<PlayerProjectile>() != null;
+        GameObject effect = Instantiate(spell.spellPrefab, isThrown ? handPosition : mouseWorldPos, Quaternion.identity);
+
+        if (effect.TryGetComponent(out PlayerProjectile projectile))
+        {
+            projectile.Launch(mouseWorldPos - handPosition, damage);
+        }
+        else if (effect.TryGetComponent(out LightningSpell lightning))
+        {
+            lightning.Strike(damage);
         }
     }
-
-
 }

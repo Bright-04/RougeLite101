@@ -285,7 +285,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             return;
         }
 
-        FireballSpell playerFireball = projectileObject.GetComponent<FireballSpell>();
+        PlayerProjectile playerFireball = projectileObject.GetComponent<PlayerProjectile>();
         if (playerFireball != null)
         {
             playerFireball.enabled = false;

@@ -257,7 +257,7 @@ public sealed class DdaTelemetryService : MonoBehaviour
         activeRoom.hitsTaken += 1;
     }
 
-    public void RecordDamageDealt(float actualDamage, string sourceName = null)
+    public void RecordDamageDealt(float actualDamage)
     {
         if (activeRoom == null || actualDamage <= 0f)
         {
