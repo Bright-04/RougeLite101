@@ -25,12 +25,12 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
     [SerializeField] private GameObject skill1SlashHitbox;
 
     [Header("Skill 2 - Circular Fireballs")]
-    [SerializeField] private GameObject fireballProjectilePrefab;
+    [SerializeField] private EnemyProjectile fireballProjectilePrefab;
     [SerializeField] private int fireballCount = 12;
     [SerializeField] private float fireballDelay = 0.05f;
 
     [Header("Skill 3 - Edge Slash (from Bnny_EdgeTop)")]
-    [SerializeField] private GameObject bigSlashProjectilePrefab;
+    [SerializeField] private EnemyProjectile bigSlashProjectilePrefab;
     [SerializeField] private float skill3ChargeTime = 1.5f;
     [SerializeField] private float skill3ReleaseDuration = 0.7f;
 
@@ -78,7 +78,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
         if (edgeObj != null)
         {
             edgeTop = edgeObj.transform;
-            Debug.Log("[BNNY] Found Bnny_EdgeTop – Skill 3 enabled.");
         }
         else
         {
@@ -94,7 +93,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
 
         if (!isActing && distToSpawn <= detectionRange)
         {
-            Debug.Log("[BNNY] Player in range, starting behaviour loop.");
             StartCoroutine(BehaviourLoop());
         }
     }
@@ -107,7 +105,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
         {
             if (player == null)
             {
-                Debug.Log("[BNNY] Player null, stopping loop.");
                 isActing = false;
                 yield break;
             }
@@ -115,7 +112,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
             float distToSpawn = Vector2.Distance(player.position, spawnPosition);
             if (distToSpawn > detectionRange)
             {
-                Debug.Log("[BNNY] Player left range, returning to spawn.");
                 transform.position = spawnPosition;
                 transform.rotation = Quaternion.identity;
                 isActing = false;
@@ -123,7 +119,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
             }
 
             int skill = GetNextSkillIndex();
-            Debug.Log($"[BNNY] Using SKILL {skill}");
 
             switch (skill)
             {
@@ -177,7 +172,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
 
     private IEnumerator Skill1_TeleportBehindSlash()
     {
-        Debug.Log("[BNNY] Skill 1 START");
 
         TrySetTrigger(SKILL1_TRIGGER);
 
@@ -185,7 +179,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
 
         if (player == null)
         {
-            Debug.Log("[BNNY] Skill 1 abort: player null");
             yield break;
         }
 
@@ -194,7 +187,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
         if (dir == Vector2.zero) dir = Vector2.right;
 
         Vector3 behindPos = player.position - (Vector3)(dir * behindDistance);
-        Debug.Log("[BNNY] Skill 1 teleport to " + behindPos);
         transform.position = behindPos;
 
         // Face player (this part was already working for you)
@@ -205,7 +197,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
         // Spawn slash hitbox
         if (skill1SlashHitbox != null)
         {
-            Debug.Log("[BNNY] Skill 1 spawn slash hitbox");
             Instantiate(
                 skill1SlashHitbox,
                 transform.position,
@@ -219,7 +210,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
 
         yield return new WaitForSeconds(skill1SlashDuration);
 
-        Debug.Log("[BNNY] Skill 1 return to spawn");
         transform.position = spawnPosition;
         transform.rotation = Quaternion.identity;
     }
@@ -231,7 +221,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
 
     private IEnumerator Skill2_CircleFireballs()
     {
-        Debug.Log("[BNNY] Skill 2 START");
 
         if (fireballProjectilePrefab == null)
         {
@@ -250,14 +239,12 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
             float angle = (360f / fireballCount) * i;
             Quaternion rot = Quaternion.Euler(0f, 0f, angle);
 
-            Debug.Log($"[BNNY] Skill 2 spawn fireball {i} at angle {angle}");
-            Instantiate(fireballProjectilePrefab, origin, rot);
+            Instantiate(fireballProjectilePrefab, origin, rot).Launch(rot * Vector2.right);
 
             if (fireballDelay > 0f)
                 yield return new WaitForSeconds(fireballDelay);
         }
 
-        Debug.Log("[BNNY] Skill 2 END");
     }
 
     #endregion
@@ -266,7 +253,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
 
     private IEnumerator Skill3_EdgeSlash()
     {
-        Debug.Log("[BNNY] Skill 3 START");
 
         if (bigSlashProjectilePrefab == null)
         {
@@ -281,7 +267,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
         }
 
         // 1) Teleport to top
-        Debug.Log("[BNNY] Skill 3 teleport to " + edgeTop.position);
         transform.position = edgeTop.position;
 
         // NO rotation changes – use natural sprite orientation
@@ -301,13 +286,8 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
         // 3) Play RELEASE animation
         TrySetTrigger(SKILL3_RELEASE_TRIGGER);
 
-        // Spawn big slash (BnnyBigSlashProjectile moves it straight down)
-        Debug.Log("[BNNY] Skill 3 spawn big slash");
-        Instantiate(
-            bigSlashProjectilePrefab,
-            transform.position,
-            Quaternion.identity
-        );
+        // Spawn big slash straight down
+        Instantiate(bigSlashProjectilePrefab, transform.position, Quaternion.identity).Launch(Vector2.down);
 
         // ⏱ 4) Let RELEASE animation play fully
         // This should match your release clip length in seconds
@@ -328,7 +308,6 @@ public class BnnyAI : MonoBehaviour, IEnemyBehaviour
         if (animator != null)
             animator.speed = originalSpeed;
 
-        Debug.Log("[BNNY] Skill 3 return to spawn");
         transform.position = spawnPosition;
         transform.rotation = Quaternion.identity;
     }

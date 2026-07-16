@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8511756176972904410}
   - component: {fileID: 6942055763379599924}
   - component: {fileID: 7672344950677090097}
+  - component: {fileID: 4489165554164819587}
   m_Layer: 0
   m_Name: EnergBall
   m_TagString: Untagged
@@ -165,8 +166,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 851c0579ed06b44408e764419ae85d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergyBall
-  damage: 10
-  lifetime: 5
+  speed: 6
+  stopsAtWalls: 0
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  turnsToDirection: 0
+  spriteAngle: 0
 --- !u!50 &7672344950677090097
 Rigidbody2D:
   serializedVersion: 5
@@ -182,7 +188,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -194,3 +200,20 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &4489165554164819587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9139502079740314618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e5e56fa1f8471468f27d14728ebf82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
+  damage: 10
+  knockbackForce: 0
+  isBossAttack: 0
+  destroyOnHit: 1
+  lifetime: 0

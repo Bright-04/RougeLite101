@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 898323584031225695}
   - component: {fileID: 8386110282821565820}
   - component: {fileID: 6835778393364660234}
-  - component: {fileID: 721048126802878847}
+  - component: {fileID: 3141813183981073989}
   m_Layer: 0
   m_Name: ArrowStrike
   m_TagString: Untagged
@@ -162,7 +162,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.402236, y: 1.2231529}
   m_EdgeRadius: 0
---- !u!114 &721048126802878847
+--- !u!114 &3141813183981073989
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -171,7 +171,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 353946707331569961}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8393063ff15e7d34abbd0eabef29a642, type: 3}
+  m_Script: {fileID: 11500000, guid: 43e5e56fa1f8471468f27d14728ebf82, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ArrowStrike
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
   damage: 10
+  knockbackForce: 0
+  isBossAttack: 0
+  destroyOnHit: 0
+  lifetime: 0

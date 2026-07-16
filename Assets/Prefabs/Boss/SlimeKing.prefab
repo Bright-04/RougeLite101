@@ -240,7 +240,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3e46ce1257692c4a91f35c0c0a1de7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossLayerName: Enemy
   playerLayerName: Player
   detectionRange: 20
   attackRange: 5
@@ -250,9 +249,10 @@ MonoBehaviour:
   shadowStayDuration: 0.5
   jumpImpactRadius: 1.2
   jumpDamage: 30
+  jumpKnockbackForce: 15
   jumpShadowPrefab: {fileID: 6732982517423490798, guid: 8da2b13d851c5c843beaa59e6b5969fe, type: 3}
   jumpCooldown: 5
-  projectilePrefab: {fileID: 2999882574704112946, guid: 9bceaafc71e21294897a8c88d8edc242, type: 3}
+  projectilePrefab: {fileID: 4450038565501130734, guid: 9bceaafc71e21294897a8c88d8edc242, type: 3}
   projectileCount: 8
   projectileRadius: 2.2
   delayBeforeLaunch: 1.5

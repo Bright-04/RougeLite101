@@ -3,9 +3,6 @@ using UnityEngine;
 /// <summary>Enemy health that uses the boss bar, can be invulnerable, and adapts to the player only a little.</summary>
 public class BossHealth : EnemyHealth
 {
-    private const float MinHealthMultiplier = 0.8f;
-    private const float MaxHealthMultiplier = 1.25f;
-
     [Header("Boss")]
     [SerializeField] private string bossName = "Boss";
 
@@ -13,14 +10,11 @@ public class BossHealth : EnemyHealth
 
     protected override bool CanTakeDamage => !isInvulnerable;
 
+    protected override bool IsBoss => true;
+
     public void SetInvulnerable(bool value)
     {
         isInvulnerable = value;
-    }
-
-    protected override float LimitHealthMultiplier(float multiplier)
-    {
-        return Mathf.Clamp(multiplier, MinHealthMultiplier, MaxHealthMultiplier);
     }
 
     protected override void ShowHealthBar()

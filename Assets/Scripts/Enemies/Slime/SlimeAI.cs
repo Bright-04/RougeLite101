@@ -1254,28 +1254,9 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             return;
         }
 
-        PlayerStats playerStats = playerTransform.GetComponent<PlayerStats>();
-        if (playerStats == null)
-        {
-            LogAttack("missing PlayerStats");
-            return;
-        }
-
         hasAppliedAttackDamage = true;
         attackHitCount++;
-        float multiplier = DdaTelemetryService.Instance != null ? DdaTelemetryService.Instance.currentModifiers.DamageMultiplier : 1f;
-        float actualDamage = Mathf.Max(attackDamage, 25f) * multiplier;
-        playerStats.TakeDamage(actualDamage);
-
-        if (playerTransform.TryGetComponent(out Knockback playerKnockback))
-        {
-            playerKnockback.GetKnockedBack(transform, attackKnockbackForce);
-        }
-
-        if (playerTransform.TryGetComponent(out Flash playerFlash))
-        {
-            StartCoroutine(playerFlash.FlashRoutine());
-        }
+        EnemyDamage.Hit(playerTransform.gameObject, attackDamage, false, transform, attackKnockbackForce);
 
         LogAttack($"hit damage={attackDamage:F1}");
     }

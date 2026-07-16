@@ -26,24 +26,13 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     [SerializeField] private float aimWindupTime = 0.45f;
     [SerializeField] private float postShotRecoveryTime = 0.5f;
     [SerializeField] private float projectileSpeed = 6f;
-    [SerializeField] private float projectileDamage = 8f;
     [SerializeField] private float projectileSpawnOffset = 0.9f;
-    [SerializeField] private float projectileVisualRotationOffset = 180f;
-    [SerializeField] private GameObject fireballProjectilePrefab;
+    [SerializeField] private EnemyProjectile fireballProjectilePrefab;
     [SerializeField] private Transform firePoint;
-
-#pragma warning disable 0414
-    [Header("Legacy Charge Tuning")]
-    [SerializeField] private float prepareTime = 0.6f;
-    [SerializeField] private float chargeSpeed = 12f;
-    [SerializeField] private float chargeDuration = 0.5f;
-    [SerializeField] private float cooldownTime = 1.0f;
-#pragma warning restore 0414
 
     [Header("Visual Effects")]
     [SerializeField] private float prepareFlashSpeed = 10f;
     [SerializeField] private Color prepareColor = new Color(1f, 0.3f, 0.3f, 1f);
-    [SerializeField] private Color chargeColor = new Color(1f, 0f, 0f, 1f);
 
     [Header("Roaming")]
     [SerializeField] private float roamRadius = 2f;
@@ -53,47 +42,22 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     private BatPathFinding batPathFinding;
     private Transform playerTransform;
     private SpriteRenderer spriteRenderer;
-    private EnemyDamageSource contactDamageSource;
     private Color originalColor;
     private Vector3 originalScale;
     private Vector2 roamCenter;
     private float roamAngle;
     private float nextShootTime;
 
-    private float baseDetectionRange;
-    private float basePreferredAttackRange;
-    private float baseMinimumDistanceFromPlayer;
-    private float baseRepositionSpeed;
-    private float baseShootCooldown;
-    private float baseAimWindupTime;
-    private float basePostShotRecoveryTime;
-    private float baseProjectileSpeed;
-    private float baseProjectileDamage;
+    // The adaptive difficulty makes bats notice, move, aim and shoot faster or slower.
+    private float pace = 1f;
 
-    private float currentDetectionRange;
-    private float currentPreferredAttackRange;
-    private float currentMinimumDistanceFromPlayer;
-    private float currentRepositionSpeed;
-    private float currentShootCooldown;
-    private float currentAimWindupTime;
-    private float currentPostShotRecoveryTime;
-    private float currentProjectileSpeed;
-    private float currentProjectileDamage;
+    private float DetectionRange => detectionRange * pace;
 
     private void Awake()
     {
         batPathFinding = GetComponent<BatPathFinding>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        contactDamageSource = GetComponent<EnemyDamageSource>();
         state = BatAIState.Idle;
-
-        CacheBaseValues();
-        ResetCurrentValues();
-
-        if (contactDamageSource != null)
-        {
-            contactDamageSource.enabled = false;
-        }
     }
 
     private void Start()
@@ -126,7 +90,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
             float distance = Vector2.Distance(transform.position, playerTransform.position);
 
-            if (distance > currentDetectionRange)
+            if (distance > DetectionRange)
             {
                 state = BatAIState.Idle;
                 RestoreVisuals();
@@ -172,14 +136,14 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
         float rad = roamAngle * Mathf.Deg2Rad;
         Vector2 offset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * roamRadius;
-        batPathFinding.SetMoveSpeed(currentRepositionSpeed);
+        batPathFinding.SetMoveSpeed(repositionSpeed * pace);
         batPathFinding.MoveTo(roamCenter + offset);
     }
 
     private bool ShouldReposition(float distance)
     {
-        return distance > currentPreferredAttackRange + 0.35f ||
-               distance < currentMinimumDistanceFromPlayer;
+        return distance > preferredAttackRange + 0.35f ||
+               distance < minimumDistanceFromPlayer;
     }
 
     private void Reposition(float distance)
@@ -198,11 +162,11 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             fromPlayer = Random.insideUnitCircle.normalized;
         }
 
-        Vector2 targetPosition = distance < currentMinimumDistanceFromPlayer
-            ? batPosition + fromPlayer * currentMinimumDistanceFromPlayer
-            : playerPosition + fromPlayer * currentPreferredAttackRange;
+        Vector2 targetPosition = distance < minimumDistanceFromPlayer
+            ? batPosition + fromPlayer * minimumDistanceFromPlayer
+            : playerPosition + fromPlayer * preferredAttackRange;
 
-        batPathFinding.SetMoveSpeed(currentRepositionSpeed);
+        batPathFinding.SetMoveSpeed(repositionSpeed * pace);
         batPathFinding.MoveTo(targetPosition);
         FacePlayer();
     }
@@ -212,7 +176,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         state = BatAIState.Aiming;
         batPathFinding?.StopMoving();
 
-        float timer = currentAimWindupTime;
+        float timer = aimWindupTime / pace;
         while (timer > 0f && playerTransform != null)
         {
             FacePlayer();
@@ -226,8 +190,8 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         RestoreVisuals();
 
         state = BatAIState.Recovering;
-        nextShootTime = Time.time + currentShootCooldown + currentPostShotRecoveryTime;
-        yield return new WaitForSeconds(currentPostShotRecoveryTime);
+        nextShootTime = Time.time + (shootCooldown + postShotRecoveryTime) / pace;
+        yield return new WaitForSeconds(postShotRecoveryTime / pace);
     }
 
     private void FireProjectile()
@@ -248,48 +212,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             ? firePoint.position
             : (Vector3)(aimOrigin + direction * projectileSpawnOffset);
 
-        GameObject projectileObject = fireballProjectilePrefab != null
-            ? Instantiate(fireballProjectilePrefab, spawnPosition, GetProjectileRotation(direction))
-            : CreateFallbackProjectile(spawnPosition);
-
-        DisablePlayerFireballBehaviour(projectileObject);
-        BatFireballProjectile projectile = projectileObject.GetComponent<BatFireballProjectile>();
-        if (projectile == null)
-        {
-            projectile = projectileObject.AddComponent<BatFireballProjectile>();
-        }
-
-        projectile.Initialize(gameObject, direction, currentProjectileSpeed, currentProjectileDamage, projectileVisualRotationOffset);
-    }
-
-    private Quaternion GetProjectileRotation(Vector2 direction)
-    {
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        return Quaternion.Euler(0f, 0f, angle + projectileVisualRotationOffset);
-    }
-
-    private GameObject CreateFallbackProjectile(Vector3 spawnPosition)
-    {
-        GameObject projectileObject = new GameObject("BatFireball");
-        projectileObject.transform.position = spawnPosition;
-        CircleCollider2D collider = projectileObject.AddComponent<CircleCollider2D>();
-        collider.isTrigger = true;
-        collider.radius = 0.25f;
-        return projectileObject;
-    }
-
-    private void DisablePlayerFireballBehaviour(GameObject projectileObject)
-    {
-        if (projectileObject == null)
-        {
-            return;
-        }
-
-        PlayerProjectile playerFireball = projectileObject.GetComponent<PlayerProjectile>();
-        if (playerFireball != null)
-        {
-            playerFireball.enabled = false;
-        }
+        Instantiate(fireballProjectilePrefab, spawnPosition, Quaternion.identity).Launch(direction, projectileSpeed * pace);
     }
 
     private void TryFindPlayer()
@@ -330,51 +253,13 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         }
     }
 
-    private void CacheBaseValues()
-    {
-        baseDetectionRange = detectionRange;
-        basePreferredAttackRange = preferredAttackRange;
-        baseMinimumDistanceFromPlayer = minimumDistanceFromPlayer;
-        baseRepositionSpeed = repositionSpeed;
-        baseShootCooldown = shootCooldown;
-        baseAimWindupTime = aimWindupTime;
-        basePostShotRecoveryTime = postShotRecoveryTime;
-        baseProjectileSpeed = projectileSpeed;
-        baseProjectileDamage = projectileDamage;
-    }
-
-    private void ResetCurrentValues()
-    {
-        currentDetectionRange = baseDetectionRange;
-        currentPreferredAttackRange = basePreferredAttackRange;
-        currentMinimumDistanceFromPlayer = baseMinimumDistanceFromPlayer;
-        currentRepositionSpeed = baseRepositionSpeed;
-        currentShootCooldown = baseShootCooldown;
-        currentAimWindupTime = baseAimWindupTime;
-        currentPostShotRecoveryTime = basePostShotRecoveryTime;
-        currentProjectileSpeed = baseProjectileSpeed;
-        currentProjectileDamage = baseProjectileDamage;
-    }
-
     public void InitializeDda(DdaRuntimeModifiers modifiers)
     {
-        if (modifiers == null) return;
-
-        currentDetectionRange = baseDetectionRange * modifiers.SpeedMultiplier;
-        currentPreferredAttackRange = basePreferredAttackRange;
-        currentMinimumDistanceFromPlayer = baseMinimumDistanceFromPlayer;
-        currentRepositionSpeed = baseRepositionSpeed * modifiers.SpeedMultiplier;
-        currentAimWindupTime = baseAimWindupTime / modifiers.SpeedMultiplier;
-        currentPostShotRecoveryTime = basePostShotRecoveryTime / modifiers.SpeedMultiplier;
-        currentProjectileSpeed = baseProjectileSpeed * modifiers.SpeedMultiplier;
-        currentProjectileDamage = baseProjectileDamage * modifiers.DamageMultiplier;
-        currentShootCooldown = baseShootCooldown / modifiers.SpeedMultiplier;
-
-        Debug.Log(
-            $"[DDA] BatAI speed={currentRepositionSpeed:0.##} cooldown={currentShootCooldown:0.##} projDamage={currentProjectileDamage:0.##} projSpeed={currentProjectileSpeed:0.##}",
-            this);
+        if (modifiers != null)
+        {
+            pace = modifiers.SpeedMultiplier;
+        }
     }
-
 
     private void OnDisable()
     {
@@ -385,12 +270,12 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, Application.isPlaying ? currentDetectionRange : detectionRange);
+        Gizmos.DrawWireSphere(transform.position, DetectionRange);
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, Application.isPlaying ? currentPreferredAttackRange : preferredAttackRange);
+        Gizmos.DrawWireSphere(transform.position, preferredAttackRange);
 
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, Application.isPlaying ? currentMinimumDistanceFromPlayer : minimumDistanceFromPlayer);
+        Gizmos.DrawWireSphere(transform.position, minimumDistanceFromPlayer);
     }
 }

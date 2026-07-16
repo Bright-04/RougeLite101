@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 8504501167714414018}
   - component: {fileID: 2187367460977538988}
   - component: {fileID: -3275650231417626477}
-  - component: {fileID: 200860646215990198}
   - component: {fileID: 3105879276156502458}
+  - component: {fileID: 4805958783469390884}
   m_Layer: 6
   m_Name: FireStorm
   m_TagString: Untagged
@@ -61,6 +61,7 @@ Animator:
   m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &8504501167714414018
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -79,6 +80,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -100,9 +103,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -4253318068488300785, guid: 64cbe5e417ceda84a87f2fdd8d729ad4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -112,7 +117,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!70 &2187367460977538988
 CapsuleCollider2D:
@@ -166,7 +170,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -178,20 +182,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
---- !u!114 &200860646215990198
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6792829904265899952}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2e3f7ef783f90146bc8cee61b603b1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 8
-  lifetime: 4
 --- !u!114 &3105879276156502458
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,6 +194,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43e5e56fa1f8471468f27d14728ebf82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damageAmount: 20
+  damage: 20
   knockbackForce: 0
+  isBossAttack: 1
   destroyOnHit: 1
+  lifetime: 0
+--- !u!114 &4805958783469390884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6792829904265899952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851c0579ed06b44408e764419ae85d92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  speed: 6
+  stopsAtWalls: 0
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  turnsToDirection: 1
+  spriteAngle: 0

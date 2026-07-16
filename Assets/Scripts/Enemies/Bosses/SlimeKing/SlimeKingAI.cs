@@ -7,7 +7,6 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
 {
-    [SerializeField] private string bossLayerName = "Enemy";
     [SerializeField] private string playerLayerName = "Player";
 
     [Header("Detection")]
@@ -21,18 +20,20 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
     [SerializeField] private float shadowStayDuration = 0.5f;   // time shadow stays still before landing
     [SerializeField] private float jumpImpactRadius = 1.2f;
     [SerializeField] private float jumpDamage = 30f;
+    [SerializeField] private float jumpKnockbackForce = 15f;
     [SerializeField] private GameObject jumpShadowPrefab;       // prefab with SlimeKingJumpShadow
     [SerializeField] private float jumpCooldown = 5f;
     private float jumpCooldownTimer = 0f;
 
     [Header("Shake + Projectile Skill")]
-    [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] private EnemyProjectile projectilePrefab;
     [SerializeField] private int projectileCount = 8;
     [SerializeField] private float projectileRadius = 2.2f;
     [SerializeField] private float delayBeforeLaunch = 1.5f;
     [SerializeField] private float shakeDuration = 0.6f;
     [SerializeField] private float shakeCooldown = 5f;
     private float shakeCooldownTimer = 0f;
+    private readonly List<EnemyProjectile> projectiles = new List<EnemyProjectile>();
 
     [Header("General")]
     [SerializeField] private float timeBetweenAttacks = 3f;
@@ -74,9 +75,6 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
         {
             playerLayer = LayerMask.GetMask(playerLayerName);
         }
-
-        // Touch bossLayerName to avoid unused-field warnings and optionally resolve layer index
-        int _bossLayerIndex = LayerMask.NameToLayer(bossLayerName);
     }
 
     private void Start()
@@ -278,14 +276,7 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
         Collider2D[] hits = Physics2D.OverlapCircleAll(landPos, jumpImpactRadius, playerLayer);
         foreach (var hit in hits)
         {
-            if (hit.TryGetComponent(out PlayerStats playerStats))
-            {
-                playerStats.TakeDamage(jumpDamage);
-
-                // OPTIONAL: comment out if you don't want knockback on landing
-                if (hit.TryGetComponent(out Knockback knock))
-                    knock.GetKnockedBack(transform, 15f);
-            }
+            EnemyDamage.Hit(hit.gameObject, jumpDamage, true, transform, jumpKnockbackForce);
         }
 
         if (shadowObj != null)
@@ -328,7 +319,7 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
         transform.position = originalPos;
 
         // spawn projectiles in a ring
-        var spawned = new List<SlimeKingProjectile>();
+        projectiles.Clear();
         for (int i = 0; i < projectileCount; i++)
         {
             float angle = i * (360f / projectileCount);
@@ -336,12 +327,7 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
             Vector3 offset = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f) * projectileRadius;
             Vector3 spawnPos = transform.position + offset;
 
-            GameObject projObj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
-            if (projObj.TryGetComponent(out SlimeKingProjectile proj))
-            {
-                proj.Prepare();
-                spawned.Add(proj);
-            }
+            projectiles.Add(Instantiate(projectilePrefab, spawnPos, Quaternion.identity));
         }
 
         // wait, then launch toward player
@@ -350,10 +336,12 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
         if (playerTransform != null)
         {
             Vector3 targetPos = playerTransform.position;
-            foreach (var proj in spawned)
+            foreach (EnemyProjectile projectile in projectiles)
             {
-                if (proj != null)
-                    proj.LaunchTowards(targetPos);
+                if (projectile != null)
+                {
+                    projectile.Launch(targetPos - projectile.transform.position);
+                }
             }
         }
 
@@ -374,11 +362,14 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
         GetComponent<EnemyDeathNotifier>().Died -= RemoveProjectiles;
     }
 
-    private static void RemoveProjectiles(EnemyDeathNotifier _)
+    private void RemoveProjectiles(EnemyDeathNotifier _)
     {
-        foreach (SlimeKingProjectile projectile in FindObjectsByType<SlimeKingProjectile>(FindObjectsSortMode.None))
+        foreach (EnemyProjectile projectile in projectiles)
         {
-            Destroy(projectile.gameObject);
+            if (projectile != null)
+            {
+                Destroy(projectile.gameObject);
+            }
         }
     }
 

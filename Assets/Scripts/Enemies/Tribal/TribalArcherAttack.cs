@@ -42,7 +42,7 @@ public class TribalArcherAttack : TribalAttackBase
             Quaternion.identity
         );
 
-        ArrowProjectile projectile = arrow.GetComponent<ArrowProjectile>();
+        EnemyProjectile projectile = arrow.GetComponent<EnemyProjectile>();
 
         if (projectile != null)
             projectile.Launch(direction, arrowSpeed);

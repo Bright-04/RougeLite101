@@ -72,8 +72,6 @@ public class SkeletonArcherAttack : SkeletonAttackBase
             yield return new WaitForSeconds(lockDuration); 
         if (zone != null) 
             Destroy(zone);
-        GameObject arrowObj = Instantiate(arrowPrefab, strikePosition, Quaternion.identity); 
-        ArrowStrike strike = arrowObj.GetComponent<ArrowStrike>(); 
         Instantiate(arrowPrefab, strikePosition, Quaternion.identity);
     }
 

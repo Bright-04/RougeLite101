@@ -60,7 +60,7 @@ public class SkeletonMageAttack : SkeletonAttackBase
                 Quaternion.identity
             );
 
-            EnergyBall energyBall = projectile.GetComponent<EnergyBall>();
+            EnemyProjectile energyBall = projectile.GetComponent<EnemyProjectile>();
 
             if (energyBall != null)
             {

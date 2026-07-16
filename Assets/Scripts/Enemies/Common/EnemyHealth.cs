@@ -50,7 +50,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
         }
 
         isDdaApplied = true;
-        maxHealth = Mathf.Max(1, Mathf.RoundToInt(maxHealth * LimitHealthMultiplier(modifiers.HealthMultiplier)));
+        maxHealth = Mathf.Max(1, Mathf.RoundToInt(modifiers.ScaleHealth(maxHealth, IsBoss)));
         CurrentHealth = maxHealth;
     }
 
@@ -75,7 +75,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
 
     protected virtual bool CanTakeDamage => true;
 
-    protected virtual float LimitHealthMultiplier(float multiplier) => multiplier;
+    protected virtual bool IsBoss => false;
 
     protected virtual void ShowHealthBar()
     {

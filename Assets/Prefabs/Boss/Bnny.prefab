@@ -121,10 +121,10 @@ MonoBehaviour:
   skill1WindupTime: 0.2
   skill1SlashDuration: 0.3
   skill1SlashHitbox: {fileID: 5713662614118887941, guid: 58d9269c24739d64dbe3a50299fb0eaf, type: 3}
-  fireballProjectilePrefab: {fileID: 6792829904265899952, guid: b44112e62ea3d704a84f75993ee24165, type: 3}
+  fireballProjectilePrefab: {fileID: 4805958783469390884, guid: b44112e62ea3d704a84f75993ee24165, type: 3}
   fireballCount: 15
   fireballDelay: 0.05
-  bigSlashProjectilePrefab: {fileID: 3193452950326634338, guid: fcdca55154b03e64db2849bc1d626b95, type: 3}
+  bigSlashProjectilePrefab: {fileID: 690977366998500834, guid: fcdca55154b03e64db2849bc1d626b95, type: 3}
   skill3ChargeTime: 1.5
   skill3ReleaseDuration: 0.7
   skill1Cooldown: 3

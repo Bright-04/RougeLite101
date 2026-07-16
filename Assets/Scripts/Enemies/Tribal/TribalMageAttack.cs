@@ -55,7 +55,7 @@ public class TribalMageAttack : TribalAttackBase
             Quaternion.identity
         );
 
-        EnergyBall energyBall = ball.GetComponent<EnergyBall>();
+        EnemyProjectile energyBall = ball.GetComponent<EnemyProjectile>();
 
         if (energyBall != null)
             energyBall.Launch(direction, projectileSpeed);
