@@ -133,12 +133,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5db213a62548cd419bfe928c47cf5bb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkeletonAI
+  m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAI
   detectRange: 50
   idleTime: 1
   walkTime: 2
   moveSpeed: 2
-  bow: {fileID: 0}
+  approachesPlayer: 0
+  weaponAnimator: {fileID: 0}
 --- !u!114 &5026368840980718445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,14 +151,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed1052678cdf81545acd4cfdb9198b56, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkeletonMageAttack
-  attackCooldown: 5
-  energyBallPrefab: {fileID: 9139502079740314618, guid: 37884c421ace8604e95b32993c108fab, type: 3}
-  castPoint: {fileID: 6026455624137442040}
+  m_EditorClassIdentifier: Assembly-CSharp::RadialShotAttack
+  windUp: 1.15
+  cooldown: 5
+  projectilePrefab: {fileID: 6942055763379599924, guid: 37884c421ace8604e95b32993c108fab, type: 3}
+  muzzle: {fileID: 6026455624137442040}
   projectileCount: 7
   projectileSpeed: 4
-  animator: {fileID: 0}
-  attackDuration: 1.15
 --- !u!61 &3826556944601256723
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -103,6 +103,28 @@ public class EnemyDamageTests
         }
     }
 
+    [TestCase("Skeleton Archer")]
+    [TestCase("SkeletonMage")]
+    [TestCase("TribalArcher")]
+    [TestCase("TribalMage")]
+    public void RangedEnemyPrefab_IsComplete(string prefabName)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Enemies/{prefabName}.prefab");
+
+        Assert.AreEqual(0, prefab.GetComponentsInChildren<Transform>(true)
+            .Sum(child => GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(child.gameObject)));
+        Assert.AreEqual(1, prefab.GetComponents<RangedEnemyAI>().Length);
+
+        SerializedProperty property = new SerializedObject(prefab.GetComponents<EnemyAttack>().Single()).GetIterator();
+        while (property.NextVisible(true))
+        {
+            if (property.propertyType == SerializedPropertyType.ObjectReference)
+            {
+                Assert.IsNotNull(property.objectReferenceValue, property.name);
+            }
+        }
+    }
+
     private void Touch(Component attack)
     {
         attack.GetType().GetMethod("OnTriggerEnter2D", BindingFlags.Instance | BindingFlags.NonPublic)

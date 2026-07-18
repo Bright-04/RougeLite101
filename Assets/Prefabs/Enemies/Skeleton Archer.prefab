@@ -244,12 +244,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5db213a62548cd419bfe928c47cf5bb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkeletonAI
+  m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAI
   detectRange: 50
   idleTime: 2
   walkTime: 2
   moveSpeed: 2
-  bow: {fileID: 8173142989579414549}
+  approachesPlayer: 0
+  weaponAnimator: {fileID: 3428202761012740207}
 --- !u!114 &2191472271111315513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261,18 +262,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 232b872caacac6e4b82ccb998f5a01c6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkeletonArcherAttack
-  attackCooldown: 5
-  targetZonePrefab: {fileID: 6732982517423490798, guid: 4371034f58c37a14aa279ec54a0d73dd, type: 3}
-  arrowPrefab: {fileID: 353946707331569961, guid: 9d20e57902a60cc44b270107a3213d28, type: 3}
-  lockDuration: 0.5
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  bodyAnimator: {fileID: 1320318853995307215}
-  bowAnimator: {fileID: 3428202761012740207}
-  attackDuration: 1.5
-  bow: {fileID: 8173142989579414549}
+  m_EditorClassIdentifier: Assembly-CSharp::ArrowRainAttack
+  windUp: 1.5
+  cooldown: 5
+  warningPrefab: {fileID: 6732982517423490798, guid: 4371034f58c37a14aa279ec54a0d73dd, type: 3}
+  arrowsPrefab: {fileID: 3141813183981073989, guid: 9d20e57902a60cc44b270107a3213d28, type: 3}
+  offset: {x: 0, y: -1.5}
+  dodgeTime: 0.5
 --- !u!50 &5718493544453703249
 Rigidbody2D:
   serializedVersion: 5
@@ -471,7 +467,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e6ef88ce902c244c9654bf420dc2721, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkeletonAimArm
-  target: {fileID: 8173142989579414549}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAimArm
   angleOffset: 90
-  skeletonAI: {fileID: 5284032317559642057}

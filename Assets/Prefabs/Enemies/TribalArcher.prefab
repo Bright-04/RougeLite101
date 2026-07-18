@@ -136,13 +136,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 3949669605055768581}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0eddfbc63d1cddb4798a01fb811c147b, type: 3}
+  m_Script: {fileID: 11500000, guid: f5db213a62548cd419bfe928c47cf5bb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TribalAI
+  m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAI
   detectRange: 200
   idleTime: 1
   walkTime: 2
   moveSpeed: 2
+  approachesPlayer: 1
+  weaponAnimator: {fileID: 0}
 --- !u!61 &735249289140880243
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -217,13 +219,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 60dea663c95c65444a3b87afcdc70ae1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TribalArcherAttack
-  attackCooldown: 5
-  arrowPrefab: {fileID: 510242538330957798, guid: 80af16eac48569a4191596edb4e4e7b2, type: 3}
-  shootPoint: {fileID: 2427271226641664828}
-  arrowSpeed: 6
-  animator: {fileID: 0}
-  attackDuration: 0.8
+  m_EditorClassIdentifier: Assembly-CSharp::AimedShotAttack
+  windUp: 0.8
+  cooldown: 5
+  projectilePrefab: {fileID: 4157889374254548441, guid: 80af16eac48569a4191596edb4e4e7b2, type: 3}
+  muzzle: {fileID: 2427271226641664828}
+  projectileCount: 1
+  projectileSpeed: 6
+  delayBetweenShots: 0.15
 --- !u!95 &4300619635641614900
 Animator:
   serializedVersion: 7

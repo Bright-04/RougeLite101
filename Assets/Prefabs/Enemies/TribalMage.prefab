@@ -136,13 +136,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 3949669605055768581}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0eddfbc63d1cddb4798a01fb811c147b, type: 3}
+  m_Script: {fileID: 11500000, guid: f5db213a62548cd419bfe928c47cf5bb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TribalAI
+  m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAI
   detectRange: 100
   idleTime: 1
   walkTime: 2
   moveSpeed: 2
+  approachesPlayer: 1
+  weaponAnimator: {fileID: 0}
 --- !u!61 &6275568473235712288
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -198,17 +200,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 3949669605055768581}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4614da86f5d79f4bb0b1078bd0533f8, type: 3}
+  m_Script: {fileID: 11500000, guid: 60dea663c95c65444a3b87afcdc70ae1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TribalMageAttack
-  attackCooldown: 5
-  energyBallPrefab: {fileID: 9139502079740314618, guid: 37884c421ace8604e95b32993c108fab, type: 3}
-  castPoint: {fileID: 2427271226641664828}
+  m_EditorClassIdentifier: Assembly-CSharp::AimedShotAttack
+  windUp: 0.4
+  cooldown: 5
+  projectilePrefab: {fileID: 6942055763379599924, guid: 37884c421ace8604e95b32993c108fab, type: 3}
+  muzzle: {fileID: 2427271226641664828}
   projectileCount: 7
   projectileSpeed: 4
   delayBetweenShots: 0.15
-  animator: {fileID: 0}
-  attackDuration: 0.4
 --- !u!95 &8599275039888447451
 Animator:
   serializedVersion: 7
