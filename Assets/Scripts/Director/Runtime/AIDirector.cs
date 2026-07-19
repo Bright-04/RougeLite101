@@ -1,5 +1,4 @@
 using UnityEngine;
-using RougeLite.Director;
 
 public enum IntensityBand
 {
@@ -45,19 +44,14 @@ public class AIDirector : MonoBehaviour
     [SerializeField] private float challengeExitScore = 55f;
     [SerializeField] private float lowHpAssistRatio = 0.25f;
     [SerializeField] private float highDamageAssistRatio = 0.50f;
-    [SerializeField] private float challengeMinHpRatio = 0.10f;
-    [SerializeField] private float challengeMaxDamageRatio = 0.50f;
-    [SerializeField] private float challengeMinClearTimeScore = 0.20f;
 
-    private RuntimeCombatData combatData;
-    private DdaDifficultyProfile currentProfile;
-    private DdaProfileType currentProfileType = DdaProfileType.Balanced;
+    private DdaDifficultyProfile currentProfile = StartingProfile();
     private float nextGraphSampleTime;
 
     public float CurrentIntensity => currentIntensity;
     public IntensityBand CurrentBand => currentBand;
-    public DdaProfileType CurrentProfileType => currentProfileType;
-    public string LastDecisionReason => currentProfile != null ? currentProfile.reason : "Default profile.";
+    public DdaProfileType CurrentProfileType => currentProfile.Type;
+    public string LastDecisionReason => currentProfile.Reason;
 
     private void Awake()
     {
@@ -71,24 +65,14 @@ public class AIDirector : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private void Start()
-    {
-        ResetDirector();
-    }
-
     public void ResetDirector()
     {
-        combatData = new RuntimeCombatData();
-        currentProfile = DdaDifficultyProfile.Balanced();
-        currentProfileType = DdaProfileType.Balanced;
+        currentProfile = StartingProfile();
         currentIntensity = 0f;
         currentBand = IntensityBand.Low;
-
-        if (DdaTelemetryService.Instance != null)
-        {
-            DdaTelemetryService.Instance.UpdateRuntimeModifiers(CalculateModifiers(currentProfile));
-        }
     }
+
+    private static DdaDifficultyProfile StartingProfile() => DdaDifficultyProfile.Balanced("No room cleared yet.");
 
     private void Update()
     {
@@ -117,8 +101,8 @@ public class AIDirector : MonoBehaviour
         float performance = DdaTelemetryService.Instance.GetRealtimeScore();
 
         float diffValue = 50f;
-        if (currentProfileType == DdaProfileType.Assist) diffValue = 25f;
-        else if (currentProfileType == DdaProfileType.Challenge) diffValue = 75f;
+        if (CurrentProfileType == DdaProfileType.Assist) diffValue = 25f;
+        else if (CurrentProfileType == DdaProfileType.Challenge) diffValue = 75f;
 
         DdaTelemetryService.Instance.RecordSnapshot(performance, diffValue);
     }
@@ -167,108 +151,50 @@ public class AIDirector : MonoBehaviour
         Debug.Log($"<color=orange>[AI Director]</color> Intensity Band shifted to: {currentBand}");
     }
 
-    public void OnRoomCleared(DdaTelemetryService.RoomTelemetrySample sample, DdaScoreCalculator.ScoreBreakdown breakdown)
+    /// <summary>Chooses the difficulty of the next rooms from how the last one went.</summary>
+    public void OnRoomCleared(DdaTelemetryService.RoomTelemetrySample sample)
     {
-        DdaDifficultyProfile nextProfile = ResolveProfile(sample, breakdown);
-        DdaRuntimeModifiers modifiers = CalculateModifiers(nextProfile);
+        DdaProfileType previousType = CurrentProfileType;
+        currentProfile = ChooseProfile(sample, previousType);
+        Debug.Log($"[DDA] {previousType} -> {CurrentProfileType}: {currentProfile.Reason}");
 
-        string prevDifficulty = currentProfileType.ToString();
-        string newDifficulty = nextProfile.profileType.ToString();
-
-        // Log results of difficulty calculations for console output
-        Debug.Log($"[DDA] ProfileResolved: {nextProfile.profileName} prev={prevDifficulty} next={newDifficulty} score={sample.score:F1} reason={nextProfile.reason}");
-        Debug.Log($"[DDA] Computed Modifiers: Spawn={modifiers.SpawnMultiplier:F2}, Health={modifiers.HealthMultiplier:F2}, Damage={modifiers.DamageMultiplier:F2}, Speed={modifiers.SpeedMultiplier:F2}");
-
-        if (DdaTelemetryService.Instance != null)
+        DdaTelemetryService telemetry = DdaTelemetryService.Instance;
+        if (telemetry != null)
         {
-            DdaTelemetryService.Instance.RecordDecision(prevDifficulty, newDifficulty, nextProfile.reason);
-            DdaTelemetryService.Instance.UpdateRuntimeModifiers(modifiers);
+            telemetry.RecordDecision(previousType.ToString(), CurrentProfileType.ToString(), currentProfile.Reason);
+            telemetry.UpdateRuntimeModifiers(currentProfile.Modifiers);
         }
-
-        currentProfile = nextProfile;
-        currentProfileType = nextProfile.profileType;
     }
 
-    private DdaRuntimeModifiers CalculateModifiers(DdaDifficultyProfile profile)
+    // Leaving a level needs a clearer result than staying in it, so the difficulty does not flip after every room.
+    private DdaDifficultyProfile ChooseProfile(DdaTelemetryService.RoomTelemetrySample sample, DdaProfileType previousType)
     {
-        float spawnMult = 1f;
-        float healthMult = 1f;
-
-        if (profile.profileType == DdaProfileType.Assist)
-        {
-            spawnMult = 0.5f;
-            healthMult = 0.5f;
-        }
-        else if (profile.profileType == DdaProfileType.Challenge)
-        {
-            spawnMult = 1.5f;
-            healthMult = 1.5f;
-        }
-
-        return new DdaRuntimeModifiers(
-            spawnMult,
-            healthMult,
-            profile.damageMultiplier,
-            profile.chaseSpeedMultiplier
-        );
-    }
-
-    private DdaDifficultyProfile ResolveProfile(
-        DdaTelemetryService.RoomTelemetrySample sample,
-        DdaScoreCalculator.ScoreBreakdown breakdown)
-    {
-        if (sample == null)
-        {
-            return DdaDifficultyProfile.Balanced();
-        }
-
         float maxHp = Mathf.Max(1f, sample.playerMaxHp);
         float hpRatio = Mathf.Clamp01(sample.playerHpEnd / maxHp);
         float damageRatio = Mathf.Clamp01(sample.damageTaken / maxHp);
-        float score = breakdown.finalScore;
-        DdaProfileType previousProfile = currentProfileType;
+        float score = sample.score;
+        string details = $"score={score:0.#}, hp={hpRatio:P0}, damage taken={damageRatio:P0}, hits={sample.hitsTaken}.";
 
-        bool hardAssist =
-            hpRatio <= lowHpAssistRatio ||
-            damageRatio >= highDamageAssistRatio ||
-            breakdown.tier == DdaDifficultyTier.Recovery;
-        bool scoreAssist =
-            score <= assistEnterScore ||
-            (previousProfile == DdaProfileType.Assist && score < assistExitScore);
-        bool challengeReady =
-            score >= challengeEnterScore &&
-            hpRatio >= challengeMinHpRatio &&
-            damageRatio <= challengeMaxDamageRatio;
-        bool keepChallenge =
-            previousProfile == DdaProfileType.Challenge &&
-            score >= challengeExitScore &&
-            hpRatio >= challengeMinHpRatio &&
-            damageRatio <= challengeMaxDamageRatio;
-
-        if (hardAssist || scoreAssist)
+        if (hpRatio <= lowHpAssistRatio || damageRatio >= highDamageAssistRatio)
         {
-            string reason = hardAssist
-                ? $"High pressure: hpRatio={hpRatio:0.##}, damageRatio={damageRatio:0.##}, hits={sample.hitsTaken}."
-                : $"Performance score below Assist band with hysteresis: score={score:0.##}, previous={previousProfile}.";
-            return DdaDifficultyProfile.Assist(reason, score);
+            return DdaDifficultyProfile.Assist($"Player is in danger: {details}");
         }
 
-        if (challengeReady || keepChallenge)
+        if (score <= assistEnterScore || (previousType == DdaProfileType.Assist && score < assistExitScore))
         {
-            string reason = challengeReady
-                ? $"Strong clear: high HP, low damage taken, fast clear, kills={sample.enemiesKilled}."
-                : $"Maintaining Challenge via hysteresis: score={score:0.##}, previous={previousProfile}.";
-            return DdaDifficultyProfile.Challenge(reason, score);
+            return DdaDifficultyProfile.Assist($"Low score: {details}");
         }
 
-        return DdaDifficultyProfile.Balanced(
-            $"Performance stayed in target band: score={score:0.##}, hpRatio={hpRatio:0.##}, damageRatio={damageRatio:0.##}.",
-            score);
+        if (score >= challengeEnterScore || (previousType == DdaProfileType.Challenge && score >= challengeExitScore))
+        {
+            return DdaDifficultyProfile.Challenge($"High score: {details}");
+        }
+
+        return DdaDifficultyProfile.Balanced($"Normal score: {details}");
     }
 
     public void RecordDamageTaken(float damage)
     {
-        combatData.damageTakenInLastXSeconds += damage;
         AddIntensity(damage * 1.5f);
         if (DdaTelemetryService.Instance != null)
         {
@@ -278,7 +204,6 @@ public class AIDirector : MonoBehaviour
 
     public void RecordDamageDealt(float damage)
     {
-        combatData.damageDealtInLastXSeconds += damage;
         AddIntensity(damage * 0.5f);
         if (DdaTelemetryService.Instance != null)
         {
@@ -288,7 +213,6 @@ public class AIDirector : MonoBehaviour
 
     public void RecordEnemyKill()
     {
-        combatData.enemiesKilledRecently += 1;
         AddIntensity(5f);
         if (DdaTelemetryService.Instance != null)
         {

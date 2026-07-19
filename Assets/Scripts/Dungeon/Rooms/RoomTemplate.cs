@@ -205,7 +205,6 @@ public class RoomTemplate : MonoBehaviour
     {
         if (spawnProfile == null || spawnProfile.entries == null || spawnProfile.entries.Length == 0)
         {
-            DdaTelemetryService.Instance?.AdjustRoomSpawnTotal(0, isBossRoom, gameObject.name, false);
             // If it's a safe room (no profile), or profile has no entries, just stop quietly.
             yield break;
         }
@@ -249,7 +248,7 @@ public class RoomTemplate : MonoBehaviour
         }
 
         int finalTotal = DdaTelemetryService.Instance != null
-            ? DdaTelemetryService.Instance.AdjustRoomSpawnTotal(baseTotal, isBossRoom, gameObject.name)
+            ? DdaTelemetryService.Instance.ScaleSpawnTotal(baseTotal, isBossRoom)
             : baseTotal;
         int remainingDelta = finalTotal - baseTotal;
 

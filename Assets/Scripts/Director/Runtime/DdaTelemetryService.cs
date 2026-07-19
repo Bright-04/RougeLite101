@@ -19,7 +19,6 @@ public sealed class DdaTelemetryService : MonoBehaviour
         public int enemiesKilled;
         public int hitsTaken;
         public float score;
-        public DdaDifficultyTier tier;
     }
 
     [System.Serializable]
@@ -150,24 +149,24 @@ public sealed class DdaTelemetryService : MonoBehaviour
     {
         if (activeRoom != null)
         {
-            PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
-            if (playerStats != null)
-            {
-                activeRoom.playerHpEnd = playerStats.CurrentHealth;
-                activeRoom.playerMaxHp = Mathf.Max(1f, playerStats.MaxHealth);
-            }
-            float elapsed = Mathf.Max(0f, Time.time - activeRoom.startTime);
-            float originalClearTime = activeRoom.clearTime;
-            activeRoom.clearTime = elapsed;
-            float currentScore = scoreCalculator.Calculate(activeRoom);
-            activeRoom.clearTime = originalClearTime;
-            return currentScore;
+            UpdateActiveRoom();
+            return activeRoom.score;
         }
-        else if (lastCompletedRoom != null)
+
+        return lastCompletedRoom != null ? lastCompletedRoom.score : 50f;
+    }
+
+    private void UpdateActiveRoom()
+    {
+        PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
+        if (playerStats != null)
         {
-            return lastCompletedRoom.score;
+            activeRoom.playerHpEnd = playerStats.CurrentHealth;
+            activeRoom.playerMaxHp = Mathf.Max(1f, playerStats.MaxHealth);
         }
-        return 50f;
+
+        activeRoom.clearTime = Mathf.Max(0f, Time.time - activeRoom.startTime);
+        activeRoom.score = scoreCalculator.Calculate(activeRoom);
     }
 
     // --- Gameplay Telemetry Recording Hooks ---
@@ -203,8 +202,7 @@ public sealed class DdaTelemetryService : MonoBehaviour
             damageDealt = 0f,
             enemiesKilled = 0,
             hitsTaken = 0,
-            score = 0f,
-            tier = DdaDifficultyTier.Normal
+            score = 0f
         };
 
         Log($"[DDA Telemetry] RoomStart room={activeRoom.roomName}");
@@ -222,17 +220,7 @@ public sealed class DdaTelemetryService : MonoBehaviour
             return;
         }
 
-        PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
-        if (playerStats != null)
-        {
-            activeRoom.playerHpEnd = playerStats.CurrentHealth;
-            activeRoom.playerMaxHp = Mathf.Max(1f, playerStats.MaxHealth);
-        }
-
-        activeRoom.clearTime = Mathf.Max(0f, Time.time - activeRoom.startTime);
-        DdaScoreCalculator.ScoreBreakdown breakdown = scoreCalculator.CalculateBreakdown(activeRoom);
-        activeRoom.score = breakdown.finalScore;
-        activeRoom.tier = breakdown.tier;
+        UpdateActiveRoom();
         lastCompletedRoom = activeRoom;
 
         Log($"[DDA Telemetry] RoomClear room={activeRoom.roomName} score={activeRoom.score:0.##}");
@@ -240,7 +228,7 @@ public sealed class DdaTelemetryService : MonoBehaviour
         // Notify AI Director to calculate modifiers
         if (AIDirector.Instance != null)
         {
-            AIDirector.Instance.OnRoomCleared(lastCompletedRoom, breakdown);
+            AIDirector.Instance.OnRoomCleared(lastCompletedRoom);
         }
 
         activeRoom = null;
@@ -267,7 +255,7 @@ public sealed class DdaTelemetryService : MonoBehaviour
         activeRoom.damageDealt += actualDamage;
     }
 
-    public void RecordEnemyKilled(string enemyName = null)
+    public void RecordEnemyKilled()
     {
         if (activeRoom == null)
         {
@@ -277,16 +265,14 @@ public sealed class DdaTelemetryService : MonoBehaviour
         activeRoom.enemiesKilled += 1;
     }
 
-    public int AdjustRoomSpawnTotal(int baseTotal, bool isBossRoom, string roomName, bool hasSpawnProfile = true)
+    public int ScaleSpawnTotal(int baseTotal, bool isBossRoom)
     {
-        if (!hasSpawnProfile || isBossRoom)
+        if (isBossRoom || baseTotal <= 0)
         {
             return baseTotal;
         }
 
-        int finalTotal = Mathf.RoundToInt(baseTotal * currentModifiers.SpawnMultiplier);
-        finalTotal = Mathf.Max(baseTotal > 0 ? 1 : 0, finalTotal);
-        return finalTotal;
+        return Mathf.Max(1, Mathf.RoundToInt(baseTotal * currentModifiers.SpawnMultiplier));
     }
 
     public void ApplyCurrentProfileToEnemy(GameObject enemyRoot)
