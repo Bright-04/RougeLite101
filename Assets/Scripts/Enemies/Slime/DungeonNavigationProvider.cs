@@ -24,6 +24,20 @@ public class DungeonNavigationProvider : MonoBehaviour
     private float nextWalkableFailureLogTime;
     private int lastResolvedTilemapCount = -1;
 
+    /// <summary>Returns the provider of the loaded dungeon, and adds one if there is none yet.</summary>
+    public static DungeonNavigationProvider FindOrCreate()
+    {
+        DungeonNavigationProvider provider = FindFirstObjectByType<DungeonNavigationProvider>();
+        if (provider != null)
+        {
+            return provider;
+        }
+
+        DungeonManager dungeonManager = FindFirstObjectByType<DungeonManager>();
+        GameObject host = dungeonManager != null ? dungeonManager.gameObject : new GameObject(nameof(DungeonNavigationProvider));
+        return host.AddComponent<DungeonNavigationProvider>();
+    }
+
     public bool IsWalkable(Vector3 worldPosition)
     {
         return IsWalkable(worldPosition, null, walkableProbeRadius);

@@ -186,8 +186,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   rayCount: 7
-  enableDebugLogs: 0
-  showDebugRays: 0
   navigationProbeRadius: 0.16
 --- !u!114 &6591106432729160525
 MonoBehaviour:
@@ -202,104 +200,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   behaviorProfile:
-    preset: 0
     detectionRange: 6
     loseInterestRange: 9
-    aggroMemoryDuration: 3.5
-    lostSightGraceTime: 0.8
     requireLineOfSight: 1
+    reactionDelayMin: 0.35
+    reactionDelayMax: 0.8
     chaseSpeedMultiplier: 1
     wanderSpeedMultiplier: 0.62
     wanderRadius: 2.5
+    idleDurationMin: 1
+    idleDurationMax: 3
+    wanderDurationMin: 1.5
+    wanderDurationMax: 4
     attackRange: 1.2
     attackExitRange: 1.55
-    meleeHoldExitBuffer: 0.25
-    meleeHoldSpeedMultiplier: 0.55
     attackDamage: 6
-    attackCooldown: 1.1
+    attackKnockbackForce: 10
     attackHitRadius: 0.7
     attackHitOffset: {x: 0, y: 0.45}
-    attackKnockbackForce: 10
-    reactionDelayMin: 0.35
-    reactionDelayMax: 0.8
+    attackWindupDuration: 0.35
+    attackCommitDuration: 0.2
     recoverDuration: 0.65
+    attackCooldown: 1.1
     hurtDuration: 0.3
+    meleeHoldSpeedMultiplier: 0.55
+    meleeHoldExitBuffer: 0.25
     minThinkInterval: 0.35
     maxThinkInterval: 0.7
     pathRefreshIntervalMin: 0.25
     pathRefreshIntervalMax: 0.45
     facingLockDuration: 0.22
-    moveIntentLockDuration: 0.28
     walkablePointAttempts: 8
-    attackWindupDuration: 0.35
-    attackCommitDuration: 0.2
-    idleDurationMin: 1
-    idleDurationMax: 3
-    wanderDurationMin: 1.5
-    wanderDurationMax: 4
     spawnSnapRadius: 1.5
     targetSnapRadius: 1.2
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
-  enableDebugLogs: 0
-  debugStateTransitions: 1
-  debugPerception: 0
-  debugAttack: 0
-  debugChaseZones: 0
-  drawGizmos: 1
-  preset: 0
-  detectionRange: 6
-  loseInterestRange: 9
-  aggroMemoryDuration: 3.5
-  requireLineOfSight: 1
-  lostSightGraceTime: 0.8
-  minThinkInterval: 0.35
-  maxThinkInterval: 0.7
-  pathRefreshIntervalMin: 0.25
-  pathRefreshIntervalMax: 0.45
-  facingLockDuration: 0.22
-  moveIntentLockDuration: 0.28
-  wanderRadius: 2.5
-  walkablePointAttempts: 8
-  idleDurationMin: 1
-  idleDurationMax: 3
-  wanderDurationMin: 1.5
-  wanderDurationMax: 4
-  wanderSpeedMultiplier: 0.62
-  minAggroReactionDelay: 0.35
-  maxAggroReactionDelay: 0.8
-  chaseSpeedMultiplier: 1
-  attackRange: 1.2
-  attackExitRange: 1.55
-  meleeHoldExitBuffer: 0.25
-  meleeHoldSpeedMultiplier: 0.55
-  attackDamage: 6
-  attackHitRadius: 0.7
-  attackHitOffset: {x: 0, y: 0.45}
-  attackKnockbackForce: 10
-  attackWindupDuration: 0.35
-  attackCommitDuration: 0.2
-  attackRecoverDuration: 0.65
-  attackCooldown: 1.1
-  hurtStunDuration: 0.3
-  spawnSnapRadius: 1.5
-  targetSnapRadius: 1.2
-  blockedDuration: 1
-  blockedMoveThreshold: 0.01
-  minCombatMoveBeforeStuck: 0.6
-  stuckDuration: 0.5
-  stuckCooldown: 1.5
-  stuckResolveRadius: 0.9
-  stuckSpeedMultiplier: 0.68
-  repositionDurationMin: 0.55
-  repositionDurationMax: 1.1
-  repositionDistanceMin: 0.75
-  repositionDistanceMax: 1.65
-  repositionSpeedMultiplier: 0.72
-  crowdingRange: 0.7
-  chaseRepositionChance: 0.18
-  hurtRepositionChance: 0.7
 --- !u!114 &4038883712172045914
 MonoBehaviour:
   m_ObjectHideFlags: 0

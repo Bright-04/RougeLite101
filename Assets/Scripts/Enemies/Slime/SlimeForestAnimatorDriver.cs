@@ -1,61 +1,43 @@
 using UnityEngine;
 
+/// <summary>Passes the slime's state to its animator.</summary>
 [RequireComponent(typeof(Animator))]
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(SlimeAI))]
 [RequireComponent(typeof(EnemyDeathNotifier))]
 public class SlimeForestAnimatorDriver : MonoBehaviour
 {
-    private const string SpeedParameter = "Speed";
-    private const string FacingParameter = "Facing";
-    private const string AttackParameter = "Attack";
-    private const string HurtParameter = "Hurt";
-    private const string DeadParameter = "Dead";
-
-    [SerializeField] private float movementThreshold = 0.05f;
+    private static readonly int SpeedParameter = Animator.StringToHash("Speed");
+    private static readonly int FacingParameter = Animator.StringToHash("Facing");
+    private static readonly int AttackParameter = Animator.StringToHash("Attack");
+    private static readonly int HurtParameter = Animator.StringToHash("Hurt");
+    private static readonly int DeadParameter = Animator.StringToHash("Dead");
 
     private Animator animator;
-    private Rigidbody2D rb;
+    private SlimeAI slimeAI;
     private EnemyDeathNotifier deathNotifier;
     private Flash flash;
-    private SlimePathFinding slimePathFinding;
-    private SlimeAI slimeAI;
-    private Vector3 previousPosition;
-    private int currentFacing;
     private bool isDead;
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
-        rb = GetComponent<Rigidbody2D>();
+        slimeAI = GetComponent<SlimeAI>();
         deathNotifier = GetComponent<EnemyDeathNotifier>();
         flash = GetComponent<Flash>();
-        slimePathFinding = GetComponent<SlimePathFinding>();
-        slimeAI = GetComponent<SlimeAI>();
-        previousPosition = transform.position;
     }
 
     private void OnEnable()
     {
-        if (deathNotifier != null)
-        {
-            deathNotifier.Died += OnDied;
-        }
-
+        deathNotifier.Died += OnDied;
         if (flash != null)
         {
             flash.StartedFlashing += OnStartedFlashing;
         }
-
-        previousPosition = transform.position;
     }
 
     private void OnDisable()
     {
-        if (deathNotifier != null)
-        {
-            deathNotifier.Died -= OnDied;
-        }
-
+        deathNotifier.Died -= OnDied;
         if (flash != null)
         {
             flash.StartedFlashing -= OnStartedFlashing;
@@ -64,119 +46,44 @@ public class SlimeForestAnimatorDriver : MonoBehaviour
 
     private void Update()
     {
-        if (animator == null)
-        {
-            return;
-        }
-
-        Vector2 motion = GetMotionVector();
-        float speed = GetSpeedFromMotion(motion);
-        if (slimeAI != null && slimeAI.HasStableFacing)
-        {
-            currentFacing = slimeAI.FacingIndex;
-        }
-        else if (speed > movementThreshold)
-        {
-            currentFacing = ResolveFacing(motion);
-        }
-
-        animator.SetFloat(SpeedParameter, speed);
-        animator.SetInteger(FacingParameter, currentFacing);
-        animator.SetBool(DeadParameter, isDead);
-        previousPosition = transform.position;
+        animator.SetFloat(SpeedParameter, slimeAI.AnimationSpeed);
+        animator.SetInteger(FacingParameter, ToFacingIndex(slimeAI.FacingDirection));
     }
 
     public void TriggerAttack()
     {
-        if (animator == null || isDead)
+        if (!isDead)
         {
-            return;
+            animator.ResetTrigger(HurtParameter);
+            animator.SetTrigger(AttackParameter);
         }
-
-        animator.ResetTrigger(HurtParameter);
-        animator.SetTrigger(AttackParameter);
     }
 
     private void OnStartedFlashing()
     {
-        if (animator == null || isDead)
+        if (!isDead)
         {
-            return;
+            animator.ResetTrigger(AttackParameter);
+            animator.SetTrigger(HurtParameter);
         }
-
-        animator.ResetTrigger(AttackParameter);
-        animator.SetTrigger(HurtParameter);
     }
 
     private void OnDied(EnemyDeathNotifier _)
     {
         isDead = true;
-        if (animator == null)
-        {
-            return;
-        }
-
         animator.ResetTrigger(AttackParameter);
         animator.ResetTrigger(HurtParameter);
         animator.SetBool(DeadParameter, true);
     }
 
-    private Vector2 GetMotionVector()
+    // The numbers match the animator: 0 down, 1 left, 2 right, 3 up.
+    private static int ToFacingIndex(Vector2 facing)
     {
-        if (slimeAI != null)
+        if (facing.x != 0f)
         {
-            if (slimeAI.FacingDirection.sqrMagnitude > 0.0001f)
-            {
-                return slimeAI.FacingDirection;
-            }
-
-            if (slimeAI.MoveIntentDirection.sqrMagnitude > 0.0001f)
-            {
-                return slimeAI.MoveIntentDirection;
-            }
+            return facing.x < 0f ? 1 : 2;
         }
 
-        if (slimePathFinding != null && slimePathFinding.IsMoving)
-        {
-            return slimePathFinding.CurrentMoveDirection * slimePathFinding.CurrentMoveSpeed;
-        }
-
-        if (rb != null && rb.linearVelocity.sqrMagnitude > movementThreshold * movementThreshold)
-        {
-            return rb.linearVelocity;
-        }
-
-        Vector2 positionDelta = ((Vector2)transform.position - (Vector2)previousPosition) / Mathf.Max(Time.deltaTime, 0.0001f);
-        if (positionDelta.sqrMagnitude > movementThreshold * movementThreshold)
-        {
-            return positionDelta;
-        }
-
-        return Vector2.zero;
-    }
-
-    private float GetSpeedFromMotion(Vector2 motion)
-    {
-        if (slimeAI != null)
-        {
-            return slimeAI.AnimationSpeed;
-        }
-
-        if (slimePathFinding != null && slimePathFinding.IsMoving)
-        {
-            return slimePathFinding.CurrentMoveSpeed;
-        }
-
-        return motion.magnitude;
-    }
-
-    private static int ResolveFacing(Vector2 direction)
-    {
-        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-        {
-            return direction.x < 0f ? 1 : 2;
-        }
-
-        return direction.y < 0f ? 0 : 3;
+        return facing.y > 0f ? 3 : 0;
     }
 }
