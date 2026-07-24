@@ -212,11 +212,11 @@ MonoBehaviour:
     idleDurationMax: 3
     wanderDurationMin: 1.5
     wanderDurationMax: 4
-    attackRange: 1.2
-    attackExitRange: 1.55
+    attackRange: 1.7
+    attackExitRange: 2.05
     attackDamage: 6
     attackKnockbackForce: 10
-    attackHitRadius: 0.7
+    attackHitRadius: 0.95
     attackHitOffset: {x: 0, y: 0.45}
     attackWindupDuration: 0.35
     attackCommitDuration: 0.2
