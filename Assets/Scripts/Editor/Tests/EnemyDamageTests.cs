@@ -84,23 +84,36 @@ public class EnemyDamageTests
         Assert.AreEqual(100f, player.CurrentHealth);
     }
 
-    [Test]
-    public void EveryEnemyProjectilePrefab_IsComplete()
+    [TestCase("Projectiles/ArrowStrike", 10f, 0f, 0f)]
+    [TestCase("Projectiles/BatFireball", 8f, 8f, 4f)]
+    [TestCase("Projectiles/BigSlash", 10f, 10f, 3f)]
+    [TestCase("Projectiles/EnergBall", 10f, 0f, 5f)]
+    [TestCase("Projectiles/FireStorm", 20f, 0f, 4f)]
+    [TestCase("Projectiles/SlimeBlob", 10f, 10f, 6f)]
+    [TestCase("Projectiles/TribalArrow", 10f, 0f, 5f)]
+    [TestCase("Hitbox/BnnySlashHitbox", 10f, 10f, 0.25f)]
+    public void HitboxPrefab_HasItsValues(string path, float damage, float knockback, float lifetime)
     {
-        GameObject[] prefabs = AssetDatabase
-            .FindAssets("t:Prefab", new[] { "Assets/Prefabs/Projectiles", "Assets/Prefabs/Hitbox" })
-            .Select(guid => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid)))
-            .Where(prefab => prefab.GetComponent<EnemyHitbox>() != null)
-            .ToArray();
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/{path}.prefab");
+        SerializedObject hitbox = new SerializedObject(prefab.GetComponent<EnemyHitbox>());
 
-        Assert.AreEqual(8, prefabs.Length);
-        foreach (GameObject prefab in prefabs)
-        {
-            Assert.AreEqual(0, GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(prefab), prefab.name);
-            Assert.IsTrue(prefab.GetComponentsInChildren<Collider2D>().All(body => body.isTrigger), prefab.name);
-            float damage = new SerializedObject(prefab.GetComponent<EnemyHitbox>()).FindProperty("damage").floatValue;
-            Assert.That(damage, Is.InRange(5f, 30f), prefab.name);
-        }
+        Assert.AreEqual(0, GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(prefab));
+        Assert.IsTrue(prefab.GetComponentsInChildren<Collider2D>().All(body => body.isTrigger));
+        Assert.AreEqual(damage, hitbox.FindProperty("damage").floatValue);
+        Assert.AreEqual(knockback, hitbox.FindProperty("knockbackForce").floatValue);
+        Assert.AreEqual(lifetime, hitbox.FindProperty("lifetime").floatValue);
+    }
+
+    [TestCase("BatFireball", 6f)]
+    [TestCase("BigSlash", 12f)]
+    [TestCase("EnergBall", 4f)]
+    [TestCase("FireStorm", 8f)]
+    [TestCase("SlimeBlob", 6f)]
+    [TestCase("TribalArrow", 6f)]
+    public void ProjectilePrefab_HasItsSpeed(string prefabName, float speed)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Projectiles/{prefabName}.prefab");
+        Assert.AreEqual(speed, new SerializedObject(prefab.GetComponent<EnemyProjectile>()).FindProperty("speed").floatValue);
     }
 
     [TestCase("Skeleton Archer")]

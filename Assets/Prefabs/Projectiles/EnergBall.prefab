@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 851c0579ed06b44408e764419ae85d92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergyBall
-  speed: 6
+  speed: 4
   stopsAtWalls: 0
   wallLayers:
     serializedVersion: 2
@@ -216,4 +216,4 @@ MonoBehaviour:
   knockbackForce: 0
   isBossAttack: 0
   destroyOnHit: 1
-  lifetime: 0
+  lifetime: 5

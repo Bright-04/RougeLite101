@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
   damage: 10
-  knockbackForce: 0
+  knockbackForce: 10
   isBossAttack: 1
   destroyOnHit: 0
   lifetime: 0.25

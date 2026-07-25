@@ -214,7 +214,7 @@ MonoBehaviour:
   knockbackForce: 0
   isBossAttack: 0
   destroyOnHit: 1
-  lifetime: 0
+  lifetime: 5
 --- !u!114 &4157889374254548441
 MonoBehaviour:
   m_ObjectHideFlags: 0

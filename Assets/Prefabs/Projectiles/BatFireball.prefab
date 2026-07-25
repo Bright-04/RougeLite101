@@ -193,11 +193,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43e5e56fa1f8471468f27d14728ebf82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitbox
-  damage: 10
-  knockbackForce: 0
+  damage: 8
+  knockbackForce: 8
   isBossAttack: 0
   destroyOnHit: 1
-  lifetime: 0
+  lifetime: 4
 --- !u!114 &6111786824895439131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,4 +216,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   turnsToDirection: 1
-  spriteAngle: 0
+  spriteAngle: 180
