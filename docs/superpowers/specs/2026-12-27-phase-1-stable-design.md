@@ -95,6 +95,18 @@ Enemies will die much faster after this. That is expected until the combat phase
 - History resets when a new run starts, not on death, so it can still be exported after a loss.
 - Slime King and Bnny health and damage adapt too, over a narrower range than regular enemies: health from 0.8x to 1.25x.
 
+## Batch 4: Map generation
+
+Added on 2026-12-27 at the owner's request. It needs its own design and approval before any work starts.
+
+The owner is not satisfied with the prototype's generated maps. This includes the walls and borders. The Forest room test on `spike/forest-room-visual-test` is not what is meant here.
+
+To cover in the design:
+
+- How rooms are placed and connected (`DungeonManager`, `RoomTemplate`), and how much floors differ from each other.
+- Walls, doors and room borders: how they look, whether they line up, and whether their colliders match.
+- What stays in this phase (layout, borders, colliders) and what belongs to the visual upgrade (final art).
+
 ## Constraints
 
 - Preserve GUIDs and serialized references. Any serialized field that is removed or renamed is listed in the batch report.
