@@ -4,6 +4,7 @@ using UnityEngine;
 /// Wanders until it notices the player, then chases and attacks up close.
 /// SlimeSenses knows about the player, SlimeMovement about walking and facing.
 /// </summary>
+[RequireComponent(typeof(Collider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SlimePathFinding))]
 public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
@@ -25,6 +26,7 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     [SerializeField] private SlimeBehaviorProfile behaviorProfile = new SlimeBehaviorProfile();
     [SerializeField] private LayerMask playerLayer;
 
+    private Collider2D body;
     private SlimeSenses senses;
     private SlimeMovement movement;
     private SlimeForestAnimatorDriver animatorDriver;
@@ -49,17 +51,17 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         get
         {
             bool isWalking = state == State.Wander ||
-                (state == State.Chase && senses.DistanceToPlayer > behaviorProfile.attackRange);
+                (state == State.Chase && senses.GapToPlayer > behaviorProfile.attackRange);
             return isWalking ? movement.Speed : 0f;
         }
     }
 
     private void Awake()
     {
-        Rigidbody2D body = GetComponent<Rigidbody2D>();
+        body = GetComponent<Collider2D>();
         DungeonNavigationProvider navigation = DungeonNavigationProvider.FindOrCreate();
         senses = new SlimeSenses(behaviorProfile, navigation, body);
-        movement = new SlimeMovement(behaviorProfile, navigation, GetComponent<SlimePathFinding>(), body);
+        movement = new SlimeMovement(behaviorProfile, navigation, GetComponent<SlimePathFinding>(), GetComponent<Rigidbody2D>());
         animatorDriver = GetComponent<SlimeForestAnimatorDriver>();
         flash = GetComponent<Flash>();
     }
@@ -177,8 +179,8 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             return;
         }
 
-        float distance = senses.DistanceToPlayer;
-        if (distance <= behaviorProfile.attackRange)
+        float gap = senses.GapToPlayer;
+        if (gap <= behaviorProfile.attackRange)
         {
             isClosingIn = true;
             movement.Stop();
@@ -193,7 +195,7 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
         // Slowing down starts closer than it ends, so the speed does not flicker at the edge.
         float closeRange = behaviorProfile.attackExitRange + (isClosingIn ? behaviorProfile.meleeHoldExitBuffer : 0f);
-        isClosingIn = distance <= closeRange;
+        isClosingIn = gap <= closeRange;
 
         movement.Follow(senses.PlayerPosition, isClosingIn
             ? behaviorProfile.meleeHoldSpeedMultiplier
@@ -211,7 +213,7 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             hasHit = TryHitPlayer();
         }
 
-        if (IsStateTimeUp || senses.DistanceToPlayer > behaviorProfile.attackExitRange)
+        if (IsStateTimeUp || senses.GapToPlayer > behaviorProfile.attackExitRange)
         {
             EnterState(State.Recover, behaviorProfile.recoverDuration / pace);
         }
@@ -295,24 +297,24 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     {
         if (senses.Player != null)
         {
-            movement.TurnAtOnce(senses.PlayerPosition - (Vector2)transform.position);
+            movement.TurnAtOnce(senses.PlayerPosition - (Vector2)body.bounds.center);
         }
     }
 
     private bool TryHitPlayer()
     {
         bool isPlayerInHitArea = senses.Player != null &&
-            Physics2D.OverlapCircle(GetAttackPoint(movement.Facing), behaviorProfile.attackHitRadius, playerLayer) != null;
+            Physics2D.OverlapCircle(GetAttackPoint(body.bounds.center, movement.Facing), behaviorProfile.attackHitRadius, playerLayer) != null;
 
         return isPlayerInHitArea && senses.HasClearLineToPlayer() &&
             EnemyDamage.Hit(senses.Player, behaviorProfile.attackDamage, false, transform, behaviorProfile.attackKnockbackForce);
     }
 
-    private Vector2 GetAttackPoint(Vector2 facing)
+    private Vector2 GetAttackPoint(Vector2 bodyCenter, Vector2 facing)
     {
         Vector2 side = new Vector2(-facing.y, facing.x);
         Vector2 offset = behaviorProfile.attackHitOffset;
-        return (Vector2)transform.position + side * offset.x + facing * offset.y;
+        return bodyCenter + side * offset.x + facing * offset.y;
     }
 
     private void OnDrawGizmosSelected()
@@ -321,9 +323,9 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         Gizmos.DrawWireSphere(transform.position, behaviorProfile.detectionRange * pace);
         Gizmos.color = Color.gray;
         Gizmos.DrawWireSphere(transform.position, behaviorProfile.loseInterestRange);
+
+        Vector2 facing = movement != null ? movement.Facing : Vector2.down;
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, behaviorProfile.attackRange);
-        Gizmos.color = Color.white;
-        Gizmos.DrawWireSphere(GetAttackPoint(movement != null ? movement.Facing : Vector2.down), behaviorProfile.attackHitRadius);
+        Gizmos.DrawWireSphere(GetAttackPoint(GetComponent<Collider2D>().bounds.center, facing), behaviorProfile.attackHitRadius);
     }
 }

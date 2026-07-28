@@ -24,13 +24,14 @@ public class SlimeBehaviorProfile
     public float wanderDurationMax = 4f;
 
     [Header("Attack")]
-    public float attackRange = 1.2f;
-    [Tooltip("A started attack stops when the player gets further away than this.")]
-    public float attackExitRange = 1.55f;
+    [Tooltip("Attacks when the gap between the slime's and the player's body is smaller than this.")]
+    public float attackRange = 0.25f;
+    [Tooltip("A started attack stops when the gap gets larger than this.")]
+    public float attackExitRange = 0.6f;
     public float attackDamage = 10f;
     public float attackKnockbackForce = 10f;
     public float attackHitRadius = 0.7f;
-    [Tooltip("Center of the hit area. Y is in front of the slime, X is to its side.")]
+    [Tooltip("Center of the hit area, from the body's center. Y is in front of the slime, X is to its side.")]
     public Vector2 attackHitOffset = new Vector2(0f, 0.45f);
     public float attackWindupDuration = 0.35f;
     public float attackCommitDuration = 0.2f;
@@ -62,7 +63,7 @@ public class SlimeBehaviorProfile
         reactionDelayMax = Mathf.Max(reactionDelayMin, reactionDelayMax);
         idleDurationMax = Mathf.Max(idleDurationMin, idleDurationMax);
         wanderDurationMax = Mathf.Max(wanderDurationMin, wanderDurationMax);
-        attackRange = Mathf.Max(0.1f, attackRange);
+        attackRange = Mathf.Max(0.05f, attackRange);
         attackExitRange = Mathf.Max(attackRange + 0.1f, attackExitRange);
         attackHitRadius = Mathf.Max(0.05f, attackHitRadius);
         minThinkInterval = Mathf.Max(0.05f, minThinkInterval);

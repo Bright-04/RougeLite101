@@ -33,6 +33,28 @@ public class SlimeTests
         Assert.AreEqual(before, JsonUtility.ToJson(profile));
     }
 
+    [TestCase("Slime")]
+    [TestCase("Enemies/Slime_Forest")]
+    [TestCase("Enemies/Slime_Ice")]
+    [TestCase("Enemies/Slime_Magma")]
+    public void HitArea_ReachesAPlayerInAttackRange(string prefabName)
+    {
+        GameObject slime = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/{prefabName}.prefab"));
+        try
+        {
+            Physics2D.SyncTransforms();
+            SlimeBehaviorProfile profile = LoadProfile(prefabName);
+            Vector2 size = slime.GetComponent<Collider2D>().bounds.size;
+            float neededReach = Mathf.Max(size.x, size.y) * 0.5f + profile.attackRange;
+
+            Assert.Greater(profile.attackHitOffset.y + profile.attackHitRadius, neededReach);
+        }
+        finally
+        {
+            Object.DestroyImmediate(slime);
+        }
+    }
+
     private static SlimeBehaviorProfile LoadProfile(string prefabName)
     {
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/{prefabName}.prefab");

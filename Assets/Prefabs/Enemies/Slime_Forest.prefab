@@ -451,8 +451,8 @@ MonoBehaviour:
     idleDurationMax: 3
     wanderDurationMin: 1.5
     wanderDurationMax: 4
-    attackRange: 1.2
-    attackExitRange: 1.55
+    attackRange: 0.25
+    attackExitRange: 0.6
     attackDamage: 6
     attackKnockbackForce: 10
     attackHitRadius: 0.7
