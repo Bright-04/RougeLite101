@@ -468,4 +468,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e6ef88ce902c244c9654bf420dc2721, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAimArm
-  angleOffset: 90
+  angleOffset: 0
