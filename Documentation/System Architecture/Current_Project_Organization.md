@@ -25,16 +25,16 @@ Further structural refactors are out of scope for this checkpoint.
 | Folder | Owns | Does Not Own | Examples |
 |---|---|---|---|
 | `Assets/Scripts/Core` | Global lifecycle, input, camera, scene-flow infrastructure | Feature-specific combat, inventory, dungeon, or UI ownership | `GameManager`, `InputManager`, `ChangeSceneOnCollide`, `CameraFollow` |
-| `Assets/Scripts/Player` | Player entity behavior and direct player state | Weapon systems, inventory systems, dungeon systems, general UI | `PlayerMovement`, `PlayerStats`, `Player Controls.cs`, `Player Controls.inputactions` |
-| `Assets/Scripts/Combat` | Shared combat behavior used across player/enemy systems | Weapon loadout orchestration, dungeon generation, general menu UI | `SpellCaster`, `FireballSpell`, `LightningSpell`, `WeaponProjectile`, `DamageSource`, `ScarecrowTestDummy` |
+| `Assets/Scripts/Player` | Player entity behavior and direct player state | Weapon systems, inventory systems, dungeon systems, general UI | `PlayerMovement`, `PlayerStats`, `StatSheet`, `Player Controls.cs`, `Player Controls.inputactions` |
+| `Assets/Scripts/Combat` | Shared combat behavior used across player/enemy systems | Weapon loadout orchestration, dungeon generation, general menu UI | `PlayerDamage`, `PlayerProjectile`, `SpellCaster`, `LightningSpell`, `DamageSource`, `ScarecrowTestDummy` |
 | `Assets/Scripts/Weapons` | Weapon runtime, weapon data, alignment, testing, weapon pickups | Armor ownership, general inventory UI, non-weapon dungeon flow | `WeaponController`, `WeaponRig`, `MeleeWeapon`, `ProjectileWeapon`, `WeaponPickup`, `WeaponDefinitionSO` |
 | `Assets/Scripts/Equipment` | Armor/equipment loadout logic and rule helpers | Generic combat damage handling, inventory presentation, dungeon generation | `EquipmentManager`, `EquipmentController`, `ArmorLoadoutRules`, `EquipmentDefinitionSO`, `ArmorDefinitionSO` |
 | `Assets/Scripts/Inventory` | Inventory data, item data, inventory UI, generic item pickup flow | Weapon-specific equip flow, dungeon orchestration, global lifecycle code | `InventoryController`, `InventoryUI`, `InventorySO`, `ItemSO`, `PickUpSystem`, `Item` |
-| `Assets/Scripts/Enemies` | Enemy AI, movement, health, shared enemy helpers | Shared player weapon ownership, run result flow, generic UI logic | `SlimeAI`, `SlimeHealth`, `BatHealth`, `EnemyDeathNotifier`, `SlimeKingHealth`, `BnnyHealth` |
+| `Assets/Scripts/Enemies` | Enemy AI, movement, health, shared enemy helpers | Shared player weapon ownership, run result flow, generic UI logic | `EnemyHealth`, `BossHealth`, `EnemyDamage`, `EnemyHitbox`, `EnemyProjectile`, `RangedEnemyAI`, `SlimeAI`, `BatAI` |
 | `Assets/Scripts/Dungeon` | Dungeon generation, room structure, themes, spawn profiles, exit flow, boss encounter hooks | Generic combat helpers, inventory UI, player-only behavior | `DungeonManager`, `RoomTemplate`, `RoomNode`, `ConnectionPoints`, `ExitDoor`, `BossEncounterController`, `ThemeSO`, `RoomSpawnProfileSO` |
 | `Assets/Scripts/Run` | Run result flow, rules, session state, run-level data | Global scene flow ownership, generic pause UI, unrelated save systems | `RunResultController`, `RunResultRules`, `RunResultSession`, `RunResultType`, `RunStarRatingCalculator`, `RunStateData` |
-| `Assets/Scripts/Director` | Adaptive difficulty telemetry and intensity tracking | General enemy AI, UI presentation, unrelated dungeon generation logic | `AIDirector`, `RuntimeCombatData` |
-| `Assets/Scripts/Progression` | Experience progression and progression-related data | Save-file serialization ownership, generic combat logic, scene flow | `ExpManager`, `MetaProgressionData`, `RewardData`, `SinData` |
+| `Assets/Scripts/Director` | Adaptive difficulty telemetry, scoring and modifiers | General enemy AI, UI presentation, unrelated dungeon generation logic | `AIDirector`, `DdaTelemetryService`, `DdaScoreCalculator`, `DdaRuntimeModifiers` |
+| `Assets/Scripts/Progression` | Progression-related data (not used by gameplay yet) | Save-file serialization ownership, generic combat logic, scene flow | `MetaProgressionData`, `RewardData`, `SinData` |
 | `Assets/Scripts/Save` | Save/load runtime flow and save DTOs | Generic inventory ownership, authored progression content, dungeon generation | `SaveSystem`, `AutoSaveManager`, `PlayerStatsData` |
 | `Assets/Scripts/UI` | Presentation-facing UI behavior and UI scene helpers | Core gameplay ownership, dungeon generation, persistence orchestration | `EndGameResultUI`, `RunResultSceneController`, `PauseMenu`, `WeaponHUDUI`, `SpellCasterUI` |
 | `Assets/Editor` | Editor-only tooling, validators, preview helpers, temporary validation tools | Runtime gameplay logic or scene-owned MonoBehaviours | `RoomTemplateValidator`, `RunResultUIPreviewEditor`, weapon validation tools |
@@ -60,7 +60,6 @@ Older leftover script folders still exist in the repo; they are legacy locations
 Namespaced so far:
 
 - `RougeLite.Run`
-- `RougeLite.Director`
 - `RougeLite.Combat.Damage`
 
 Not namespaced yet:
@@ -89,9 +88,18 @@ Scene starts
 Player input
 -> EquipmentManager selects active weapon
 -> Weapon runtime executes attack
--> DamageSource / WeaponProjectile hits target
--> IDamageable receives damage
--> Enemy health handles damage and death
+-> DamageSource / PlayerProjectile / LightningSpell hits target
+-> PlayerDamage works out the damage from the weapon or spell and the StatSheet
+-> EnemyHealth handles damage, rewards and death
+```
+
+### Enemy combat
+
+```text
+Enemy AI attacks (SlimeAI, RangedEnemyAI + EnemyAttack, BatAI, boss AI)
+-> EnemyHitbox, EnemyDamageSource or the AI itself touches the player
+-> EnemyDamage scales the damage with DdaRuntimeModifiers (bosses 0.8x to 1.25x)
+-> PlayerStats subtracts defense and handles death
 ```
 
 ### Inventory / pickup
@@ -130,11 +138,12 @@ Boss clear or final exit
 ### AI Director
 
 ```text
-Combat telemetry event
--> AIDirector records damage / kill metrics
--> RuntimeCombatData accumulates recent values
--> Intensity score changes
--> Band shifts between Low / Mid / High
+Room starts
+-> DdaTelemetryService records damage, hits, kills and time
+Room cleared
+-> DdaScoreCalculator rates the room from 0 to 100
+-> AIDirector chooses Assist, Balanced or Challenge
+-> DdaRuntimeModifiers change the next rooms and enemies
 ```
 
 ## Naming and Change Safety
