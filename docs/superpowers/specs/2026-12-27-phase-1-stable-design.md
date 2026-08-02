@@ -97,7 +97,7 @@ Enemies will die much faster after this. That is expected until the combat phase
 
 ## Batch 4: Map generation
 
-Added on 2026-12-27 at the owner's request. It needs its own design and approval before any work starts.
+Added on 2026-12-27 at the owner's request. Design: `2026-12-27-map-generation-design.md`. Work starts after its approval.
 
 The owner is not satisfied with the prototype's generated maps. This includes the walls and borders. The Forest room test on `spike/forest-room-visual-test` is not what is meant here.
 
