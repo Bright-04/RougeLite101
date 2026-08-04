@@ -1,11 +1,9 @@
-using UnityEngine;
-
 public enum RoomType
 {
-    Spawn,
-    Enemy,
-    Special,
-    Buff,
+    Start,
+    Fight,
+    Treasure,
+    Blessing,
     Boss,
     Exit
 }

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DungeonManager : MonoBehaviour
@@ -108,7 +108,7 @@ public class DungeonManager : MonoBehaviour
     private void AddSpawnRoom()
     {
         RoomNode spawn = new RoomNode(spawnGridPos);
-        spawn.roomType = RoomType.Spawn;
+        spawn.roomType = RoomType.Start;
         _roomMap.Add(spawnGridPos, spawn);
     }
 
@@ -129,7 +129,7 @@ public class DungeonManager : MonoBehaviour
                 continue;
 
             RoomNode node = new RoomNode(chosen);
-            node.roomType = RoomType.Enemy; // default, may be changed later
+            node.roomType = RoomType.Fight; // default, may be changed later
             _roomMap.Add(chosen, node);
             generated++;
 
@@ -195,7 +195,7 @@ public class DungeonManager : MonoBehaviour
         foreach (var kvp in _roomMap)
         {
             RoomNode node = kvp.Value;
-            if (node.roomType == RoomType.Spawn || node.roomType == RoomType.Exit)
+            if (node.roomType == RoomType.Start || node.roomType == RoomType.Exit)
                 continue;
 
             candidates.Add(node);
@@ -204,20 +204,20 @@ public class DungeonManager : MonoBehaviour
         if (candidates.Count > 0)
         {
             int specialIndex = _rng.Next(0, candidates.Count);
-            candidates[specialIndex].roomType = RoomType.Special;
+            candidates[specialIndex].roomType = RoomType.Treasure;
             candidates.RemoveAt(specialIndex);
         }
 
         if (candidates.Count > 0)
         {
             int buffIndex = _rng.Next(0, candidates.Count);
-            candidates[buffIndex].roomType = RoomType.Buff;
+            candidates[buffIndex].roomType = RoomType.Blessing;
             candidates.RemoveAt(buffIndex);
         }
 
         foreach (RoomNode node in candidates)
         {
-            node.roomType = RoomType.Enemy;
+            node.roomType = RoomType.Fight;
         }
     }
 
@@ -229,19 +229,19 @@ public class DungeonManager : MonoBehaviour
 
             switch (node.roomType)
             {
-                case RoomType.Spawn:
+                case RoomType.Start:
                     node.chosenPrefab = theme.spawnRoomPrefab;
                     break;
                 case RoomType.Exit:
                     node.chosenPrefab = theme.exitRoomPrefab;
                     break;
-                case RoomType.Enemy:
+                case RoomType.Fight:
                     node.chosenPrefab = GetRandomPrefab(theme.enemyRoomPrefabs);
                     break;
-                case RoomType.Special:
+                case RoomType.Treasure:
                     node.chosenPrefab = GetRandomPrefab(theme.specialRoomPrefabs);
                     break;
-                case RoomType.Buff:
+                case RoomType.Blessing:
                     node.chosenPrefab = GetRandomPrefab(theme.buffRoomPrefabs);
                     break;
                 case RoomType.Boss:
