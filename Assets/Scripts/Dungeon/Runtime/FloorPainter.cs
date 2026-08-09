@@ -1,0 +1,267 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+/// <summary>Draws a floor and gives its walls and obstacles colliders. The colliders come from the drawn tiles.</summary>
+public class FloorPainter : MonoBehaviour
+{
+    public const string WallLayer = "Wall";
+
+    private const int OutsideOrder = -20;
+    private const int GroundOrder = -19;
+    private const int DetailOrder = -18;
+    private const int WallOrder = -17;
+    private const int ObstacleOrder = -16;
+    private const int FrontWallOrder = 50;
+
+    // The camera shows 18 units to each side and 10 up and down.
+    private static readonly Vector2Int OutsideMargin = new Vector2Int(20, 13);
+    private static readonly RectInt OutsideObjectCells = new RectInt(-2, 0, 5, 3);
+    private static readonly Vector2 ObstacleGap = new Vector2(0.2f, 0.2f);
+
+    private readonly Dictionary<Sprite, Tile> tiles = new Dictionary<Sprite, Tile>();
+
+    private Tilemap outside;
+    private Tilemap ground;
+    private Tilemap details;
+    private Tilemap walls;
+    private Tilemap frontWalls;
+    private CompositeCollider2D wallCollider;
+    private Transform obstacles;
+
+    public Collider2D WallCollider => wallCollider;
+
+    public void Paint(FloorPlan plan, FloorGrid grid, FloorArtSO art)
+    {
+        CreateTilemaps();
+        Clear();
+
+        System.Random random = new System.Random(plan.Seed);
+        PaintCells(grid, art, random);
+        PaintOutside(grid, art, random);
+        PlaceObstacles(plan, art);
+        UpdateWallCollider();
+
+        if (Camera.main != null)
+        {
+            Camera.main.backgroundColor = art.OutsideColor;
+        }
+    }
+
+    public void Clear()
+    {
+        if (outside == null)
+        {
+            return;
+        }
+
+        foreach (Tilemap map in new[] { outside, ground, details, walls, frontWalls })
+        {
+            map.ClearAllTiles();
+        }
+
+        for (int i = obstacles.childCount - 1; i >= 0; i--)
+        {
+            GameObject obstacle = obstacles.GetChild(i).gameObject;
+            obstacle.SetActive(false);
+            if (Application.isPlaying)
+            {
+                Destroy(obstacle);
+            }
+            else
+            {
+                DestroyImmediate(obstacle);
+            }
+        }
+    }
+
+    private void PaintCells(FloorGrid grid, FloorArtSO art, System.Random random)
+    {
+        foreach (Vector2Int cell in grid.Bounds.allPositionsWithin)
+        {
+            Vector3Int position = (Vector3Int)cell;
+            if (grid.IsInside(cell))
+            {
+                ground.SetTile(position, TileFor(Choose(art.Ground, random)));
+                if (art.Details.Count > 0 && grid.IsWalkable(cell) && random.NextDouble() < art.DetailChance)
+                {
+                    details.SetTile(position, TileFor(Choose(art.Details, random)));
+                }
+            }
+            else if (grid[cell] == CellKind.Wall)
+            {
+                WallPart part = WallParts.At(grid, cell);
+                Tilemap map = IsInFront(part) ? frontWalls : walls;
+                map.SetTile(position, TileFor(Choose(art.Wall(part), random)));
+            }
+        }
+    }
+
+    private void UpdateWallCollider()
+    {
+        foreach (Tilemap map in new[] { walls, frontWalls })
+        {
+            map.GetComponent<TilemapCollider2D>().ProcessTilemapChanges();
+        }
+
+        wallCollider.GenerateGeometry();
+    }
+
+    // Walls below a room hide the feet of characters who stand at them.
+    private static bool IsInFront(WallPart part)
+    {
+        switch (part)
+        {
+            case WallPart.Bottom:
+            case WallPart.CornerBottomLeft:
+            case WallPart.CornerBottomRight:
+            case WallPart.BlockTopLeft:
+            case WallPart.BlockTopRight:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void PaintOutside(FloorGrid grid, FloorArtSO art, System.Random random)
+    {
+        if (art.OutsideObjects.Count == 0)
+        {
+            return;
+        }
+
+        RectInt bounds = grid.Bounds;
+        List<Vector3Int> positions = new List<Vector3Int>();
+        List<TileBase> chosen = new List<TileBase>();
+        for (int y = bounds.yMin - OutsideMargin.y; y < bounds.yMax + OutsideMargin.y; y++)
+        {
+            // Every second row is moved by half an object, so no gaps show.
+            for (int x = bounds.xMin - OutsideMargin.x + (y & 1); x < bounds.xMax + OutsideMargin.x; x += 2)
+            {
+                if (IsOutside(grid, new RectInt(OutsideObjectCells.x + x, y, OutsideObjectCells.width, OutsideObjectCells.height)))
+                {
+                    positions.Add(new Vector3Int(x, y, 0));
+                    chosen.Add(TileFor(Choose(art.OutsideObjects, random)));
+                }
+            }
+        }
+
+        outside.SetTiles(positions.ToArray(), chosen.ToArray());
+    }
+
+    private static bool IsOutside(FloorGrid grid, RectInt area)
+    {
+        foreach (Vector2Int cell in area.allPositionsWithin)
+        {
+            if (grid[cell] != CellKind.Outside)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private void PlaceObstacles(FloorPlan plan, FloorArtSO art)
+    {
+        foreach (RoomPlan room in plan.Rooms)
+        {
+            foreach (ObstaclePlan obstacle in room.Obstacles)
+            {
+                GameObject instance = new GameObject("Obstacle", typeof(SpriteRenderer), typeof(BoxCollider2D));
+                instance.layer = LayerMask.NameToLayer(WallLayer);
+                instance.transform.SetParent(obstacles, false);
+                instance.transform.position = obstacle.Area.center;
+                instance.GetComponent<BoxCollider2D>().size = obstacle.Area.size - ObstacleGap;
+
+                SpriteRenderer spriteRenderer = instance.GetComponent<SpriteRenderer>();
+                spriteRenderer.sprite = art.ObstacleSprite(obstacle.Kind);
+                spriteRenderer.sortingOrder = ObstacleOrder;
+            }
+        }
+    }
+
+    private void CreateTilemaps()
+    {
+        if (outside != null)
+        {
+            return;
+        }
+
+        if (GetComponent<Grid>() == null)
+        {
+            gameObject.AddComponent<Grid>();
+        }
+
+        outside = CreateTilemap("Outside", transform, OutsideOrder);
+        outside.tileAnchor = new Vector3(0.5f, 0f);
+        TilemapRenderer outsideRenderer = outside.GetComponent<TilemapRenderer>();
+        outsideRenderer.sortOrder = TilemapRenderer.SortOrder.TopLeft;
+        // Outside objects overlap, and only this mode draws all of them from back to front.
+        outsideRenderer.mode = TilemapRenderer.Mode.Individual;
+        ground = CreateTilemap("Ground", transform, GroundOrder);
+        details = CreateTilemap("Details", transform, DetailOrder);
+
+        GameObject wallRoot = new GameObject("Walls", typeof(Rigidbody2D), typeof(CompositeCollider2D));
+        wallRoot.layer = LayerMask.NameToLayer(WallLayer);
+        wallRoot.transform.SetParent(transform, false);
+        wallRoot.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+        wallCollider = wallRoot.GetComponent<CompositeCollider2D>();
+        wallCollider.geometryType = CompositeCollider2D.GeometryType.Polygons;
+        wallCollider.generationType = CompositeCollider2D.GenerationType.Manual;
+        walls = CreateWallTilemap("Back Walls", wallRoot.transform, WallOrder);
+        frontWalls = CreateWallTilemap("Front Walls", wallRoot.transform, FrontWallOrder);
+
+        obstacles = new GameObject("Obstacles").transform;
+        obstacles.SetParent(transform, false);
+    }
+
+    private static Tilemap CreateWallTilemap(string mapName, Transform parent, int order)
+    {
+        Tilemap map = CreateTilemap(mapName, parent, order);
+        map.gameObject.layer = LayerMask.NameToLayer(WallLayer);
+        map.gameObject.AddComponent<TilemapCollider2D>().compositeOperation = Collider2D.CompositeOperation.Merge;
+        return map;
+    }
+
+    private static Tilemap CreateTilemap(string mapName, Transform parent, int order)
+    {
+        GameObject map = new GameObject(mapName, typeof(Tilemap), typeof(TilemapRenderer));
+        map.transform.SetParent(parent, false);
+        map.GetComponent<TilemapRenderer>().sortingOrder = order;
+        return map.GetComponent<Tilemap>();
+    }
+
+    private Tile TileFor(Sprite sprite)
+    {
+        if (!tiles.TryGetValue(sprite, out Tile tile))
+        {
+            tile = ScriptableObject.CreateInstance<Tile>();
+            tile.sprite = sprite;
+            tile.colliderType = Tile.ColliderType.Grid;
+            tiles.Add(sprite, tile);
+        }
+
+        return tile;
+    }
+
+    private static Sprite Choose(IReadOnlyList<Sprite> sprites, System.Random random)
+    {
+        return sprites[random.Next(sprites.Count)];
+    }
+
+    private void OnDestroy()
+    {
+        foreach (Tile tile in tiles.Values)
+        {
+            if (Application.isPlaying)
+            {
+                Destroy(tile);
+            }
+            else
+            {
+                DestroyImmediate(tile);
+            }
+        }
+    }
+}

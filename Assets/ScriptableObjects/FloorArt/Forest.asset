@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93913fdf05e8ee74d83de47711f1e9f2, type: 3}
+  m_Name: Forest
+  m_EditorClassIdentifier: Assembly-CSharp::FloorArtSO
+  ground:
+  - {fileID: -638730195, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - {fileID: 1017609141, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - {fileID: -128131979, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  details:
+  - {fileID: 1557123820, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - {fileID: 943283875, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - {fileID: -579357705, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - {fileID: -302719239, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - {fileID: 246169610, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - {fileID: -855217523, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  detailChance: 0.04
+  walls:
+  - part: 0
+    sprites:
+    - {fileID: -417239945, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+    - {fileID: 1892872267, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 1
+    sprites:
+    - {fileID: 510291775, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+    - {fileID: -1572174040, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 2
+    sprites:
+    - {fileID: 413754670, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 3
+    sprites:
+    - {fileID: -1559066219, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 4
+    sprites:
+    - {fileID: -1541270014, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 5
+    sprites:
+    - {fileID: -863923453, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 6
+    sprites:
+    - {fileID: 1049198695, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 7
+    sprites:
+    - {fileID: -211428929, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 8
+    sprites:
+    - {fileID: -759779956, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 9
+    sprites:
+    - {fileID: -68806340, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 10
+    sprites:
+    - {fileID: -767934912, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - part: 11
+    sprites:
+    - {fileID: 1405032161, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  door: {fileID: -1630621375, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  obstacles:
+  - sprite: {fileID: 1154970750, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+    size: {x: 4, y: 3}
+  - sprite: {fileID: -1544181527, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+    size: {x: 2, y: 2}
+  - sprite: {fileID: 1544121768, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+    size: {x: 2, y: 2}
+  - sprite: {fileID: -132036199, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+    size: {x: 2, y: 2}
+  pillar:
+    sprite: {fileID: 1233290469, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+    size: {x: 2, y: 2}
+  outsideColor: {r: 0.1254902, g: 0.22745098, b: 0.15686275, a: 1}
+  outsideObjects:
+  - {fileID: -2135423478, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  - {fileID: 1223174307, guid: 7deedba27c2721545bb713317ee66b36, type: 3}

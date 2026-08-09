@@ -1,0 +1,64 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+/// <summary>The pictures a theme's floors are drawn with. One cell is 16x16 pixels.</summary>
+[CreateAssetMenu(menuName = "Dungeon/Floor Art")]
+public class FloorArtSO : ScriptableObject
+{
+    [Serializable]
+    public class WallSprites
+    {
+        public WallPart part;
+        [Tooltip("One of these is chosen for every cell.")]
+        public Sprite[] sprites;
+    }
+
+    [Serializable]
+    public class Obstacle
+    {
+        public Sprite sprite;
+        [Tooltip("Cells the obstacle covers.")]
+        public Vector2Int size = new Vector2Int(2, 2);
+    }
+
+    [Header("Ground")]
+    [SerializeField] private Sprite[] ground;
+    [SerializeField] private Sprite[] details;
+    [Range(0f, 0.2f)]
+    [SerializeField] private float detailChance = 0.03f;
+
+    [Header("Walls")]
+    [SerializeField] private WallSprites[] walls;
+    [SerializeField] private Sprite door;
+
+    [Header("Obstacles")]
+    [SerializeField] private Obstacle[] obstacles;
+    [SerializeField] private Obstacle pillar;
+
+    [Header("Outside")]
+    [SerializeField] private Color outsideColor = Color.black;
+    [Tooltip("Optional. Fills the outside, such as trees.")]
+    [SerializeField] private Sprite[] outsideObjects;
+
+    public IReadOnlyList<Sprite> Ground => ground;
+    public IReadOnlyList<Sprite> Details => details;
+    public float DetailChance => detailChance;
+    public Sprite Door => door;
+    public Color OutsideColor => outsideColor;
+    public IReadOnlyList<Sprite> OutsideObjects => outsideObjects;
+    public Vector2Int PillarSize => pillar.size;
+    public Vector2Int[] ObstacleSizes => obstacles.Select(obstacle => obstacle.size).ToArray();
+
+    public IReadOnlyList<Sprite> Wall(WallPart part)
+    {
+        WallSprites wall = walls.FirstOrDefault(candidate => candidate.part == part);
+        return wall != null ? wall.sprites : Array.Empty<Sprite>();
+    }
+
+    public Sprite ObstacleSprite(int kind)
+    {
+        return kind == ObstaclePlan.Pillar ? pillar.sprite : obstacles[kind].sprite;
+    }
+}
