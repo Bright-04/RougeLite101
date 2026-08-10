@@ -171,14 +171,14 @@ public sealed class DdaTelemetryService : MonoBehaviour
 
     // --- Gameplay Telemetry Recording Hooks ---
 
-    public void BeginRoom(RoomTemplate roomTemplate)
+    public void BeginRoom(Component room, bool isBossRoom)
     {
-        if (roomTemplate == null)
+        if (room == null)
         {
             return;
         }
 
-        int roomInstanceId = roomTemplate.GetInstanceID();
+        int roomInstanceId = room.GetInstanceID();
         if (activeRoom != null && activeRoom.roomInstanceId == roomInstanceId)
         {
             return;
@@ -191,8 +191,8 @@ public sealed class DdaTelemetryService : MonoBehaviour
         activeRoom = new RoomTelemetrySample
         {
             roomInstanceId = roomInstanceId,
-            roomName = roomTemplate.gameObject.name,
-            isBossRoom = roomTemplate.isBossRoom,
+            roomName = room.name,
+            isBossRoom = isBossRoom,
             startTime = Time.time,
             clearTime = 0f,
             playerHpStart = currentHp,
@@ -208,14 +208,14 @@ public sealed class DdaTelemetryService : MonoBehaviour
         Log($"[DDA Telemetry] RoomStart room={activeRoom.roomName}");
     }
 
-    public void EndRoom(RoomTemplate roomTemplate)
+    public void EndRoom(Component room)
     {
-        if (roomTemplate == null || activeRoom == null)
+        if (room == null || activeRoom == null)
         {
             return;
         }
 
-        if (activeRoom.roomInstanceId != roomTemplate.GetInstanceID())
+        if (activeRoom.roomInstanceId != room.GetInstanceID())
         {
             return;
         }

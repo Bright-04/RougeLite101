@@ -293,7 +293,7 @@ public class RoomTemplate : MonoBehaviour
         }
 
         // KHÓA CỬA NGAY LẬP TỨC TRƯỚC KHI DELAY CHỜ QUÁI ĐẺ
-        DdaTelemetryService.Instance?.BeginRoom(this);
+        DdaTelemetryService.Instance?.BeginRoom(this, isBossRoom);
         LockDoors();
 
         yield return new WaitForSeconds(spawnProfile.initialDelay);
