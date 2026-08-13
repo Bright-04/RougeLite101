@@ -13,6 +13,37 @@ MonoBehaviour:
   m_Name: Forest
   m_EditorClassIdentifier: 
   themeName: Forest
+  art: {fileID: 11400000, guid: eb386567c3860d040ababe91f6544607, type: 2}
+  fightsPerFloor: 03000000040000000400000005000000
+  enemyGroups:
+  - enemies: {fileID: 11400000, guid: 4ef55bda33e24a54f9874fa6853c7cdd, type: 2}
+    firstFloor: 1
+    firstDepth: 1
+  - enemies: {fileID: 11400000, guid: 971f3652044ba8140b737a9c1f3518ee, type: 2}
+    firstFloor: 1
+    firstDepth: 2
+  - enemies: {fileID: 11400000, guid: 8e39432ca3a227e40aa22a790e49be39, type: 2}
+    firstFloor: 2
+    firstDepth: 2
+  - enemies: {fileID: 11400000, guid: c06f1792fef546c384c903d26c0fc29c, type: 2}
+    firstFloor: 2
+    firstDepth: 1
+  - enemies: {fileID: 11400000, guid: a4bb9124de893954ba346dbacbfea8ab, type: 2}
+    firstFloor: 3
+    firstDepth: 2
+  - enemies: {fileID: 11400000, guid: b3e10d7a116aaf248bd3f58913f99267, type: 2}
+    firstFloor: 4
+    firstDepth: 3
+  bosses:
+  - {fileID: 11400000, guid: f57f5f98e33d8ba49a65f9cece2999a5, type: 2}
+  treasures:
+  - {fileID: 251155834864777876, guid: 08fe4c7e0634d36478a516b2bb6dc20d, type: 3}
+  - {fileID: 251155834864777876, guid: 68aa47ce4a39eb44c866ec7ab6ede1fa, type: 3}
+  - {fileID: 251155834864777876, guid: 97686104b677fb64d9e05d55672912ec, type: 3}
+  blessings:
+  - {fileID: 1687495062873266796, guid: 871996ab7b3a40c498508c99eac10e89, type: 3}
+  - {fileID: 4794678055312684187, guid: b3b8749204632794da737eb3e6ba4a75, type: 3}
+  exit: {fileID: 5421570078740167737, guid: 47547e659ac98e042a6c6741a0faf9cf, type: 3}
   spawnRoomPrefab: {fileID: 6345569638906873465, guid: 2328089e60069244a9f1759ae83a94b0, type: 3}
   exitRoomPrefab: {fileID: 7314215907124097613, guid: 8abcfdf46d4a7c644a836daf2c2c89fa, type: 3}
   enemyRoomPrefabs:

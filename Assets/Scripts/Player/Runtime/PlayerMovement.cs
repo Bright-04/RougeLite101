@@ -11,6 +11,9 @@ public class PlayerMovement : MonoBehaviour
 
     public static PlayerMovement Instance;
 
+    /// <summary>The solid body. Its center is below the pivot.</summary>
+    public Collider2D Body { get; private set; }
+
     [SerializeField] private Transform aimPivot;
     
     private PlayerControls playerControls;
@@ -42,6 +45,7 @@ public class PlayerMovement : MonoBehaviour
         Instance = this;
 
         rb = GetComponent<Rigidbody2D>();
+        Body = GetComponent<Collider2D>();
         myAnimator = GetComponent<Animator>();
         mySpriteRender = GetComponent<SpriteRenderer>();
         knockback = GetComponent<Knockback>();
