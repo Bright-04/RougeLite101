@@ -51,6 +51,11 @@ public class DungeonManager : MonoBehaviour
         GenerateFloor();
     }
 
+    private void OnDestroy()
+    {
+        FloorNavigation.Current = null;
+    }
+
     public void LoadNextFloor()
     {
         if (RunResultController.Instance != null && RunResultController.Instance.IsRunFinished)
@@ -83,6 +88,7 @@ public class DungeonManager : MonoBehaviour
         Debug.Log($"DungeonManager: floor {currentFloor} of {theme.themeName}, seed {seed}.");
 
         FloorGrid grid = new FloorGrid(Plan);
+        FloorNavigation.Current = new FloorNavigation(grid);
         painter.Paint(Plan, grid, theme.art);
 
         System.Random random = new System.Random(Plan.Seed);

@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public static class RoomShapes
 {
-    private const int ObstacleDistance = 3;
+    public const int ObstacleDistance = 3;
     private const int GroundPerObstacle = 90;
     private const int PlacesToTry = 60;
 
