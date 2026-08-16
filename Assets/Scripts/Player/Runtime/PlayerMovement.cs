@@ -26,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
     private PlayerStats playerStats;
 
     [Header("Dash Settings")]
-    [SerializeField] private float dashSpeed = 200f;
+    [SerializeField] private float dashSpeed = 20f;
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashCooldown = 0.5f;
     private bool isDashing = false;
@@ -206,8 +206,6 @@ public class PlayerMovement : MonoBehaviour
     {
         if (isDashing)
         {
-            // ÉP TỌA ĐỘ TRỰC TIẾP: Đây là cách mạnh nhất để vượt qua mọi rào cản tốc độ
-            rb.position += dashDirection * (dashSpeed * Time.fixedDeltaTime);
             return;
         }
 

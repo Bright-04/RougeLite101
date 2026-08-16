@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   aimPivot: {fileID: 0}
-  dashSpeed: 10
+  dashSpeed: 20
   dashDuration: 0.2
   dashCooldown: 1
 --- !u!50 &8041883161474847672
