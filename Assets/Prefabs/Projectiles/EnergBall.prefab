@@ -167,10 +167,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergyBall
   speed: 4
-  stopsAtWalls: 0
-  wallLayers:
-    serializedVersion: 2
-    m_Bits: 0
   turnsToDirection: 0
   spriteAngle: 0
 --- !u!50 &7672344950677090097

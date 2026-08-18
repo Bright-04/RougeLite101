@@ -211,9 +211,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   speed: 6
-  stopsAtWalls: 1
-  wallLayers:
-    serializedVersion: 2
-    m_Bits: 256
   turnsToDirection: 1
   spriteAngle: 180

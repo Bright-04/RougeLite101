@@ -426,7 +426,7 @@ public class MeleeWeapon : Weapon
             targetPoint = damageableComponent.transform.position;
         }
 
-        return true;
+        return playerMovement == null || !Walls.AreBetween(playerMovement.Body.bounds.center, targetPoint);
     }
 
     private void ApplyProceduralDamage(IDamageable damageable, Component damageableComponent)

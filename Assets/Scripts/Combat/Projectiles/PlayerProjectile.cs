@@ -12,6 +12,7 @@ public class PlayerProjectile : MonoBehaviour
 
     private PooledProjectile pooledProjectile;
     private Vector2 velocity;
+    private Vector2 lastPosition;
     private int damage;
     private float timeLeft;
     private bool hasHit;
@@ -36,6 +37,9 @@ public class PlayerProjectile : MonoBehaviour
         timeLeft = launchSpeed > 0f && range > 0f ? range / launchSpeed : lifetime;
         hasHit = false;
 
+        // The first check starts in the player, because the tip of the weapon can reach into a wall.
+        lastPosition = PlayerMovement.Instance != null ? PlayerMovement.Instance.Body.bounds.center : transform.position;
+
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle - spriteAngle);
     }
@@ -43,6 +47,13 @@ public class PlayerProjectile : MonoBehaviour
     private void Update()
     {
         transform.position += (Vector3)(velocity * Time.deltaTime);
+        if (Walls.AreBetween(lastPosition, transform.position))
+        {
+            Remove();
+            return;
+        }
+
+        lastPosition = transform.position;
 
         timeLeft -= Time.deltaTime;
         if (timeLeft <= 0f)
@@ -62,9 +73,10 @@ public class PlayerProjectile : MonoBehaviour
         {
             PlayerDamage.Hit(target, damage);
         }
-        else if (other.isTrigger)
+        else if (other.isTrigger || other.GetComponentInParent<IDamageable>() != null || Walls.Contain(other))
         {
-            // Room areas, pickups and other projectiles do not stop it.
+            // Pickups and other shots do not stop it. An enemy's feet are not its hit area,
+            // and walls only count once the middle of the projectile reaches them.
             return;
         }
 

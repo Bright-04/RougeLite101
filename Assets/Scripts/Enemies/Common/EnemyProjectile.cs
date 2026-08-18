@@ -1,12 +1,13 @@
 using UnityEngine;
 
-/// <summary>Moves an enemy projectile in a straight line. EnemyHitbox on the same object does the damage.</summary>
+/// <summary>
+/// Moves an enemy projectile in a straight line until its middle reaches a wall.
+/// EnemyHitbox on the same object does the damage.
+/// </summary>
 [RequireComponent(typeof(EnemyHitbox))]
 public class EnemyProjectile : MonoBehaviour
 {
     [SerializeField] private float speed = 6f;
-    [SerializeField] private bool stopsAtWalls;
-    [SerializeField] private LayerMask wallLayers;
 
     [Header("Sprite")]
     [SerializeField] private bool turnsToDirection;
@@ -36,15 +37,14 @@ public class EnemyProjectile : MonoBehaviour
 
     private void Update()
     {
-        transform.position += (Vector3)(velocity * Time.deltaTime);
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        bool isWall = !other.isTrigger && (wallLayers.value & (1 << other.gameObject.layer)) != 0;
-        if (stopsAtWalls && isWall)
+        Vector2 position = transform.position;
+        Vector2 newPosition = position + velocity * Time.deltaTime;
+        if (Walls.AreBetween(position, newPosition))
         {
             Destroy(gameObject);
+            return;
         }
+
+        transform.position = newPosition;
     }
 }
