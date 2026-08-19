@@ -11,10 +11,11 @@ public class RadialShotAttack : EnemyAttack
 
     public override IEnumerator Perform(Transform target)
     {
+        Vector2 start = GetShotStart(muzzle);
         for (int i = 0; i < projectileCount; i++)
         {
             Vector2 direction = Quaternion.Euler(0f, 0f, 360f / projectileCount * i) * Vector2.right;
-            Instantiate(projectilePrefab, muzzle.position, Quaternion.identity).Launch(direction, projectileSpeed);
+            Instantiate(projectilePrefab, start, Quaternion.identity).Launch(direction, projectileSpeed);
         }
 
         yield break;

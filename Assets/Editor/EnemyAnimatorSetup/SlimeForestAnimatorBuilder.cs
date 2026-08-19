@@ -335,7 +335,7 @@ public static class SlimeForestAnimatorBuilder
             CopyRootSettings(source, target);
             CopyCollider(source, target);
             CopyOrAddComponent<Rigidbody2D>(source, target);
-            CopyOrAddComponent<SlimePathFinding>(source, target);
+            CopyOrAddComponent<EnemyMover>(source, target);
             CopyOrAddComponent<SlimeAI>(source, target);
             CopyOrAddComponent<EnemyHealth>(source, target);
             CopyOrAddComponent<Flash>(source, target);

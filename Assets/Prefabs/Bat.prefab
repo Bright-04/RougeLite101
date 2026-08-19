@@ -13,13 +13,13 @@ GameObject:
   - component: {fileID: 9157229224874282704}
   - component: {fileID: 4101622997380417058}
   - component: {fileID: 6248581525435051074}
-  - component: {fileID: 1923282676192134597}
   - component: {fileID: 8051272718715690}
   - component: {fileID: 2176408391703691144}
   - component: {fileID: 6125321041991792729}
   - component: {fileID: 8399633098070433257}
   - component: {fileID: 8636447101793700851}
   - component: {fileID: 5460594735217813450}
+  - component: {fileID: 6015503423634172880}
   m_Layer: 6
   m_Name: Bat
   m_TagString: Untagged
@@ -39,7 +39,8 @@ Transform:
   m_LocalPosition: {x: -3.17, y: 0.89, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 4019413457572260952}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8185652428523317716
@@ -187,29 +188,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.4808553, y: 0.4808553}
   m_Direction: 0
---- !u!114 &1923282676192134597
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1416822661671252518}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d46a543da666a7349ba18a5c77e0bed0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 3.5
-  obstacleDetectionDistance: 0.6
-  avoidanceForce: 4
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  rayCount: 5
-  hoverAmplitude: 0.15
-  hoverFrequency: 2
-  showDebugRays: 1
-  navigationProbeRadius: 0.16
 --- !u!114 &8051272718715690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,7 +203,6 @@ MonoBehaviour:
   detectionRange: 7
   preferredAttackRange: 5
   minimumDistanceFromPlayer: 2.5
-  repositionSpeed: 3.5
   shootCooldown: 1.5
   aimWindupTime: 0.45
   postShotRecoveryTime: 0.5
@@ -314,3 +291,88 @@ MonoBehaviour:
   deathDelay: 0.1
   disableAnimatorOnDeath: 1
   fadeRenderers: []
+--- !u!114 &6015503423634172880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416822661671252518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4337e2df59c75b74382b47c65d07ee88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMover
+  moveSpeed: 3.5
+  bodyRadius: 0
+  hoverHeight: 0.15
+  hoverSpeed: 2
+--- !u!1 &8129746567763603784
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4019413457572260952}
+  - component: {fileID: 1547165621688388473}
+  m_Layer: 6
+  m_Name: Body
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4019413457572260952
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8129746567763603784}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4291252817943482074}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!70 &1547165621688388473
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8129746567763603784}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 4294966527
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.4, y: 0.4}
+  m_Direction: 1

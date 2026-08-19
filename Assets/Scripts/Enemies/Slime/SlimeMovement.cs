@@ -4,47 +4,28 @@ using UnityEngine;
 public class SlimeMovement
 {
     private readonly SlimeBehaviorProfile profile;
-    private readonly DungeonNavigationProvider navigation;
-    private readonly SlimePathFinding pathFinding;
-    private readonly Rigidbody2D body;
+    private readonly EnemyMover mover;
 
-    private float nextPathRefreshTime;
     private float facingLockEndTime;
 
-    public SlimeMovement(SlimeBehaviorProfile profile, DungeonNavigationProvider navigation, SlimePathFinding pathFinding, Rigidbody2D body)
+    public SlimeMovement(SlimeBehaviorProfile profile, EnemyMover mover)
     {
         this.profile = profile;
-        this.navigation = navigation;
-        this.pathFinding = pathFinding;
-        this.body = body;
+        this.mover = mover;
     }
 
     /// <summary>Always up, down, left or right.</summary>
     public Vector2 Facing { get; private set; } = Vector2.down;
 
-    public float Speed => pathFinding.CurrentSpeed;
+    public float Speed => mover.Speed;
 
-    public bool HasTarget => pathFinding.HasTarget;
-
-    /// <summary>Moves a slime that spawned inside a wall to a free place nearby.</summary>
-    /// <returns>False if there is no free place.</returns>
-    public bool TryLeaveWall()
-    {
-        if (!navigation.TryGetNearestWalkablePoint(body.position, profile.spawnSnapRadius, out Vector3 point))
-        {
-            return false;
-        }
-
-        body.transform.position = point;
-        body.position = point;
-        return true;
-    }
+    public bool HasTarget => mover.HasTarget;
 
     public void WanderNearby()
     {
-        if (navigation.TryGetRandomWalkablePointNear(body.position, profile.wanderRadius, profile.walkablePointAttempts, out Vector3 point))
+        if (FloorNavigation.TryGetPlaceNear(mover.Center, profile.wanderRadius, mover.BodyRadius, out Vector2 point))
         {
-            MoveTo(point, profile.wanderSpeedMultiplier);
+            mover.MoveTo(point, profile.wanderSpeedMultiplier);
         }
         else
         {
@@ -52,35 +33,21 @@ public class SlimeMovement
         }
     }
 
-    /// <summary>Follows a moving target. Only looks for a new path every now and then.</summary>
     public void Follow(Vector2 target, float speedMultiplier)
     {
-        if (HasTarget && Time.time < nextPathRefreshTime)
-        {
-            return;
-        }
-
-        nextPathRefreshTime = Time.time + Random.Range(profile.pathRefreshIntervalMin, profile.pathRefreshIntervalMax);
-        if (navigation.TryGetNearestWalkablePoint(target, profile.targetSnapRadius, out Vector3 point))
-        {
-            MoveTo(point, speedMultiplier);
-        }
-        else
-        {
-            Stop();
-        }
+        mover.MoveTo(target, speedMultiplier);
     }
 
     public void Stop()
     {
-        pathFinding.StopMoving();
+        mover.Stop();
     }
 
     public void LookWhereItGoes()
     {
         if (HasTarget)
         {
-            TurnTo(pathFinding.TargetPosition - body.position);
+            TurnTo(mover.Direction);
         }
     }
 
@@ -103,12 +70,6 @@ public class SlimeMovement
 
         Facing = newFacing;
         facingLockEndTime = Time.time + profile.facingLockDuration;
-    }
-
-    private void MoveTo(Vector2 target, float speedMultiplier)
-    {
-        pathFinding.MoveTo(target, speedMultiplier);
-        LookWhereItGoes();
     }
 
     private static Vector2 ToCardinal(Vector2 direction)

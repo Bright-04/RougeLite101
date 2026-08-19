@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1362148221972494220}
   - component: {fileID: 825872031674786935}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BodyRenderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1219036070664253321}
   - component: {fileID: 7112822450160803082}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShadowRenderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -192,7 +192,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3273616937579488452}
   - component: {fileID: 6467039654854626298}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: VfxRenderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -285,7 +285,6 @@ GameObject:
   - component: {fileID: 90976465647874389}
   - component: {fileID: 7949263364076032696}
   - component: {fileID: 8577296036074276768}
-  - component: {fileID: 432645761466417645}
   - component: {fileID: 3393583084489281617}
   - component: {fileID: 6108476653847564283}
   - component: {fileID: 7152698074996517281}
@@ -294,6 +293,7 @@ GameObject:
   - component: {fileID: 4069024195398904200}
   - component: {fileID: 6840862188802715105}
   - component: {fileID: 7558126010511084530}
+  - component: {fileID: 5375841575911105315}
   m_Layer: 6
   m_Name: Slime_Forest
   m_TagString: Untagged
@@ -405,27 +405,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &432645761466417645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6305600521460819044}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 649e51cd9670e864eb9efbc1114ad7dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 2
-  arrivalDistance: 0.08
-  obstacleDetectionDistance: 0.8
-  avoidanceForce: 3
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  rayCount: 7
-  navigationProbeRadius: 0.16
 --- !u!114 &3393583084489281617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -466,12 +445,7 @@ MonoBehaviour:
     meleeHoldExitBuffer: 0.25
     minThinkInterval: 0.35
     maxThinkInterval: 0.7
-    pathRefreshIntervalMin: 0.25
-    pathRefreshIntervalMax: 0.45
     facingLockDuration: 0.22
-    walkablePointAttempts: 8
-    spawnSnapRadius: 1.5
-    targetSnapRadius: 1.2
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -582,3 +556,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1d72d42b484244b9a5d1cf24f5340b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeForestAnimatorDriver
+--- !u!114 &5375841575911105315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6305600521460819044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4337e2df59c75b74382b47c65d07ee88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMover
+  moveSpeed: 2
+  bodyRadius: 0
+  hoverHeight: 0
+  hoverSpeed: 2

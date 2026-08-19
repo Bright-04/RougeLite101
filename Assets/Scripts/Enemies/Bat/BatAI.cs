@@ -11,6 +11,8 @@ public enum BatAIState
     Dead
 }
 
+/// <summary>Circles until it notices the player, then keeps its distance and spits fire.</summary>
+[RequireComponent(typeof(EnemyMover))]
 public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 {
     private const float ThinkInterval = 0.05f;
@@ -21,7 +23,6 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     [Header("Ranged Attack")]
     [SerializeField] private float preferredAttackRange = 5f;
     [SerializeField] private float minimumDistanceFromPlayer = 2.5f;
-    [SerializeField] private float repositionSpeed = 3.5f;
     [SerializeField] private float shootCooldown = 1.5f;
     [SerializeField] private float aimWindupTime = 0.45f;
     [SerializeField] private float postShotRecoveryTime = 0.5f;
@@ -39,7 +40,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     [SerializeField] private float roamSpeed = 1.5f;
 
     private BatAIState state;
-    private BatPathFinding batPathFinding;
+    private EnemyMover mover;
     private Transform playerTransform;
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
@@ -55,7 +56,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private void Awake()
     {
-        batPathFinding = GetComponent<BatPathFinding>();
+        mover = GetComponent<EnemyMover>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         state = BatAIState.Idle;
     }
@@ -99,7 +100,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
                 continue;
             }
 
-            if (ShouldReposition(distance))
+            if (ShouldReposition(distance) || !HasClearShot())
             {
                 state = BatAIState.Repositioning;
                 RestoreVisuals();
@@ -116,18 +117,13 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
             state = BatAIState.Recovering;
             RestoreVisuals();
-            batPathFinding?.StopMoving();
+            mover.Stop();
             yield return new WaitForSeconds(ThinkInterval);
         }
     }
 
     private void HandleIdleRoaming()
     {
-        if (batPathFinding == null)
-        {
-            return;
-        }
-
         roamAngle += roamSpeed * ThinkInterval * 50f;
         if (roamAngle > 360f)
         {
@@ -136,8 +132,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
         float rad = roamAngle * Mathf.Deg2Rad;
         Vector2 offset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * roamRadius;
-        batPathFinding.SetMoveSpeed(repositionSpeed * pace);
-        batPathFinding.MoveTo(roamCenter + offset);
+        FlyStraightTo(roamCenter + offset);
     }
 
     private bool ShouldReposition(float distance)
@@ -148,11 +143,6 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private void Reposition(float distance)
     {
-        if (batPathFinding == null || playerTransform == null)
-        {
-            return;
-        }
-
         Vector2 batPosition = transform.position;
         Vector2 playerPosition = playerTransform.position;
         Vector2 fromPlayer = (batPosition - playerPosition).normalized;
@@ -162,19 +152,44 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             fromPlayer = Random.insideUnitCircle.normalized;
         }
 
-        Vector2 targetPosition = distance < minimumDistanceFromPlayer
-            ? batPosition + fromPlayer * minimumDistanceFromPlayer
-            : playerPosition + fromPlayer * preferredAttackRange;
+        if (!HasClearShot())
+        {
+            mover.MoveTo(playerPosition, pace);
+        }
+        else if (distance < minimumDistanceFromPlayer)
+        {
+            FlyStraightTo(batPosition + fromPlayer * minimumDistanceFromPlayer);
+        }
+        else
+        {
+            mover.MoveTo(playerPosition + fromPlayer * preferredAttackRange, pace);
+        }
 
-        batPathFinding.SetMoveSpeed(repositionSpeed * pace);
-        batPathFinding.MoveTo(targetPosition);
         FacePlayer();
+    }
+
+    private bool HasClearShot()
+    {
+        return FloorNavigation.HasClearLine(mover.Center, playerTransform.position);
+    }
+
+    // Stops at walls. Without this, the mover would look for a way around them.
+    private void FlyStraightTo(Vector2 target)
+    {
+        if (FloorNavigation.HasClearLine(mover.Center, target, mover.BodyRadius))
+        {
+            mover.MoveTo(target, pace);
+        }
+        else
+        {
+            mover.Stop();
+        }
     }
 
     private IEnumerator AimAndFire()
     {
         state = BatAIState.Aiming;
-        batPathFinding?.StopMoving();
+        mover.Stop();
 
         float timer = aimWindupTime / pace;
         while (timer > 0f && playerTransform != null)
@@ -212,7 +227,8 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             ? firePoint.position
             : (Vector3)(aimOrigin + direction * projectileSpawnOffset);
 
-        Instantiate(fireballProjectilePrefab, spawnPosition, Quaternion.identity).Launch(direction, projectileSpeed * pace);
+        Instantiate(fireballProjectilePrefab, Walls.LastFreePoint(mover.Center, spawnPosition), Quaternion.identity)
+            .Launch(direction, projectileSpeed * pace);
     }
 
     private void TryFindPlayer()
@@ -264,7 +280,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     private void OnDisable()
     {
         state = BatAIState.Dead;
-        batPathFinding?.StopMoving();
+        mover.Stop();
     }
 
     private void OnDrawGizmosSelected()

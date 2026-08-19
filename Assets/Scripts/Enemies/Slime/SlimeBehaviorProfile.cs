@@ -48,12 +48,7 @@ public class SlimeBehaviorProfile
     [Header("Advanced")]
     public float minThinkInterval = 0.35f;
     public float maxThinkInterval = 0.7f;
-    public float pathRefreshIntervalMin = 0.25f;
-    public float pathRefreshIntervalMax = 0.45f;
     public float facingLockDuration = 0.22f;
-    public int walkablePointAttempts = 8;
-    public float spawnSnapRadius = 1.5f;
-    public float targetSnapRadius = 1.2f;
 
     /// <summary>Corrects values that contradict each other.</summary>
     public void Validate()
@@ -68,9 +63,5 @@ public class SlimeBehaviorProfile
         attackHitRadius = Mathf.Max(0.05f, attackHitRadius);
         minThinkInterval = Mathf.Max(0.05f, minThinkInterval);
         maxThinkInterval = Mathf.Max(minThinkInterval, maxThinkInterval);
-        pathRefreshIntervalMax = Mathf.Max(pathRefreshIntervalMin, pathRefreshIntervalMax);
-        walkablePointAttempts = Mathf.Max(1, walkablePointAttempts);
-        spawnSnapRadius = Mathf.Max(0.1f, spawnSnapRadius);
-        targetSnapRadius = Mathf.Max(0.1f, targetSnapRadius);
     }
 }

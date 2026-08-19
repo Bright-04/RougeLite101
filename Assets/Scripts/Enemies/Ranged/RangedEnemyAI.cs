@@ -5,7 +5,7 @@ using UnityEngine;
 /// Rests, walks a bit, then attacks if it has noticed the player. Used by skeletons and tribals.
 /// The EnemyAttack on the same object decides what the attack does.
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(EnemyMover))]
 [RequireComponent(typeof(EnemyAttack))]
 public class RangedEnemyAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 {
@@ -13,20 +13,22 @@ public class RangedEnemyAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     private static readonly int AttackParameter = Animator.StringToHash("Attack");
     private static readonly int FinishedParameter = Animator.StringToHash("Finished");
 
+    // Closer than this it would push the player around.
+    private const float DistanceToPlayer = 3f;
+
     [SerializeField] private float detectRange = 6f;
     [SerializeField] private float idleTime = 1f;
     [SerializeField] private float walkTime = 2f;
-    [SerializeField] private float moveSpeed = 2f;
     [Tooltip("Walks towards the player after noticing them. Otherwise walks in random directions.")]
     [SerializeField] private bool approachesPlayer;
     [Tooltip("Optional second animator, such as a bow, that plays the same states as the body.")]
     [SerializeField] private Animator weaponAnimator;
 
-    private Rigidbody2D body;
+    private EnemyMover mover;
     private Animator bodyAnimator;
     private SpriteRenderer spriteRenderer;
     private EnemyAttack attack;
-    private Vector2 walkDirection;
+    private bool isFollowingPlayer;
     private bool hasNoticedPlayer;
 
     // The adaptive difficulty makes the whole routine faster or slower.
@@ -37,7 +39,7 @@ public class RangedEnemyAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private void Awake()
     {
-        body = GetComponent<Rigidbody2D>();
+        mover = GetComponent<EnemyMover>();
         bodyAnimator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         attack = GetComponent<EnemyAttack>();
@@ -77,14 +79,17 @@ public class RangedEnemyAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         {
             spriteRenderer.flipX = Target.position.x < transform.position.x;
         }
+
+        if (isFollowingPlayer)
+        {
+            FollowPlayer();
+        }
     }
 
-    private void FixedUpdate()
+    private void OnDisable()
     {
-        if (walkDirection != Vector2.zero)
-        {
-            body.MovePosition(body.position + walkDirection * (moveSpeed * pace * Time.fixedDeltaTime));
-        }
+        isFollowingPlayer = false;
+        mover.Stop();
     }
 
     private IEnumerator Behave()
@@ -97,7 +102,7 @@ public class RangedEnemyAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             yield return new WaitForSeconds(walkTime / pace);
             StopWalking();
 
-            if (hasNoticedPlayer && Target != null)
+            if (hasNoticedPlayer && Target != null && CanHitPlayer())
             {
                 yield return Attack();
                 yield return new WaitForSeconds(attack.Cooldown / pace);
@@ -107,16 +112,38 @@ public class RangedEnemyAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private void StartWalking()
     {
-        walkDirection = approachesPlayer && hasNoticedPlayer && Target != null
-            ? ((Vector2)(Target.position - transform.position)).normalized
-            : Random.insideUnitCircle.normalized;
+        isFollowingPlayer = hasNoticedPlayer && Target != null && (approachesPlayer || !CanHitPlayer());
+        if (!isFollowingPlayer &&
+            FloorNavigation.TryGetPlaceNear(mover.Center, mover.Speed * walkTime, mover.BodyRadius, out Vector2 place))
+        {
+            mover.MoveTo(place, pace);
+        }
+
         SetMoving(true);
+    }
+
+    private void FollowPlayer()
+    {
+        Vector2 player = PlayerMovement.Instance.Body.bounds.center;
+        if (Vector2.Distance(mover.Center, player) <= DistanceToPlayer && CanHitPlayer())
+        {
+            mover.Stop();
+        }
+        else
+        {
+            mover.MoveTo(player, pace);
+        }
+    }
+
+    private bool CanHitPlayer()
+    {
+        return !attack.NeedsClearLine || FloorNavigation.HasClearLine(mover.Center, PlayerMovement.Instance.Body.bounds.center);
     }
 
     private void StopWalking()
     {
-        walkDirection = Vector2.zero;
-        body.linearVelocity = Vector2.zero;
+        isFollowingPlayer = false;
+        mover.Stop();
         SetMoving(false);
     }
 

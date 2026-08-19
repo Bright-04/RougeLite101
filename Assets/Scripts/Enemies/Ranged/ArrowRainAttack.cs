@@ -13,6 +13,8 @@ public class ArrowRainAttack : EnemyAttack
 
     private GameObject warning;
 
+    public override bool NeedsClearLine => false;
+
     public override IEnumerator Perform(Transform target)
     {
         Vector3 position = target.position + (Vector3)offset;

@@ -5,8 +5,7 @@ using UnityEngine;
 /// SlimeSenses knows about the player, SlimeMovement about walking and facing.
 /// </summary>
 [RequireComponent(typeof(Collider2D))]
-[RequireComponent(typeof(Rigidbody2D))]
-[RequireComponent(typeof(SlimePathFinding))]
+[RequireComponent(typeof(EnemyMover))]
 public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 {
     private enum State
@@ -59,9 +58,8 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     private void Awake()
     {
         body = GetComponent<Collider2D>();
-        DungeonNavigationProvider navigation = DungeonNavigationProvider.FindOrCreate();
-        senses = new SlimeSenses(behaviorProfile, navigation, body);
-        movement = new SlimeMovement(behaviorProfile, navigation, GetComponent<SlimePathFinding>(), GetComponent<Rigidbody2D>());
+        senses = new SlimeSenses(behaviorProfile, body);
+        movement = new SlimeMovement(behaviorProfile, GetComponent<EnemyMover>());
         animatorDriver = GetComponent<SlimeForestAnimatorDriver>();
         flash = GetComponent<Flash>();
     }
@@ -92,12 +90,6 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private void Start()
     {
-        if (!movement.TryLeaveWall())
-        {
-            enabled = false;
-            return;
-        }
-
         EnterIdle();
     }
 

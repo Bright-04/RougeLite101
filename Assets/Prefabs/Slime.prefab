@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 5368193881460728516}
   - component: {fileID: 5869335851408265401}
   - component: {fileID: 3265202699295846818}
-  - component: {fileID: 5956009315153448543}
   - component: {fileID: 6591106432729160525}
   - component: {fileID: 4038883712172045914}
   - component: {fileID: 8641304617333191631}
@@ -21,6 +20,7 @@ GameObject:
   - component: {fileID: -2068080082358652250}
   - component: {fileID: 4540165409629686099}
   - component: {fileID: 1585464495091836379}
+  - component: {fileID: 4434979070485289355}
   m_Layer: 6
   m_Name: Slime
   m_TagString: Untagged
@@ -166,27 +166,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &5956009315153448543
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 875806337206470879}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 649e51cd9670e864eb9efbc1114ad7dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 2
-  arrivalDistance: 0.08
-  obstacleDetectionDistance: 0.8
-  avoidanceForce: 3
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  rayCount: 7
-  navigationProbeRadius: 0.16
 --- !u!114 &6591106432729160525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,12 +206,7 @@ MonoBehaviour:
     meleeHoldExitBuffer: 0.25
     minThinkInterval: 0.35
     maxThinkInterval: 0.7
-    pathRefreshIntervalMin: 0.25
-    pathRefreshIntervalMax: 0.45
     facingLockDuration: 0.22
-    walkablePointAttempts: 8
-    spawnSnapRadius: 1.5
-    targetSnapRadius: 1.2
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -350,3 +324,19 @@ MonoBehaviour:
   deathDelay: 0.1
   disableAnimatorOnDeath: 1
   fadeRenderers: []
+--- !u!114 &4434979070485289355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875806337206470879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4337e2df59c75b74382b47c65d07ee88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMover
+  moveSpeed: 2
+  bodyRadius: 0
+  hoverHeight: 0
+  hoverSpeed: 2

@@ -19,8 +19,9 @@ public class AimedShotAttack : EnemyAttack
                 yield return new WaitForSeconds(delayBetweenShots);
             }
 
-            Instantiate(projectilePrefab, muzzle.position, Quaternion.identity)
-                .Launch(target.position - muzzle.position, projectileSpeed);
+            Vector2 start = GetShotStart(muzzle);
+            Instantiate(projectilePrefab, start, Quaternion.identity)
+                .Launch((Vector2)target.position - start, projectileSpeed);
         }
     }
 }

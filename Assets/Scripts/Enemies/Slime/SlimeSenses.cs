@@ -4,15 +4,13 @@ using UnityEngine;
 public class SlimeSenses
 {
     private readonly SlimeBehaviorProfile profile;
-    private readonly DungeonNavigationProvider navigation;
     private readonly Collider2D body;
 
     private Collider2D playerBody;
 
-    public SlimeSenses(SlimeBehaviorProfile profile, DungeonNavigationProvider navigation, Collider2D body)
+    public SlimeSenses(SlimeBehaviorProfile profile, Collider2D body)
     {
         this.profile = profile;
-        this.navigation = navigation;
         this.body = body;
     }
 
@@ -38,14 +36,14 @@ public class SlimeSenses
 
     public bool HasClearLineToPlayer()
     {
-        return !profile.requireLineOfSight || navigation.HasLineOfSight(body.bounds.center, PlayerPosition);
+        return !profile.requireLineOfSight || FloorNavigation.HasClearLine(body.bounds.center, PlayerPosition);
     }
 
     private bool FindPlayer()
     {
         if (playerBody == null && PlayerMovement.Instance != null)
         {
-            playerBody = PlayerMovement.Instance.GetComponent<Collider2D>();
+            playerBody = PlayerMovement.Instance.Body;
         }
 
         return playerBody != null;
