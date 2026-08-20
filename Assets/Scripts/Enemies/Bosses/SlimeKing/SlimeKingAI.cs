@@ -244,7 +244,7 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
             shadowObj = Instantiate(jumpShadowPrefab, playerTransform.position, Quaternion.identity);
             shadow = shadowObj.GetComponent<SlimeKingJumpShadow>();
             if (shadow != null)
-                shadow.Init(playerTransform);
+                shadow.Init(playerTransform, gameObject);
         }
 
         float elapsed = 0f;
@@ -327,7 +327,7 @@ public class SlimeKingAI : MonoBehaviour, IEnemyBehaviour
             Vector3 offset = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f) * projectileRadius;
             Vector3 spawnPos = transform.position + offset;
 
-            projectiles.Add(Instantiate(projectilePrefab, spawnPos, Quaternion.identity));
+            projectiles.Add(Instantiate(projectilePrefab, Walls.LastFreePoint(transform.position, spawnPos), Quaternion.identity));
         }
 
         // wait, then launch toward player

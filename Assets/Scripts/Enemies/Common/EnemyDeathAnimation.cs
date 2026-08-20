@@ -37,9 +37,11 @@ public class EnemyDeathAnimation : MonoBehaviour
         isDying = true;
         DisableEnemyBehavior();
 
+        // Nothing touches the body any more, except the walls that stop it.
         foreach (Collider2D col in colliders)
         {
-            col.enabled = false;
+            col.enabled = !col.isTrigger;
+            col.excludeLayers = ~Walls.Layers;
         }
 
         StartCoroutine(DeathSequence(damageSource));
