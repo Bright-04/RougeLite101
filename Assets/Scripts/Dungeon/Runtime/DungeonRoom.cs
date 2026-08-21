@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -11,6 +12,7 @@ public class DungeonRoom : MonoBehaviour
     private const float DistanceFromDoor = 0.5f;
 
     private readonly List<EnemyHealth> enemies = new List<EnemyHealth>();
+    private readonly List<EnemyMover> movers = new List<EnemyMover>();
 
     private RoomPlan plan;
     private FloorGrid grid;
@@ -34,6 +36,11 @@ public class DungeonRoom : MonoBehaviour
 
     private void Update()
     {
+        if (IsLocked)
+        {
+            KeepFightersInside();
+        }
+
         if (!hasStarted && profile != null && PlayerMovement.Instance != null && IsWellInside(PlayerMovement.Instance.Body.bounds))
         {
             hasStarted = true;
@@ -46,6 +53,42 @@ public class DungeonRoom : MonoBehaviour
     {
         return body.min.x >= plan.Area.xMin + DistanceFromDoor && body.max.x <= plan.Area.xMax - DistanceFromDoor &&
                body.min.y >= plan.Area.yMin + DistanceFromDoor && body.max.y <= plan.Area.yMax - DistanceFromDoor;
+    }
+
+    // A strong push can press a body through a door. Without this, the fight could never end.
+    private void KeepFightersInside()
+    {
+        Collider2D player = PlayerMovement.Instance != null ? PlayerMovement.Instance.Body : null;
+        if (player != null && IsOutside(player.bounds.center))
+        {
+            Vector2 offset = player.attachedRigidbody.position - (Vector2)player.bounds.center;
+            Vector2 place = NearestPlaceInside(player.bounds.center, Mathf.Max(player.bounds.extents.x, player.bounds.extents.y));
+            player.attachedRigidbody.position = place + offset;
+            player.transform.position = place + offset;
+        }
+
+        foreach (EnemyMover mover in movers)
+        {
+            if (mover != null && mover.enabled && IsOutside(mover.Center))
+            {
+                mover.PlaceAt(NearestPlaceInside(mover.Center, mover.BodyRadius));
+            }
+        }
+    }
+
+    private bool IsOutside(Vector2 point)
+    {
+        return !plan.Floor.Contains(FloorGrid.CellAt(point));
+    }
+
+    private Vector2 NearestPlaceInside(Vector2 point, float radius)
+    {
+        return plan.Floor
+            .Select(FloorGrid.CenterOf)
+            .Where(place => grid.HasRoomFor(place, radius))
+            .OrderBy(place => (place - point).sqrMagnitude)
+            .DefaultIfEmpty(FloorGrid.CenterOf(plan.Center))
+            .First();
     }
 
     private IEnumerator Fight()
@@ -102,6 +145,11 @@ public class DungeonRoom : MonoBehaviour
         }
 
         enemies.Add(instance.GetComponentInChildren<EnemyHealth>());
+        if (instance.TryGetComponent(out EnemyMover mover))
+        {
+            movers.Add(mover);
+        }
+
         if (IsBossRoom && BossEncounterController.Instance != null)
         {
             BossEncounterController.Instance.RegisterBoss(instance.GetComponentInChildren<EnemyDeathNotifier>());
