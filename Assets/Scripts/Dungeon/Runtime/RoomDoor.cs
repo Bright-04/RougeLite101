@@ -1,18 +1,17 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>A row of bars or plants across a corridor. Open, only their stubs show.</summary>
+/// <summary>A row of bars or plants across a corridor. They only show while the door is closed.</summary>
 [RequireComponent(typeof(BoxCollider2D))]
 public class RoomDoor : MonoBehaviour
 {
-    private const float OpenHeight = 0.25f;
-    private const float MoveTime = 0.15f;
+    private const float FadeTime = 0.15f;
     private const int SortingOrder = -15;
 
     private BoxCollider2D blocker;
-    private Transform[] bars;
-    private Coroutine movement;
-    private float height;
+    private SpriteRenderer[] bars;
+    private Coroutine fade;
+    private float alpha;
 
     public bool IsClosed => blocker.enabled;
 
@@ -29,13 +28,13 @@ public class RoomDoor : MonoBehaviour
     public void Close()
     {
         blocker.enabled = true;
-        MoveTo(1f);
+        FadeTo(1f);
     }
 
     public void Open()
     {
         blocker.enabled = false;
-        MoveTo(OpenHeight);
+        FadeTo(0f);
     }
 
     private void Init(DoorPlan plan, Sprite barSprite)
@@ -44,7 +43,7 @@ public class RoomDoor : MonoBehaviour
         blocker.size = plan.Area.size;
         blocker.enabled = false;
 
-        bars = new Transform[plan.Area.width * plan.Area.height];
+        bars = new SpriteRenderer[plan.Area.width * plan.Area.height];
         int index = 0;
         foreach (Vector2Int cell in plan.Area.allPositionsWithin)
         {
@@ -54,43 +53,40 @@ public class RoomDoor : MonoBehaviour
             SpriteRenderer spriteRenderer = bar.GetComponent<SpriteRenderer>();
             spriteRenderer.sprite = barSprite;
             spriteRenderer.sortingOrder = SortingOrder;
-            bars[index++] = bar.transform;
+            bars[index++] = spriteRenderer;
         }
 
-        SetHeight(OpenHeight);
+        SetAlpha(0f);
     }
 
-    private void MoveTo(float target)
+    private void FadeTo(float target)
     {
-        if (movement != null)
+        if (fade != null)
         {
-            StopCoroutine(movement);
+            StopCoroutine(fade);
         }
 
-        movement = StartCoroutine(Move(target));
+        fade = StartCoroutine(Fade(target));
     }
 
-    private IEnumerator Move(float target)
+    private IEnumerator Fade(float target)
     {
-        while (!Mathf.Approximately(height, target))
+        while (!Mathf.Approximately(alpha, target))
         {
-            SetHeight(Mathf.MoveTowards(height, target, Time.deltaTime / MoveTime));
+            SetAlpha(Mathf.MoveTowards(alpha, target, Time.deltaTime / FadeTime));
             yield return null;
         }
 
-        movement = null;
+        fade = null;
     }
 
-    // The bars grow out of the ground, so their lower edge stays where it is.
-    private void SetHeight(float newHeight)
+    private void SetAlpha(float newAlpha)
     {
-        float moved = (newHeight - (height > 0f ? height : 1f)) * 0.5f;
-        foreach (Transform bar in bars)
+        alpha = newAlpha;
+        foreach (SpriteRenderer bar in bars)
         {
-            bar.localScale = new Vector3(1f, newHeight, 1f);
-            bar.localPosition += new Vector3(0f, moved, 0f);
+            bar.color = new Color(1f, 1f, 1f, alpha);
+            bar.enabled = alpha > 0f;
         }
-
-        height = newHeight;
     }
 }
