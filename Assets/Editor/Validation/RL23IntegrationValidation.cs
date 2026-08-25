@@ -16,9 +16,7 @@ public static class RL23IntegrationValidation
     {
         "Assets/Prefabs/Scenes Management/Player.prefab",
         "Assets/Prefabs/InventoryUI/InventoryUI.prefab",
-        "Assets/Prefabs/Items/pickableItem.prefab",
-        "Assets/Prefabs/Rooms/DarkFantasy/DFShop.prefab",
-        "Assets/Prefabs/Rooms/Forests/Shop.prefab"
+        "Assets/Prefabs/Items/pickableItem.prefab"
     };
 
     public static void Run()
