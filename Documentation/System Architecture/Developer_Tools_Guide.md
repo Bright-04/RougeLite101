@@ -1,5 +1,7 @@
 # Developer Tools Guide
 
+> **Outdated:** room prefabs and their editor tools no longer exist. See [Dungeon Floors](../Level%20Design/Dungeon_Floors.md).
+
 _Branch documentation version: branch-neutral reference_
 
 This guide covers the Unity Editor tools created for RougeLite101 development.

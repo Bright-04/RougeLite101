@@ -1,5 +1,7 @@
 # System Architecture Overview
 
+> **Outdated:** room prefabs and their editor tools no longer exist. See [Dungeon Floors](../Level%20Design/Dungeon_Floors.md).
+
 _Branch documentation version: pre-RL20.06 / partially outdated_
 
 > Note: This document contains older architecture references and should be used as background context, not as the current folder-ownership guide.

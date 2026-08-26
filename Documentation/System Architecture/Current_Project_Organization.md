@@ -30,14 +30,14 @@ Further structural refactors are out of scope for this checkpoint.
 | `Assets/Scripts/Weapons` | Weapon runtime, weapon data, alignment, testing, weapon pickups | Armor ownership, general inventory UI, non-weapon dungeon flow | `WeaponController`, `WeaponRig`, `MeleeWeapon`, `ProjectileWeapon`, `WeaponPickup`, `WeaponDefinitionSO` |
 | `Assets/Scripts/Equipment` | Armor/equipment loadout logic and rule helpers | Generic combat damage handling, inventory presentation, dungeon generation | `EquipmentManager`, `EquipmentController`, `ArmorLoadoutRules`, `EquipmentDefinitionSO`, `ArmorDefinitionSO` |
 | `Assets/Scripts/Inventory` | Inventory data, item data, inventory UI, generic item pickup flow | Weapon-specific equip flow, dungeon orchestration, global lifecycle code | `InventoryController`, `InventoryUI`, `InventorySO`, `ItemSO`, `PickUpSystem`, `Item` |
-| `Assets/Scripts/Enemies` | Enemy AI, movement, health, shared enemy helpers | Shared player weapon ownership, run result flow, generic UI logic | `EnemyHealth`, `BossHealth`, `EnemyDamage`, `EnemyHitbox`, `EnemyProjectile`, `RangedEnemyAI`, `SlimeAI`, `BatAI` |
-| `Assets/Scripts/Dungeon` | Dungeon generation, room structure, themes, spawn profiles, exit flow, boss encounter hooks | Generic combat helpers, inventory UI, player-only behavior | `DungeonManager`, `RoomTemplate`, `RoomNode`, `ConnectionPoints`, `ExitDoor`, `BossEncounterController`, `ThemeSO`, `RoomSpawnProfileSO` |
+| `Assets/Scripts/Enemies` | Enemy AI, movement, health, shared enemy helpers | Shared player weapon ownership, run result flow, generic UI logic | `EnemyHealth`, `BossHealth`, `EnemyDamage`, `EnemyHitbox`, `EnemyProjectile`, `EnemyMover`, `RangedEnemyAI`, `SlimeAI`, `BatAI` |
+| `Assets/Scripts/Dungeon` | Floor planning and drawing, room fights, themes, spawn profiles, exit flow, boss encounter hooks | Generic combat helpers, inventory UI, player-only behavior | `DungeonManager`, `FloorPlanner`, `FloorGrid`, `FloorPainter`, `DungeonRoom`, `FloorNavigation`, `ExitDoor`, `BossEncounterController`, `ThemeSO`, `RoomSpawnProfileSO` |
 | `Assets/Scripts/Run` | Run result flow, rules, session state, run-level data | Global scene flow ownership, generic pause UI, unrelated save systems | `RunResultController`, `RunResultRules`, `RunResultSession`, `RunResultType`, `RunStarRatingCalculator`, `RunStateData` |
 | `Assets/Scripts/Director` | Adaptive difficulty telemetry, scoring and modifiers | General enemy AI, UI presentation, unrelated dungeon generation logic | `AIDirector`, `DdaTelemetryService`, `DdaScoreCalculator`, `DdaRuntimeModifiers` |
 | `Assets/Scripts/Progression` | Progression-related data (not used by gameplay yet) | Save-file serialization ownership, generic combat logic, scene flow | `MetaProgressionData`, `RewardData`, `SinData` |
 | `Assets/Scripts/Save` | Save/load runtime flow and save DTOs | Generic inventory ownership, authored progression content, dungeon generation | `SaveSystem`, `AutoSaveManager`, `PlayerStatsData` |
 | `Assets/Scripts/UI` | Presentation-facing UI behavior and UI scene helpers | Core gameplay ownership, dungeon generation, persistence orchestration | `EndGameResultUI`, `RunResultSceneController`, `PauseMenu`, `WeaponHUDUI`, `SpellCasterUI` |
-| `Assets/Editor` | Editor-only tooling, validators, preview helpers, temporary validation tools | Runtime gameplay logic or scene-owned MonoBehaviours | `RoomTemplateValidator`, `RunResultUIPreviewEditor`, weapon validation tools |
+| `Assets/Editor` | Editor-only tooling, validators, preview helpers, temporary validation tools | Runtime gameplay logic or scene-owned MonoBehaviours | `RunResultUIPreviewEditor`, weapon validation tools |
 | `Assets/ScriptableObjects` | Authored asset instances and registries | Runtime MonoBehaviour scripts or editor tooling | `WeaponRegistry.asset`, `ArmorRegistry.asset`, `Themes/*`, `SpawnProfiles/*`, `InventoryItems/*` |
 
 Older leftover script folders still exist in the repo; they are legacy locations and not the target ownership model for new work.
@@ -49,7 +49,7 @@ Older leftover script folders still exist in the repo; they are legacy locations
 - `Equipment`: armor/equipment loadout state and rules.
 - `Combat`: shared damage, projectiles, spells, feedback, combat test helpers.
 - `Inventory`: inventory data, item data, inventory UI, generic item pickup flow.
-- `Dungeon`: generation, room structure, room templates, spawn profiles, themes, exit flow, boss encounter hooks.
+- `Dungeon`: floor plans, floor drawing, room fights, spawn profiles, themes, exit flow, boss encounter hooks.
 - `Run`: run result flow, session state, rules, and run-level helpers.
 - `Director`: adaptive difficulty telemetry and intensity tracking.
 - `UI`: presentation logic where possible.
@@ -117,9 +117,9 @@ World pickup touched or interacted with
 ```text
 DungeonManager.GenerateFloor()
 -> ThemeSO selected
--> RoomNode layout built
--> RoomTemplate / ConnectionPoints resolved
--> Rooms and corridors spawned
+-> FloorPlanner plans rooms, corridors, doors and obstacles
+-> FloorPainter draws the FloorGrid on tilemaps with colliders
+-> DungeonRoom locks its doors, spawns enemies and opens again
 -> ExitDoor and BossEncounterController drive progression
 ```
 

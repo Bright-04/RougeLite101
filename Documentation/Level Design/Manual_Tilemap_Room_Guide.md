@@ -1,5 +1,7 @@
 # Manual Tilemap Room Design Guide for RougeLite101
 
+> **Outdated:** room prefabs and their editor tools no longer exist. See [Dungeon Floors](Dungeon_Floors.md).
+
 _Branch documentation version: branch-neutral reference_
 
 ### Phase 1: Create the Room Scene

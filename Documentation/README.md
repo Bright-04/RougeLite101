@@ -10,7 +10,8 @@ Welcome to the RougeLite101 documentation! This folder contains all the guides, 
 
 Documentation for creating and designing game content.
 
-- **[Manual_Tilemap_Room_Guide.md](./Level%20Design/Manual_Tilemap_Room_Guide.md)**
+- **[Dungeon_Floors.md](./Level%20Design/Dungeon_Floors.md)**: how floors are planned, drawn and changed
+- **[Manual_Tilemap_Room_Guide.md](./Level%20Design/Manual_Tilemap_Room_Guide.md)** (outdated)
   - Complete step-by-step guide for creating tilemap rooms
   - Integration with the dungeon system
   - Best practices and troubleshooting
@@ -46,8 +47,7 @@ Technical documentation about the game's systems and architecture.
 
 ### For Level Designers
 
-1. Start with [Manual_Tilemap_Room_Guide.md](./Level%20Design/Manual_Tilemap_Room_Guide.md) for a complete walkthrough
-2. Use [Tilemap_Quick_Reference.md](./Quick%20References/Tilemap_Quick_Reference.md) for quick lookup during design
+1. Read [Dungeon_Floors.md](./Level%20Design/Dungeon_Floors.md)
 3. Utilize the Room Creation Helper tool in Unity (`Tools → Dungeon → Room Creation Helper`)
 
 ### For Programmers
@@ -86,8 +86,7 @@ When updating documentation:
 ## 🔍 Quick Links
 
 - **Main Project**: [README.md](../README.md)
-- **Room Creation**: [Manual_Tilemap_Room_Guide.md](./Level%20Design/Manual_Tilemap_Room_Guide.md)
-- **Quick Reference**: [Tilemap_Quick_Reference.md](./Quick%20References/Tilemap_Quick_Reference.md)
+- **Dungeon Floors**: [Dungeon_Floors.md](./Level%20Design/Dungeon_Floors.md)
 - **Current Architecture**: [Current_Project_Organization.md](./System%20Architecture/Current_Project_Organization.md)
 - **Architecture Background**: [System_Overview.md](./System%20Architecture/System_Overview.md)
 - **License Information**: [LICENSE_INFO.md](./LICENSE_INFO.md)

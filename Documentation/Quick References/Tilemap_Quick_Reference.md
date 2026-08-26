@@ -1,5 +1,7 @@
 # Quick Tilemap Room Design Reference
 
+> **Outdated:** room prefabs and their editor tools no longer exist. See [Dungeon Floors](../Level%20Design/Dungeon_Floors.md).
+
 _Branch documentation version: branch-neutral reference_
 
 ## 🚀 Quick Start (5 Steps)
