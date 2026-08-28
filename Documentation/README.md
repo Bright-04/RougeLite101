@@ -48,7 +48,6 @@ Technical documentation about the game's systems and architecture.
 ### For Level Designers
 
 1. Read [Dungeon_Floors.md](./Level%20Design/Dungeon_Floors.md)
-3. Utilize the Room Creation Helper tool in Unity (`Tools → Dungeon → Room Creation Helper`)
 
 ### For Programmers
 
