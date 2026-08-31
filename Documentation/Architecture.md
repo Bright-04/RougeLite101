@@ -1,0 +1,75 @@
+# Architecture
+
+Who owns what, how the main flows work, and the rules that are easy to break. How floors are made is in [Dungeon Floors](./Dungeon_Floors.md).
+
+## Folders
+
+All scripts are in `Assets/Scripts`. A script belongs to the system that owns the behavior, not to the object it sits on.
+
+| Folder | Owns | Main classes |
+|---|---|---|
+| `Core` | Start-up, input, camera, pause | `GameManager`, `InputManager`, `GamePause` |
+| `Player` | The player's body, stats, money and buffs | `PlayerMovement`, `PlayerStats`, `StatSheet` |
+| `Combat` | Damage from the player, shots, spells, hit feedback | `PlayerDamage`, `PlayerProjectile`, `SpellCaster`, `Knockback`, `Flash` |
+| `Equipment` | Weapons, armor and what the player wears | `EquipmentManager`, `WeaponController`, `MeleeWeapon`, `ProjectileWeapon` |
+| `Inventory` | Bag, item data, pickups | `InventoryController`, `InventorySO`, `ItemSO`, `Item` |
+| `ShopSystem` | Shop, stock and gold display | `ShopController` |
+| `InteractionSystem` | "Press F" objects and their prompt | `PlayerInteraction`, `InteractionPromptUI` |
+| `Construction` | Chests | `Chest` |
+| `Enemies` | Health, movement, attacks and bosses | `EnemyHealth`, `EnemyMover`, `EnemyDamage`, `SlimeAI`, `BatAI`, `RangedEnemyAI` |
+| `Dungeon` | Floor plans, drawing, room fights, routes, themes | `DungeonManager`, `FloorPlanner`, `FloorPainter`, `DungeonRoom` |
+| `Director` | Adaptive difficulty | `DdaTelemetryService`, `DdaScoreCalculator`, `AIDirector` |
+| `Run` | End of a run, stars | `RunResultController`, `RunResultSession` |
+| `Save` | One save file for everything | `SaveSystem`, `SaveFileStore`, `AutoSaveManager` |
+| `UI` | Showing things. No game rules here | `PauseMenu`, `EndGameResultUI`, HUD scripts |
+| `Editor/Tests` | EditMode tests | |
+
+Authored data is in `Assets/ScriptableObjects` and `Assets/Data`.
+
+## Scenes
+
+`MainMenu`, then `GameHome` (the hub), then `Dungeon`, then `RunResultScene`, then back to the hub. The player and the managers live on between scenes. A scene that brings its own copy destroys it again.
+
+## Combat
+
+```text
+Weapon or spell hits -> PlayerDamage works out the damage from the StatSheet
+-> EnemyHealth takes it, pushes and flashes the enemy, gives rewards on death
+
+Enemy attack touches the player -> EnemyDamage applies the difficulty
+-> PlayerStats subtracts defense and handles death
+```
+
+- `EnemyHitbox` is for shots and hit areas, `EnemyDamageSource` for touching the body.
+- Shots, blows and routes ask `Walls` or `FloorNavigation` about walls. They do not cast their own rays.
+- Everything that must stop on an enemy's death implements `IEnemyBehaviour`.
+
+## Adaptive difficulty
+
+```text
+Room starts -> DdaTelemetryService counts damage, hits, kills and time
+Room cleared -> DdaScoreCalculator gives 0 to 100
+-> AIDirector chooses Assist, Balanced or Challenge
+-> DdaRuntimeModifiers change number, health, damage and speed of the next enemies
+```
+
+Health and damage of bosses change less than those of other enemies.
+
+## End of a run
+
+A run is won at the exit of the last floor and lost when the player dies. `RunResultSession` carries the result into `RunResultScene`. Stars follow the health that is left: 1 star always, 2 from 40 %, 3 from 70 %. A loss gives none.
+
+## Saves
+
+- `SaveSystem` holds one `GameSaveData` in memory. `SaveFileStore` writes it to `GameSaves/save-v2.json` through a temporary file and keeps `save-v2.backup.json`.
+- A file that cannot be read is renamed to `.damaged-<time>`, never deleted.
+- `AutoSaveManager` saves at intervals and when the game closes.
+- Saves store the text `ItemId` of an item, and `ItemDatabase` finds the item by it. `ItemSO.ID` changes with every start and must never be saved.
+- The menu `Tools/Validate/Architecture Identity` finds empty and duplicate ids.
+
+## Rules
+
+- Move assets in Unity, so their `.meta` files move with them.
+- Rename a serialized field only with `[FormerlySerializedAs]`.
+- `Player Controls.cs` is generated from `Player Controls.inputactions`. Change the second one.
+- `com.unity.pipeline` in `Packages/manifest.json` is a local tool and stays out of commits.
