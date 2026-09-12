@@ -33,8 +33,6 @@ public class EquipmentManager : MonoBehaviour
     private Weapon mainWeaponInstance;
     private Weapon subWeaponInstance;
     private WeaponSlot activeSlot = WeaponSlot.Main;
-    private bool testingWeaponOverrideActive;
-    private UnityEngine.Object testingWeaponOverrideOwner;
 
     private PlayerControls playerControls;
     private InputAction attackAction;
@@ -48,7 +46,6 @@ public class EquipmentManager : MonoBehaviour
 
     public event Action<WeaponSlot, WeaponDefinitionSO> OnWeaponChanged;
     public event Action<WeaponSlot> OnActiveSlotChanged;
-    public bool TestingWeaponOverrideActive => testingWeaponOverrideActive;
 
     private Transform WeaponMount => aimPivot != null ? aimPivot : weaponHolder;
 
@@ -168,27 +165,33 @@ public class EquipmentManager : MonoBehaviour
 
     public void ReplaceWeapon(WeaponSlot targetSlot, WeaponDefinitionSO newWeaponDef)
     {
-        ReplaceWeaponInternal(targetSlot, newWeaponDef, bypassTestingOverride: false);
+        if (newWeaponDef == null)
+        {
+            return;
+        }
+
+        EquipIntoSlot(targetSlot, newWeaponDef);
+
+        if (GetWeaponInstance(activeSlot) == null)
+        {
+            SetActiveSlot(WeaponLoadoutRules.ResolveFallbackActiveSlot(mainWeaponDef, subWeaponDef), true);
+        }
     }
 
     public void ReplaceWeaponAndActivate(WeaponSlot targetSlot, WeaponDefinitionSO newWeaponDef)
     {
-        ReplaceWeaponAndActivateInternal(targetSlot, newWeaponDef, bypassTestingOverride: false);
-    }
+        ReplaceWeapon(targetSlot, newWeaponDef);
 
-    public void ReplaceWeaponAndActivateForTesting(WeaponSlot targetSlot, WeaponDefinitionSO newWeaponDef, UnityEngine.Object overrideOwner)
-    {
-        SetTestingWeaponOverride(true, overrideOwner);
-        ReplaceWeaponAndActivateInternal(targetSlot, newWeaponDef, bypassTestingOverride: true);
+        if (GetWeaponInstance(targetSlot) != null)
+        {
+            SetActiveSlot(targetSlot, true);
+        }
     }
 
     //EQUIP WEAPON
     public bool EquipWeapon(WeaponDefinitionSO newWeaponDef)
     {
-        Debug.Log($"EquipWeapon: {newWeaponDef.name}");
-        Debug.Log($"Testing Override: {testingWeaponOverrideActive}");
-
-        if (!WeaponLoadoutRules.CanAcceptPickup(newWeaponDef, testingWeaponOverrideActive))
+        if (newWeaponDef == null)
         {
             return false;
         }
@@ -243,64 +246,6 @@ public class EquipmentManager : MonoBehaviour
             {
                 weaponController?.SetCurrentWeapon(activeWeapon, activeDefinition);
             }
-        }
-    }
-
-    public void SetTestingWeaponOverride(bool enabled, UnityEngine.Object overrideOwner = null)
-    {
-        if (enabled)
-        {
-            testingWeaponOverrideActive = true;
-            testingWeaponOverrideOwner = overrideOwner;
-            return;
-        }
-
-        if (overrideOwner != null && testingWeaponOverrideOwner != null && overrideOwner != testingWeaponOverrideOwner)
-        {
-            return;
-        }
-
-        testingWeaponOverrideActive = false;
-        testingWeaponOverrideOwner = null;
-    }
-
-    public void ClearTestingWeaponOverride(UnityEngine.Object overrideOwner = null)
-    {
-        SetTestingWeaponOverride(false, overrideOwner);
-    }
-
-    private void ReplaceWeaponInternal(WeaponSlot targetSlot, WeaponDefinitionSO newWeaponDef, bool bypassTestingOverride)
-    {
-        if (!WeaponLoadoutRules.CanAcceptPickup(newWeaponDef, testingWeaponOverrideActive) && !bypassTestingOverride)
-        {
-            return;
-        }
-
-        if (newWeaponDef == null)
-        {
-            return;
-        }
-
-        if (testingWeaponOverrideActive && !bypassTestingOverride)
-        {
-            return;
-        }
-
-        EquipIntoSlot(targetSlot, newWeaponDef);
-
-        if (GetWeaponInstance(activeSlot) == null)
-        {
-            SetActiveSlot(WeaponLoadoutRules.ResolveFallbackActiveSlot(mainWeaponDef, subWeaponDef), true);
-        }
-    }
-
-    private void ReplaceWeaponAndActivateInternal(WeaponSlot targetSlot, WeaponDefinitionSO newWeaponDef, bool bypassTestingOverride)
-    {
-        ReplaceWeaponInternal(targetSlot, newWeaponDef, bypassTestingOverride);
-
-        if (GetWeaponInstance(targetSlot) != null)
-        {
-            SetActiveSlot(targetSlot, true);
         }
     }
 
