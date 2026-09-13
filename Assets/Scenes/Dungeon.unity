@@ -1836,7 +1836,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2039335386}
   - component: {fileID: 2039335385}
-  - component: {fileID: 2039335387}
   m_Layer: 0
   m_Name: Dungeon
   m_TagString: Untagged
@@ -1881,18 +1880,6 @@ Transform:
   - {fileID: 344513088}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2039335387
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2039335384}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c3e7d4a8b4c4c0bb3b1d0a27f5f8e11, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossEncounterController
 --- !u!1 &2080135569
 GameObject:
   m_ObjectHideFlags: 0

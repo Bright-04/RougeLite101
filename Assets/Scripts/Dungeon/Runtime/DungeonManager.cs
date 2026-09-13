@@ -22,18 +22,11 @@ public class DungeonManager : MonoBehaviour
     [Tooltip("0 gives a new dungeon every time. Any other number always gives the same one.")]
     [SerializeField] private int seed;
 
-    private BossEncounterController bossEncounterController;
-
     public bool IsCurrentFloorBossFloor => currentFloor > 0 && currentFloor % bossEveryXFloor == 0;
 
     public FloorPlan Plan { get; private set; }
 
     private int FloorOfTheme => (currentFloor - 1) % bossEveryXFloor;
-
-    private void Awake()
-    {
-        bossEncounterController = GetComponent<BossEncounterController>();
-    }
 
     private void Start()
     {
@@ -76,11 +69,6 @@ public class DungeonManager : MonoBehaviour
 
     public void GenerateFloor()
     {
-        if (bossEncounterController != null)
-        {
-            bossEncounterController.ResetEncounter();
-        }
-
         ClearFloor();
 
         ThemeSO theme = themes[Mathf.Min((currentFloor - 1) / bossEveryXFloor, themes.Length - 1)];

@@ -149,11 +149,6 @@ public class DungeonRoom : MonoBehaviour
         {
             movers.Add(mover);
         }
-
-        if (IsBossRoom && BossEncounterController.Instance != null)
-        {
-            BossEncounterController.Instance.RegisterBoss(instance.GetComponentInChildren<EnemyDeathNotifier>());
-        }
     }
 
     private void SetLocked(bool isLocked)
