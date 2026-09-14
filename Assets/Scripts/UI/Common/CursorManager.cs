@@ -24,11 +24,4 @@ public class CursorManager : MonoBehaviour
             Debug.LogWarning("CursorManager: Chưa gán hình ảnh Cursor Texture!");
         }
     }
-
-    // Nếu sau này bạn muốn hiện/ẩn chuột (ví dụ khi dùng Controller), bạn có thể gọi hàm này
-    public void SetCursorVisibility(bool visible)
-    {
-        Cursor.visible = visible;
-        Cursor.lockState = visible ? CursorLockMode.None : CursorLockMode.Confined;
-    }
 }

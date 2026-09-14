@@ -76,7 +76,6 @@ public sealed class DdaTelemetryService : MonoBehaviour
     [SerializeField] private RoomTelemetrySample lastCompletedRoom;
 
     public RoomTelemetrySample ActiveRoom => activeRoom;
-    public RoomTelemetrySample LastCompletedRoom => lastCompletedRoom;
 
     private void Awake()
     {

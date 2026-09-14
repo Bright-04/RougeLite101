@@ -69,17 +69,6 @@ public class ShopUI : MonoBehaviour
         shopBuyPanelUI.OnShopBuyGoBackClicked -= OnShopGoBackRequested;
     }
 
-    //tạm thời ko dùng, có thể phát triển sau này
-    //[SerializeField] private Animator portraitAnimator;
-    //public void SetPortraitAnimator(RuntimeAnimatorController controller)
-    //{
-    //    if (portraitAnimator == null)
-    //        return;
-
-    //    portraitAnimator.runtimeAnimatorController =
-    //        controller;
-    //}
-
     public void SetPortrait(Sprite portrait)
     {
         if (portraitImage == null)

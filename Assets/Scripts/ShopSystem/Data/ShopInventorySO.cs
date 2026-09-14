@@ -19,14 +19,12 @@ public class ShopInventorySO : ScriptableObject
 
     [NonSerialized] private DateTime nextRestockTime;
     public DateTime NextRestockTime => nextRestockTime;
-    //public event Action<TimeSpan> OnRestockTimeChanged;
 
     [TextArea]
     public string greeting;
 
     [Header("Portrait")]
     public Sprite portraitSprite;
-    public RuntimeAnimatorController portraitAnimator;
 
     [Header("Items")]
     public List<ShopItem> items = new List<ShopItem>();

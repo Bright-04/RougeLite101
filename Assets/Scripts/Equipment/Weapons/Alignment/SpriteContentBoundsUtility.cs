@@ -47,10 +47,6 @@ public readonly struct SpriteOpaqueBoundsAnalysis
         ? 0f
         : Mathf.Clamp01(OpaquePixelCount / (float)(FullSpriteRectPixels.width * FullSpriteRectPixels.height));
 
-    public float OpaqueBoundsAreaRatio01 => FullSpriteRectPixels.width <= 0 || FullSpriteRectPixels.height <= 0 || !HasOpaquePixels
-        ? 0f
-        : Mathf.Clamp01((OpaquePixelBounds.width * OpaquePixelBounds.height) / (float)(FullSpriteRectPixels.width * FullSpriteRectPixels.height));
-
     public Bounds GetLocalBounds(SpriteBoundsCoordinateSpace coordinateSpace)
     {
         return coordinateSpace == SpriteBoundsCoordinateSpace.OpaqueContentBounds && HasOpaquePixels

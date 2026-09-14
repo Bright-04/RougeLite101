@@ -147,17 +147,6 @@ public class InventorySO : ScriptableObject
         return returnValue;
     }
 
-    public int GetListCount()
-    {
-        int count = 0;
-        for (int i = 0; i < inventoryItems.Count; i++)
-        {
-            if (inventoryItems[i].IsEmpty) continue;
-            count++;
-        }
-        return count;
-    }
-
     public InventoryItem GetItemAt(int itemIndex)
     {
         EnsureInitialized();
@@ -222,20 +211,6 @@ public class InventorySO : ScriptableObject
                 
 
             InformAboutChange();
-        }
-    }
-
-    public void RemoveItem(ItemSO item, int amount)
-    {
-        EnsureInitialized();
-
-        for (int i = 0; i < inventoryItems.Count; i++)
-        {
-            if (inventoryItems[i].IsEmpty) continue;
-            if (inventoryItems[i].item.ID != item.ID)continue;
-
-            RemoveItem(i, amount);
-            return;
         }
     }
 

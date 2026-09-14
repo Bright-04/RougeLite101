@@ -65,7 +65,6 @@ public class RoomPlan
     public List<DoorPlan> Doors { get; } = new List<DoorPlan>();
 
     public Vector2Int Center => new Vector2Int(Area.x + Area.width / 2, Area.y + Area.height / 2);
-    public bool IsFight => Type == RoomType.Fight || Type == RoomType.Boss;
 }
 
 /// <summary>A door is the row of corridor cells next to its room.</summary>
