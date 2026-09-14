@@ -10,13 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3452d77b4a20cf4591337e81ae32811, type: 3}
-  m_Name: Bow
+  m_Name: Spear
   m_EditorClassIdentifier: 
-  archetype: 8
-  coordinateSpace: 0
-  normalizedGripPoint: {x: 0.54, y: 0.5}
-  normalizedTipPoint: {x: 0.22, y: 0.21}
-  normalizedProjectileSpawnPoint: {x: 0.25, y: 0.23}
-  normalizedSlashOrigin: {x: 0.4, y: 0.5}
-  normalizedSlashArcStart: {x: 0.58, y: 0.24}
-  normalizedSlashArcEnd: {x: 0.58, y: 0.76}
+  grip: 0.35
+  restAngle: 0

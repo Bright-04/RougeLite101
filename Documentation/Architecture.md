@@ -11,7 +11,7 @@ All scripts are in `Assets/Scripts`. A script belongs to the system that owns th
 | `Core` | Start-up, input, camera, pause | `GameManager`, `InputManager`, `GamePause` |
 | `Player` | The player's body, stats, money and buffs | `PlayerMovement`, `PlayerStats`, `StatSheet` |
 | `Combat` | Damage from the player, shots, spells, hit feedback | `PlayerDamage`, `PlayerProjectile`, `SpellCaster`, `Knockback`, `Flash` |
-| `Equipment` | Weapons, armor and what the player wears | `EquipmentManager`, `WeaponController`, `MeleeWeapon`, `ProjectileWeapon` |
+| `Equipment` | Weapons, armor and what the player wears | `EquipmentManager` (slots), `WeaponHolder` (puts the weapon into the hand), `MeleeWeapon`, `ProjectileWeapon`, `WeaponHoldSO` (how one kind of weapon is held) |
 | `Inventory` | Bag, item data, pickups | `InventoryController`, `InventorySO`, `ItemSO`, `Item` |
 | `ShopSystem` | Shop, stock and gold display | `ShopController` |
 | `InteractionSystem` | "Press F" objects and their prompt | `PlayerInteraction`, `InteractionPromptUI` |

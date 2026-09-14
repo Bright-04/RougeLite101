@@ -42,6 +42,25 @@ public class ItemDataTests
         AssertNoneMissing(LoadAll<WeaponDefinitionSO>().Where(weapon => !registered.Contains(weapon)));
     }
 
+    [Test]
+    public void EveryWeapon_CanBeHeldAndUsed()
+    {
+        AssertNoneMissing(LoadAll<WeaponDefinitionSO>().Where(weapon =>
+            weapon.ItemImage == null ||
+            weapon.Hold == null ||
+            weapon.WeaponPrefab == null ||
+            weapon.WeaponPrefab.GetComponent<MeleeWeapon>() == null == weapon.IsMeleeAttack ||
+            weapon.WeaponPrefab.GetComponent<ProjectileWeapon>() != null == weapon.IsMeleeAttack ||
+            !weapon.IsMeleeAttack && (weapon.ProjectilePrefab == null || weapon.ProjectilePrefab.GetComponent<PlayerProjectile>() == null)));
+    }
+
+    [Test]
+    public void NoWeapon_LooksLikeArmor()
+    {
+        HashSet<Sprite> armor = new HashSet<Sprite>(LoadAll<ArmorDefinitionSO>().Select(item => item.ItemImage));
+        AssertNoneMissing(LoadAll<WeaponDefinitionSO>().Where(weapon => armor.Contains(weapon.ItemImage)));
+    }
+
     private static void AssertNoneMissing(IEnumerable<ItemSO> missing)
     {
         string[] names = missing.Select(item => item.name).OrderBy(name => name).ToArray();

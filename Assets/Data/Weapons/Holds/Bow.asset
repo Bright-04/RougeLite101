@@ -10,12 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3452d77b4a20cf4591337e81ae32811, type: 3}
-  m_Name: Dagger
+  m_Name: Bow
   m_EditorClassIdentifier: 
-  archetype: 2
-  normalizedGripPoint: {x: 0.24, y: 0.5}
-  normalizedTipPoint: {x: 0.84, y: 0.5}
-  normalizedProjectileSpawnPoint: {x: 0.86, y: 0.5}
-  normalizedSlashOrigin: {x: 0.5, y: 0.5}
-  normalizedSlashArcStart: {x: 0.66, y: 0.3}
-  normalizedSlashArcEnd: {x: 0.66, y: 0.7}
+  grip: 0.72
+  restAngle: 0
+  stretch: 0.5

@@ -1,21 +1,23 @@
-using System.Collections;
 using UnityEngine;
 
+/// <summary>The arc that follows a swing. It fades out and goes back to its pool.</summary>
 public class SlashAnim : MonoBehaviour
 {
+    // The arc in the picture is this far from its center, in units.
+    private const float PictureRadius = 1.6f;
+
+    [SerializeField] private float lifetime = 0.18f;
+    [SerializeField] private float playbackSpeed = 6f;
+
     private SlashEffectPool pool;
     private SpriteRenderer spriteRenderer;
-    private Coroutine playbackRoutine;
-    private Color baseColor = Color.white;
-    private bool released;
+    private Color baseColor;
+    private float age;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        if (spriteRenderer != null)
-        {
-            baseColor = spriteRenderer.color;
-        }
+        baseColor = spriteRenderer.color;
     }
 
     public void Initialize(SlashEffectPool owner)
@@ -23,83 +25,41 @@ public class SlashAnim : MonoBehaviour
         pool = owner;
     }
 
-    private void OnEnable()
+    /// <summary>Draws the arc around its position.</summary>
+    /// <param name="angle">Direction of the attack in degrees.</param>
+    /// <param name="radius">Distance of the arc from the player, in units.</param>
+    /// <param name="isTurnedOver">The arc then runs against the clock.</param>
+    public void Play(float angle, float radius, bool isTurnedOver)
     {
-        released = false;
-        if (playbackRoutine != null)
-        {
-            StopCoroutine(playbackRoutine);
-            playbackRoutine = null;
-        }
+        age = 0f;
+        float size = radius / PictureRadius;
+        Vector3 parentScale = transform.parent != null ? transform.parent.lossyScale : Vector3.one;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        transform.localScale = new Vector3(size / parentScale.x, size / parentScale.y, 1f);
+        spriteRenderer.flipY = isTurnedOver;
+        spriteRenderer.color = baseColor;
+        GetComponent<Animator>().speed = playbackSpeed;
+    }
 
-        if (spriteRenderer == null)
-        {
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            if (spriteRenderer != null)
-            {
-                baseColor = spriteRenderer.color;
-            }
-        }
+    private void Update()
+    {
+        age += Time.deltaTime;
+        Color color = baseColor;
+        color.a = baseColor.a * Mathf.Clamp01(1f - age / lifetime);
+        spriteRenderer.color = color;
 
-        if (spriteRenderer != null)
+        if (age >= lifetime)
         {
-            spriteRenderer.flipX = false;
-            spriteRenderer.color = baseColor;
+            DestroySelf();
         }
     }
 
-    public void Play(float lifetime, Vector3 startScale, Vector3 endScale, Quaternion rotation, bool fadeOut)
-    {
-        transform.rotation = rotation;
-        transform.localScale = startScale;
-
-        if (playbackRoutine != null)
-        {
-            StopCoroutine(playbackRoutine);
-        }
-
-        playbackRoutine = StartCoroutine(PlayRoutine(
-            Mathf.Max(0.01f, lifetime),
-            startScale,
-            endScale,
-            fadeOut));
-    }
-
-    private IEnumerator PlayRoutine(float lifetime, Vector3 startScale, Vector3 endScale, bool fadeOut)
-    {
-        float elapsed = 0f;
-        while (elapsed < lifetime)
-        {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / lifetime);
-            transform.localScale = Vector3.LerpUnclamped(startScale, endScale, EaseOutCubic(t));
-
-            if (fadeOut && spriteRenderer != null)
-            {
-                Color color = baseColor;
-                color.a = Mathf.Lerp(baseColor.a, 0f, EaseOutCubic(t));
-                spriteRenderer.color = color;
-            }
-
-            yield return null;
-        }
-
-        transform.localScale = endScale;
-        DestroySelf();
-    }
-
+    // The last frame of the animation calls this too.
     public void DestroySelf()
     {
-        if (released)
+        if (!gameObject.activeSelf)
         {
             return;
-        }
-
-        released = true;
-        if (playbackRoutine != null)
-        {
-            StopCoroutine(playbackRoutine);
-            playbackRoutine = null;
         }
 
         if (pool != null)
@@ -110,12 +70,5 @@ public class SlashAnim : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-
-    private static float EaseOutCubic(float t)
-    {
-        t = Mathf.Clamp01(t);
-        float inverse = 1f - t;
-        return 1f - (inverse * inverse * inverse);
     }
 }

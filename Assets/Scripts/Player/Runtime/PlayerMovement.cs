@@ -7,13 +7,13 @@ public class PlayerMovement : MonoBehaviour
 {   
     public bool FacingLeft { get { return facingLeft; } set { facingLeft = value; } }
     public Vector2 LastAimDirection => lastAimDirection;
-    public Transform AimPivot => aimPivot != null ? aimPivot : transform;
 
     public static PlayerMovement Instance;
 
     /// <summary>The solid body. Its center is below the pivot.</summary>
     public Collider2D Body { get; private set; }
 
+    [Tooltip("The aim goes from here to the mouse. These are the shoulders, where the weapon holder is.")]
     [SerializeField] private Transform aimPivot;
     
     private PlayerControls playerControls;
@@ -50,7 +50,6 @@ public class PlayerMovement : MonoBehaviour
         mySpriteRender = GetComponent<SpriteRenderer>();
         knockback = GetComponent<Knockback>();
         playerStats = GetComponent<PlayerStats>();
-        EnsureAimPivot();
     }
 
     private void Start()
@@ -239,28 +238,6 @@ public class PlayerMovement : MonoBehaviour
         rb.MovePosition(rb.position + movement * (playerStats.Get(StatType.MoveSpeed) * Time.fixedDeltaTime));
     }
 
-    private void EnsureAimPivot()
-    {
-        if (aimPivot != null)
-        {
-            return;
-        }
-
-        Transform existingPivot = transform.Find("AimPivot");
-        if (existingPivot != null)
-        {
-            aimPivot = existingPivot;
-            return;
-        }
-
-        GameObject pivotObject = new GameObject("AimPivot");
-        pivotObject.transform.SetParent(transform, false);
-        pivotObject.transform.localPosition = Vector3.zero;
-        pivotObject.transform.localRotation = Quaternion.identity;
-        pivotObject.transform.localScale = Vector3.one;
-        aimPivot = pivotObject.transform;
-    }
-
     private void UpdateAimDirection()
     {
         if (Mouse.current == null || Camera.main == null)
@@ -272,8 +249,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
         mouseWorldPosition.z = 0f;
 
-        Vector3 aimOrigin = AimPivot.position;
-        Vector2 newAimDirection = mouseWorldPosition - aimOrigin;
+        Vector2 newAimDirection = mouseWorldPosition - aimPivot.position;
 
         if (newAimDirection.sqrMagnitude < 0.0001f)
         {
@@ -282,11 +258,9 @@ public class PlayerMovement : MonoBehaviour
 
         lastAimDirection = newAimDirection.normalized;
 
-        // Use stable root center for flipping logic to avoid the AimPivot feedback loop vibration!
-        Vector2 stableAimDirection = mouseWorldPosition - transform.position;
-        if (Mathf.Abs(stableAimDirection.x) >= 0.01f)
+        if (Mathf.Abs(newAimDirection.x) >= 0.01f)
         {
-            FacingLeft = stableAimDirection.x < 0f;
+            FacingLeft = newAimDirection.x < 0f;
             if (mySpriteRender != null)
             {
                 mySpriteRender.flipX = FacingLeft;
