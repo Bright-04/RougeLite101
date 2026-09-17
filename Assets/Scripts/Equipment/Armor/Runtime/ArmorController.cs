@@ -68,7 +68,7 @@ public class ArmorController : MonoBehaviour
             return false;
         }
 
-        armor.ResetModifierData(gameObject);
+        PlayerStatModifierSO.RemoveAll(armor.modifiersData, gameObject);
         bag.AddItem(armor, 1);
         return true;
     }

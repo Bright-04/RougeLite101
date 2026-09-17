@@ -39,15 +39,4 @@ public class ArmorDefinitionSO : EquipmentDefinitionSO
         PlayerStatModifierSO.ApplyAll(modifiersData, character);
         return true;
     }
-
-    public override bool ResetModifierData(GameObject character)
-    {
-        ArmorController armorController = character.GetComponent<ArmorController>();
-        if (armorController != null)
-        {
-            PlayerStatModifierSO.RemoveAll(modifiersData, character);
-            return true;
-        }
-        return false;
-    }
 }
