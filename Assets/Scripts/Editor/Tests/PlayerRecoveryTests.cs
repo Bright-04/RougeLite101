@@ -32,6 +32,18 @@ public class PlayerRecoveryTests
     }
 
     [Test]
+    public void ReturningToTheHub_HealsAndPlacesThePlayer()
+    {
+        SetDead();
+        playerObject.transform.position = new Vector3(40f, -25f);
+
+        HubReturn.Prepare(stats);
+
+        Assert.IsFalse(stats.IsDead);
+        Assert.AreEqual(HubReturn.SpawnPosition, (Vector2)playerObject.transform.position);
+    }
+
+    [Test]
     public void RestoreForHub_ClearsBlessings()
     {
         stats.AddBonus(StatType.AttackDamage, 20f);

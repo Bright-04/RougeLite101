@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>Creates the floors of a run, one after the other.</summary>
 public class DungeonManager : MonoBehaviour
@@ -60,7 +59,7 @@ public class DungeonManager : MonoBehaviour
         currentFloor++;
         if (currentFloor > maxFloor)
         {
-            SceneManager.LoadScene("GameHome");
+            HubReturn.Go();
             return;
         }
 

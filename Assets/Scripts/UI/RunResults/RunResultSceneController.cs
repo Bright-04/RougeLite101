@@ -1,12 +1,9 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using RougeLite.Run;
 
 public class RunResultSceneController : MonoBehaviour
 {
     [SerializeField] private EndGameResultUI resultUI;
-    [SerializeField] private string hubSceneName = "GameHome";
-    [SerializeField] private Vector3 hubSpawnPosition = Vector3.zero;
     [SerializeField] private bool logRunResultSummary = false;
 
     private void Start()
@@ -47,41 +44,6 @@ public class RunResultSceneController : MonoBehaviour
     public void ReturnToHub()
     {
         RunResultSession.Clear();
-        GamePause.Clear();
-
-        MovePlayerToHubSpawn();
-
-        SceneManager.LoadScene(hubSceneName);
-    }
-
-    private void MovePlayerToHubSpawn()
-    {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player == null)
-        {
-            Debug.LogWarning("RunResultSceneController: Could not find Player before returning to hub.", this);
-            return;
-        }
-
-        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
-            rb.position = hubSpawnPosition;
-        }
-
-        player.transform.position = hubSpawnPosition;
-
-        PlayerStats playerStats = player.GetComponent<PlayerStats>();
-        if (playerStats != null)
-        {
-            playerStats.RestoreForHub();
-        }
-
-        if (logRunResultSummary)
-        {
-            Debug.Log($"RunResultSceneController: Moved Player to hub spawn {hubSpawnPosition}.", this);
-        }
+        HubReturn.Go();
     }
 }

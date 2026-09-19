@@ -13,9 +13,7 @@ public class RunResultController : MonoBehaviour
     [SerializeField] private RunStarRatingCalculator starRatingCalculator = new RunStarRatingCalculator();
 
     [Header("Scene Flow")]
-    [SerializeField] private string hubSceneName = "GameHome";
     [SerializeField] private string runResultSceneName = "RunResultScene";
-    [SerializeField] private Vector3 hubSpawnPosition = new Vector3(0f, 0f, 0f);
 
     public bool IsResultActive { get; private set; }
     public bool IsRunFinished { get; private set; }
@@ -130,23 +128,9 @@ public class RunResultController : MonoBehaviour
 
     private void ReturnToHub()
     {
-        // UI reset, scene flow, and persistence orchestration stay here.
         ResetViewState();
         RestoreGameplayState();
-        AutoSaveManager.TrySaveActiveSceneState();
-        
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null)
-        {
-            player.transform.position = hubSpawnPosition;
-
-            PlayerStats playerStats = player.GetComponent<PlayerStats>();
-            if (playerStats != null)
-            {
-                playerStats.RestoreForHub();
-            }
-        }
-        SceneManager.LoadScene(hubSceneName);
+        HubReturn.Go();
     }
 
     private void RestoreGameplayState()

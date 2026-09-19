@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>The player's stats, health, mana and death.</summary>
 public class PlayerStats : MonoBehaviour
@@ -7,7 +6,6 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private EquipmentManager equipmentManager;
     [SerializeField] private ArmorController armorController;
     [SerializeField] private InventoryController inventoryController;
-    [SerializeField] private string fallbackHubSceneName = "GameHome";
 
     [SerializeField] private StatSheet sheet = new StatSheet();
     [Tooltip("Seconds without damage after each hit.")]
@@ -128,7 +126,7 @@ public class PlayerStats : MonoBehaviour
     }
 
     /// <summary>
-    /// Makes the player ready for a new run. Every way back to the hub must call this.
+    /// Makes the player ready for a new run.
     /// </summary>
     public void RestoreForHub()
     {
@@ -196,15 +194,7 @@ public class PlayerStats : MonoBehaviour
         if (runResultController == null || !runResultController.ShowLose(this))
         {
             Debug.LogError("PlayerStats: The lose screen could not be shown, so the player returns to the hub.", this);
-            ReturnToHub();
+            HubReturn.Go();
         }
-    }
-
-    private void ReturnToHub()
-    {
-        AutoSaveManager.TrySaveActiveSceneState();
-        RestoreForHub();
-        transform.position = new Vector3(0f, 9f, 0f);
-        SceneManager.LoadScene(fallbackHubSceneName);
     }
 }

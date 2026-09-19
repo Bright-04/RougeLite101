@@ -101,24 +101,16 @@ public class PauseMenu : MonoBehaviour
 
     public void Quit()
     {
-        Scene activeScene = SceneManager.GetActiveScene();
         Resume();
-        AutoSaveManager.TrySaveActiveSceneState();
-        if (activeScene.name == "GameHome")
+        if (SceneManager.GetActiveScene().name == "GameHome")
         {
+            AutoSaveManager.TrySaveActiveSceneState();
             GameManager.Instance.CleanupBeforeQuit();
             SceneManager.LoadScene("MainMenu");
         }
         else
         {
-            var player = GameObject.FindGameObjectWithTag("Player");
-            if (player)
-            {
-                player.transform.position = new Vector3(0f, 9f, 0f);
-                PlayerStats playerStats = player.GetComponent<PlayerStats>();
-                playerStats.RestoreForHub();
-                SceneManager.LoadScene("GameHome");
-            }
+            HubReturn.Go();
         }
     }
 }

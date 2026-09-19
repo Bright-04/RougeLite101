@@ -19,7 +19,7 @@ All scripts are in `Assets/Scripts`. A script belongs to the system that owns th
 | `Enemies` | Health, movement, attacks and bosses | `EnemyHealth`, `EnemyMover`, `EnemyDamage`, `SlimeAI`, `BatAI`, `RangedEnemyAI` |
 | `Dungeon` | Floor plans, drawing, room fights, routes, themes | `DungeonManager`, `FloorPlanner`, `FloorPainter`, `DungeonRoom` |
 | `Director` | Adaptive difficulty | `DdaTelemetryService`, `DdaScoreCalculator`, `AIDirector` |
-| `Run` | End of a run, stars | `RunResultController`, `RunResultSession` |
+| `Run` | End of a run, stars, the way back to the hub | `RunResultController`, `RunResultSession`, `HubReturn` |
 | `Save` | One save file for everything | `SaveSystem`, `SaveFileStore`, `AutoSaveManager` |
 | `UI` | Showing things. No game rules here | `PauseMenu`, `EndGameResultUI`, HUD scripts |
 | `Editor/Tests` | EditMode tests | |
