@@ -47,7 +47,7 @@ public class SpellCaster : MonoBehaviour
         }
     }
 
-    // Method để SpellCasterUI có thể truy cập cooldown
+    /// <returns>Seconds until the spell can be cast again.</returns>
     public float GetCooldownRemaining(int index)
     {
         if (index >= 0 && index < cooldownTimers.Length)

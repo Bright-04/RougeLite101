@@ -1,8 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 public class ArmourUI : MonoBehaviour
 {
@@ -13,8 +9,6 @@ public class ArmourUI : MonoBehaviour
     [SerializeField] private ArmourSlotUI chestplateIcon;
     [SerializeField] private ArmourSlotUI leggingIcon;
     [SerializeField] private ArmourSlotUI bootsIcon;
-
-    [SerializeField] private Sprite emptyIcon;
 
     private void Start()
     {
@@ -50,21 +44,20 @@ public class ArmourUI : MonoBehaviour
 
     private void RefreshUI()
     {
-        UpdateSlot(helmetIcon.ItemImage, armorController.Helmet);
-        UpdateSlot(chestplateIcon.ItemImage, armorController.Chestplate);
-        UpdateSlot(leggingIcon.ItemImage, armorController.Leggings);
-        UpdateSlot(bootsIcon.ItemImage, armorController.Boots);
+        UpdateSlot(helmetIcon, armorController.Helmet);
+        UpdateSlot(chestplateIcon, armorController.Chestplate);
+        UpdateSlot(leggingIcon, armorController.Leggings);
+        UpdateSlot(bootsIcon, armorController.Boots);
     }
 
-    private void UpdateSlot(Image slot, ArmorDefinitionSO armour)
+    // Empty slots stay hidden, so that they don't draw the eye away from the fight.
+    private static void UpdateSlot(ArmourSlotUI slot, ArmorDefinitionSO armour)
     {
-        if (armour == null)
+        slot.gameObject.SetActive(armour != null);
+        if (armour != null)
         {
-            slot.sprite = emptyIcon;
-            return;
+            slot.ItemImage.sprite = armour.ItemImage;
         }
-
-        slot.sprite = armour.ItemImage;
     }
 
     private void HandleRightClick(ArmourSlotUI slot)

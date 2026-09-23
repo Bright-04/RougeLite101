@@ -17,11 +17,17 @@ public class BossHealth : EnemyHealth
         isInvulnerable = value;
     }
 
+    // The HUD outlives the dungeon, for example when the player dies in this fight.
+    private void OnDestroy()
+    {
+        HideHealthBar();
+    }
+
     protected override void ShowHealthBar()
     {
         if (BossHealthBar.Instance != null)
         {
-            BossHealthBar.Instance.Initialize(MaxHealth, bossName);
+            BossHealthBar.Instance.Show(bossName);
         }
     }
 
@@ -29,7 +35,7 @@ public class BossHealth : EnemyHealth
     {
         if (BossHealthBar.Instance != null)
         {
-            BossHealthBar.Instance.SetHealth(CurrentHealth);
+            BossHealthBar.Instance.SetHealth(CurrentHealth, MaxHealth);
         }
     }
 
@@ -37,7 +43,7 @@ public class BossHealth : EnemyHealth
     {
         if (BossHealthBar.Instance != null)
         {
-            BossHealthBar.Instance.HideHealthBar();
+            BossHealthBar.Instance.Hide();
         }
     }
 }

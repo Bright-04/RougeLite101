@@ -31,7 +31,7 @@ public class MoneyUI : MonoBehaviour
 
     private void UpdateUI(int gold)
     {
-        goldText.text = $"{FormatGold(gold)} G";
+        goldText.text = FormatGold(gold);
     }
 
     private string FormatGold(int value)

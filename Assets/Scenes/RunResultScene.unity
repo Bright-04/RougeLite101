@@ -358,6 +358,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2873891952267601464, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2877014022208553711, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -401,6 +405,10 @@ PrefabInstance:
     - target: {fileID: 4599705704159307028, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -161.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4671540778792867798, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4708731046218825246, guid: f0d5a34d98fbce6458ec2e04cba573f0, type: 3}
       propertyPath: m_LocalScale.x
@@ -663,8 +671,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunResultSceneController
   resultUI: {fileID: 0}
-  hubSceneName: GameHome
-  hubSpawnPosition: {x: 0, y: 0, z: 0}
   logRunResultSummary: 0
 --- !u!1 &1386025622 stripped
 GameObject:

@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
-using UnityEngine.SceneManagement;
 using System.Linq;
 
 public interface IInteractable
@@ -23,6 +21,7 @@ public class PlayerInteraction : MonoBehaviour
     private PlayerControls playerControls;
 
     private IInteractable currentInteractable;
+    private Vector3 promptPosition;
 
     private void FindPromptUI()
     {
@@ -64,6 +63,7 @@ public class PlayerInteraction : MonoBehaviour
             {
                 closestDistance = distance;
                 currentInteractable = interactable;
+                promptPosition = new Vector3(hit.bounds.center.x, hit.bounds.max.y);
             }
         }    
         UpdatePrompt();
@@ -87,17 +87,11 @@ public class PlayerInteraction : MonoBehaviour
             return;
         }
 
-        promptUI.Show(text);
+        promptUI.Show(text, promptPosition);
     }
 
     private void TryInteract(InputAction.CallbackContext ctx)
     {
         currentInteractable?.Interact(gameObject);      
     }
-
-    //private void OnDrawGizmosSelected()
-    //{
-    //    Gizmos.color = Color.yellow;
-    //    Gizmos.DrawWireSphere(transform.position, interactRadius);
-    //}
 }

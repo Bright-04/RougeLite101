@@ -1,24 +1,29 @@
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
 using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
+/// <summary>One weapon slot of the HUD. A right click asks to take the weapon off.</summary>
 public class WeaponSlotUI : MonoBehaviour, IPointerClickHandler
 {
-    public EquipmentManager.WeaponSlot SlotType;
-
     [SerializeField] private Image icon;
+    [Tooltip("The bright frame around the weapon in use.")]
+    [SerializeField] private GameObject activeFrame;
 
-    public Image Icon => icon;
+    public event Action OnRightClick;
 
-    public event Action<WeaponSlotUI> OnRightClick;
+    public void Show(WeaponDefinitionSO weapon, bool isActive)
+    {
+        icon.enabled = weapon != null;
+        icon.sprite = weapon != null ? weapon.ItemImage : null;
+        activeFrame.SetActive(isActive && weapon != null);
+    }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log($"Clicked {name} - {eventData.button}");
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            OnRightClick?.Invoke(this);
+            OnRightClick?.Invoke();
         }
     }
 }
