@@ -1,16 +1,23 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    public void PlayGame()
+    [SerializeField] private UiWindow optionsWindow;
+    [SerializeField] private Button playButton;
+    [SerializeField] private Button optionsButton;
+    [SerializeField] private Button quitButton;
+
+    private void Awake()
     {
-        //InputManager.Instance.EnableGameplayMaps();
-        SceneManager.LoadScene("GameHome");
+        playButton.onClick.AddListener(Play);
+        optionsButton.onClick.AddListener(optionsWindow.Open);
+        quitButton.onClick.AddListener(Application.Quit);
     }
 
-    public void QuitGame()
+    private static void Play()
     {
-        Application.Quit();
+        SceneManager.LoadScene("GameHome");
     }
 }

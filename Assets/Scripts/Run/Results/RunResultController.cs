@@ -170,12 +170,7 @@ public class RunResultController : MonoBehaviour
         IsRunFinished = true;
         IsResultActive = true;
 
-        PauseMenu pauseMenu = FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
-        if (pauseMenu != null)
-        {
-            pauseMenu.HideForSystemOverlay();
-        }
-
+        UiWindow.CloseAll();
         RestoreGameplayState();
         RunResultSession.SetResult(resultType, stars, summary);
         Debug.Log($"RunResultController: Loading result scene '{runResultSceneName}' with session resultType={resultType}, stars={stars}, hasSummary={!string.IsNullOrEmpty(summary)}.", this);
