@@ -69,7 +69,7 @@ public class BagTests
         armor.Equip(worn);
         bag.SetItemAt(0, replacement, 1);
 
-        inventory.PerformAction(0);
+        inventory.Use(bag, 0);
 
         Assert.AreSame(replacement, armor.Helmet);
         Assert.AreSame(worn, bag.GetItemAt(0).item);
@@ -83,7 +83,7 @@ public class BagTests
         bag.SetItemAt(0, weapon, 1);
 
         // There is no EquipmentManager on the test player, so equipping a weapon fails.
-        inventory.PerformAction(0);
+        inventory.Use(bag, 0);
 
         Assert.AreSame(weapon, bag.GetItemAt(0).item);
         Assert.AreEqual(1, bag.GetItemAt(0).quantity);

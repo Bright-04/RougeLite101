@@ -50,17 +50,6 @@ public class ShopInventorySO : ScriptableObject
         return returnValue;
     }
 
-    public int GetListCount()
-    {
-        int count = 0;
-        for (int i = 0; i < items.Count; i++)
-        {
-            if (items[i].IsEmpty) continue;
-            count++;
-        }
-        return count;
-    }
-
     public ShopItem GetItemAt(int itemIndex)
     {
         return items[itemIndex];

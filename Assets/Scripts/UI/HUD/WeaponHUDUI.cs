@@ -8,12 +8,6 @@ public class WeaponHUDUI : MonoBehaviour
 
     private EquipmentManager equipment;
 
-    private void Awake()
-    {
-        mainSlot.OnRightClick += UnequipMain;
-        subSlot.OnRightClick += UnequipSub;
-    }
-
     private void Start()
     {
         equipment = FindAnyObjectByType<EquipmentManager>();
@@ -45,16 +39,6 @@ public class WeaponHUDUI : MonoBehaviour
     private void HandleActiveSlotChanged(EquipmentManager.WeaponSlot slot)
     {
         Refresh();
-    }
-
-    private void UnequipMain()
-    {
-        equipment.UnequipWeapon(EquipmentManager.WeaponSlot.Main);
-    }
-
-    private void UnequipSub()
-    {
-        equipment.UnequipWeapon(EquipmentManager.WeaponSlot.Sub);
     }
 
     private void Refresh()
