@@ -21,7 +21,7 @@ All scripts are in `Assets/Scripts`. A script belongs to the system that owns th
 | `Director` | Adaptive difficulty | `DdaTelemetryService`, `DdaScoreCalculator`, `AIDirector` |
 | `Run` | End of a run, stars, the way back to the hub | `RunResultController`, `RunResultSession`, `HubReturn` |
 | `Save` | One save file for everything | `SaveSystem`, `SaveFileStore`, `AutoSaveManager` |
-| `UI` | Showing things. No game rules here | `UiWindow` (pauses the game, Escape closes the top one), `PauseMenu`, `EndGameResultUI`, HUD scripts |
+| `UI` | Showing things. No game rules here | `UiWindow` (pauses the game, Escape closes the top one), `PauseMenu`, HUD scripts |
 | `Editor/Tests` | EditMode tests | |
 
 Authored data is in `Assets/ScriptableObjects` and `Assets/Data`.

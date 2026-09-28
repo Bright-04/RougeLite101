@@ -2,12 +2,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using RougeLite.Run;
 
+/// <summary>Ends a run once, by death or by the last portal, and opens the result scene.</summary>
 public class RunResultController : MonoBehaviour
 {
     public static RunResultController Instance { get; private set; }
-
-    [Header("UI")]
-    [SerializeField] public EndGameResultUI resultUI;
 
     [Header("Star Rating")]
     [SerializeField] private RunStarRatingCalculator starRatingCalculator = new RunStarRatingCalculator();
@@ -15,7 +13,6 @@ public class RunResultController : MonoBehaviour
     [Header("Scene Flow")]
     [SerializeField] private string runResultSceneName = "RunResultScene";
 
-    public bool IsResultActive { get; private set; }
     public bool IsRunFinished { get; private set; }
 
     private void Awake()
@@ -27,13 +24,6 @@ public class RunResultController : MonoBehaviour
         }
 
         Instance = this;
-
-        if (resultUI == null)
-        {
-            resultUI = GetComponentInChildren<EndGameResultUI>(true);
-        }
-
-        ResetViewState();
     }
 
     private void OnEnable()
@@ -111,28 +101,6 @@ public class RunResultController : MonoBehaviour
         return dungeonManager != null ? dungeonManager.currentFloor : 0;
     }
 
-    public void OnRestartPressed()
-    {
-        ReturnToHub();
-    }
-
-    public void OnNextPressed()
-    {
-        ReturnToHub();
-    }
-
-    public void OnClosePressed()
-    {
-        ReturnToHub();
-    }
-
-    private void ReturnToHub()
-    {
-        ResetViewState();
-        RestoreGameplayState();
-        HubReturn.Go();
-    }
-
     private void RestoreGameplayState()
     {
         GamePause.Clear();
@@ -143,20 +111,9 @@ public class RunResultController : MonoBehaviour
         }
     }
 
-    private void ResetViewState()
-    {
-        IsResultActive = false;
-        IsRunFinished = false;
-
-        if (resultUI != null)
-        {
-            resultUI.HideInstant();
-        }
-    }
-
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        ResetViewState();
+        IsRunFinished = false;
         RestoreGameplayState();
     }
 
@@ -168,7 +125,6 @@ public class RunResultController : MonoBehaviour
         }
 
         IsRunFinished = true;
-        IsResultActive = true;
 
         UiWindow.CloseAll();
         RestoreGameplayState();
