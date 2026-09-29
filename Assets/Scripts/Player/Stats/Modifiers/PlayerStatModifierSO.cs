@@ -1,19 +1,21 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>One way an item or blessing can change the player. The item or blessing says by how much.</summary>
 public abstract class PlayerStatModifierSO : ScriptableObject
 {
-    [SerializeField] private string modifierName;
-
-    public string ModifierName => modifierName;
-
     public abstract void Apply(PlayerStats player, float amount);
 
-    /// <summary>For example "Buff Crit Chance : 20%".</summary>
-    public virtual string Describe(float amount)
+    /// <summary>For example "+20% Crit chance".</summary>
+    public abstract string Describe(float amount);
+
+    /// <summary>One line for each change.</summary>
+    public static string DescribeAll(IEnumerable<ModifierData> modifiers)
     {
-        return $"{modifierName} : {amount}";
+        return string.Join("\n", modifiers
+            .Where(data => data.statModifier != null)
+            .Select(data => data.statModifier.Describe(data.value)));
     }
 
     public static void ApplyAll(IEnumerable<ModifierData> modifiers, GameObject character)

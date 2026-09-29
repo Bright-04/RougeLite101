@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,6 +6,12 @@ using UnityEngine.UI;
 /// <summary>Shows the player's stats while the stats window is open.</summary>
 public class StatsMenuUI : MonoBehaviour
 {
+    private static readonly StatType[] ShownStats =
+    {
+        StatType.MaxHealth, StatType.MaxMana, StatType.ManaRegen, StatType.AttackDamage, StatType.AbilityPower,
+        StatType.Defense, StatType.CritChance, StatType.CritDamage, StatType.Luck
+    };
+
     [SerializeField] private TMP_Text levelText;
     [SerializeField] private TMP_Text experienceText;
     [SerializeField] private Image experienceBar;
@@ -29,17 +36,7 @@ public class StatsMenuUI : MonoBehaviour
         experienceText.text = $"{sheet.Experience:F0}/{sheet.ExperienceToNextLevel:F0}";
         experienceBar.fillAmount = sheet.Experience / sheet.ExperienceToNextLevel;
 
-        names.text = string.Join("\n", "Health", "Mana", "Mana per second", "Attack damage", "Ability power",
-            "Defense", "Crit chance", "Crit damage", "Luck");
-        values.text = string.Join("\n",
-            $"{sheet.Get(StatType.MaxHealth):F0}",
-            $"{sheet.Get(StatType.MaxMana):F0}",
-            $"{sheet.Get(StatType.ManaRegen):F1}",
-            $"{sheet.Get(StatType.AttackDamage):F0}",
-            $"{sheet.Get(StatType.AbilityPower):F0}",
-            $"{sheet.Get(StatType.Defense):F0}",
-            $"{sheet.Get(StatType.CritChance) * 100f:F0}%",
-            $"{sheet.Get(StatType.CritDamage) * 100f:F0}%",
-            $"{sheet.Get(StatType.Luck):F0}");
+        names.text = string.Join("\n", ShownStats.Select(StatText.NameOf));
+        values.text = string.Join("\n", ShownStats.Select(stat => StatText.ValueOf(stat, sheet.Get(stat))));
     }
 }

@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 using UnityEngine;
 
 public abstract class ItemSO : ScriptableObject
@@ -44,20 +44,19 @@ public abstract class ItemSO : ScriptableObject
     [field: SerializeField]
     public int SellPrice { get; private set; } = 50;
 
-    /// <summary>The item's text, followed by one line for each stat it changes.</summary>
+    /// <summary>The item's text, what it can do, and one line for each stat it changes.</summary>
     public string DescribeWithModifiers()
     {
-        StringBuilder text = new StringBuilder();
-        text.AppendLine(Description);
-        foreach (ModifierData modifier in modifiersData)
-        {
-            if (modifier.statModifier != null)
-            {
-                text.AppendLine(modifier.statModifier.Describe(modifier.value));
-            }
-        }
+        // Many texts only repeat the name, which already stands above them.
+        bool isTextUseful = !string.Equals(Description.Trim(), Name.Trim(), StringComparison.OrdinalIgnoreCase);
+        string[] parts = { isTextUseful ? Description.Trim() : "", DescribeAbilities(), PlayerStatModifierSO.DescribeAll(modifiersData) };
+        string text = string.Join("\n", parts.Where(part => part.Length > 0));
+        return text.Length > 0 ? text : "No bonus.";
+    }
 
-        return text.ToString();
+    protected virtual string DescribeAbilities()
+    {
+        return "";
     }
 }
 

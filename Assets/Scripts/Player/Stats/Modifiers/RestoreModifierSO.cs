@@ -23,4 +23,9 @@ public class RestoreModifierSO : PlayerStatModifierSO
             player.RestoreMana(amount);
         }
     }
+
+    public override string Describe(float amount)
+    {
+        return $"Restores {amount:0} {(resource == Resource.Health ? "health" : "mana")}";
+    }
 }

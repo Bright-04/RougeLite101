@@ -12,5 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cec09fa959418534688a55e1e4341469, type: 3}
   m_Name: AbilityPowerModifier
   m_EditorClassIdentifier: Assembly-CSharp::StatBonusModifierSO
-  modifierName: Buff Ability Power
   stat: 4

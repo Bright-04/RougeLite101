@@ -1,3 +1,4 @@
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -72,6 +73,13 @@ public class WeaponDefinitionSO : EquipmentDefinitionSO
     public int ProjectileCount => projectileCount;
     public float SpreadAngle => spreadAngle;
     public float Range => range;
+
+    protected override string DescribeAbilities()
+    {
+        string shots = !IsMeleeAttack && projectileCount > 1 ? $" x {projectileCount}" : "";
+        string rate = cooldown > 0f ? $"\n{(1f / cooldown).ToString("0.#", CultureInfo.InvariantCulture)} attacks per second" : "";
+        return $"{damage}{shots} Damage{rate}";
+    }
 
     public override bool PerformAction(GameObject character)
     {

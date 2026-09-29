@@ -12,5 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11fe0c639086c1345af89fb0283ab5fd, type: 3}
   m_Name: ManaModifier
   m_EditorClassIdentifier: Assembly-CSharp::RestoreModifierSO
-  modifierName: Restore Mana
   resource: 1

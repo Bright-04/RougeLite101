@@ -15,8 +15,6 @@ public class StatBonusModifierSO : PlayerStatModifierSO
 
     public override string Describe(float amount)
     {
-        return stat == StatType.CritChance || stat == StatType.CritDamage
-            ? $"{ModifierName} : {amount * 100f:0}%"
-            : base.Describe(amount);
+        return StatText.BonusOf(stat, amount);
     }
 }
