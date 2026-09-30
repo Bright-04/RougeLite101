@@ -29,7 +29,7 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     private SlimeSenses senses;
     private SlimeMovement movement;
     private SlimeForestAnimatorDriver animatorDriver;
-    private Flash flash;
+    private EnemyHealth health;
 
     private State state;
     private float stateStartTime;
@@ -61,7 +61,7 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         senses = new SlimeSenses(behaviorProfile, body);
         movement = new SlimeMovement(behaviorProfile, GetComponent<EnemyMover>());
         animatorDriver = GetComponent<SlimeForestAnimatorDriver>();
-        flash = GetComponent<Flash>();
+        health = GetComponent<EnemyHealth>();
     }
 
     private void OnValidate()
@@ -71,20 +71,13 @@ public class SlimeAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private void OnEnable()
     {
-        if (flash != null)
-        {
-            flash.StartedFlashing += EnterHurt;
-        }
+        health.Damaged += EnterHurt;
     }
 
     // Also runs on death, which disables every enemy behaviour.
     private void OnDisable()
     {
-        if (flash != null)
-        {
-            flash.StartedFlashing -= EnterHurt;
-        }
-
+        health.Damaged -= EnterHurt;
         EnterIdle();
     }
 

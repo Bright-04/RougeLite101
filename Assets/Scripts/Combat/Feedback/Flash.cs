@@ -1,120 +1,56 @@
-using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
+/// <summary>Lets a character light up for a moment when it is hit.</summary>
 public class Flash : MonoBehaviour
 {
-    [Header("Material Flash (Optional)")]
-    [SerializeField] private Material whiteFlashMat;
-    [SerializeField] private Material defaultMat;
-    [SerializeField] private float restoreDefaultMatTime = .2f;
-
-    [Header("Color Flash Fallback")]
-    [SerializeField] private Color flashColor = Color.white;
-    [SerializeField] private bool forceColorFlash = false;
+    [FormerlySerializedAs("whiteFlashMat")]
+    [SerializeField] private Material flashMaterial;
+    [FormerlySerializedAs("restoreDefaultMatTime")]
+    [SerializeField] private float duration = 0.1f;
+    [Tooltip("Only needed if the picture is on a child.")]
     [SerializeField] private SpriteRenderer targetRenderer;
 
-    private SpriteRenderer spriteRenderer;
-    private Color originalColor;
-
-    public event Action StartedFlashing;
-    public event Action FinishedFlashing;
+    private Material normalMaterial;
+    private Coroutine routine;
 
     private void Awake()
     {
-        spriteRenderer = targetRenderer != null ? targetRenderer : GetComponent<SpriteRenderer>();
-        if (spriteRenderer != null)
+        if (targetRenderer == null)
         {
-            originalColor = spriteRenderer.color;
+            targetRenderer = GetComponent<SpriteRenderer>();
         }
 
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        normalMaterial = targetRenderer.sharedMaterial;
     }
 
-    private void OnDestroy()
+    // Disabling ends the coroutine, so the flash has to end here too.
+    private void OnDisable()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
+        Stop();
     }
 
-    private void OnEnable()
+    public void Play()
     {
-        ResetVisualState();
+        Stop();
+        routine = StartCoroutine(Run());
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    public void Stop()
     {
-        ResetVisualState();
-    }
-
-    private void ResetVisualState()
-    {
-        if (!spriteRenderer)
+        if (routine != null)
         {
-            return;
-        }
-
-        if (CanUseMaterialFlash())
-        {
-            if (defaultMat != null)
-            {
-                spriteRenderer.material = defaultMat;
-            }
-        }
-        else
-        {
-            spriteRenderer.color = originalColor;
+            StopCoroutine(routine);
+            routine = null;
+            targetRenderer.sharedMaterial = normalMaterial;
         }
     }
 
-    private bool CanUseMaterialFlash()
+    private IEnumerator Run()
     {
-        if (forceColorFlash || !spriteRenderer)
-        {
-            return false;
-        }
-
-        if (whiteFlashMat == null || defaultMat == null)
-        {
-            return false;
-        }
-
-        if (whiteFlashMat.shader == null || defaultMat.shader == null)
-        {
-            return false;
-        }
-
-        return whiteFlashMat.shader.isSupported && defaultMat.shader.isSupported;
-    }
-
-    public IEnumerator FlashRoutine()
-    {
-        if (!spriteRenderer)
-        {
-            yield break;
-        }
-
-        StartedFlashing?.Invoke();
-
-        if (CanUseMaterialFlash())
-        {
-            spriteRenderer.material = whiteFlashMat;
-            yield return new WaitForSeconds(restoreDefaultMatTime);
-            spriteRenderer.material = defaultMat;
-        }
-        else
-        {
-            spriteRenderer.color = flashColor;
-            yield return new WaitForSeconds(restoreDefaultMatTime);
-            spriteRenderer.color = originalColor;
-        }
-
-        FinishedFlashing?.Invoke();
-    }
-
-    public void ResetMaterial()
-    {
-        StopAllCoroutines();
-        ResetVisualState();
+        targetRenderer.sharedMaterial = flashMaterial;
+        yield return new WaitForSeconds(duration);
+        Stop();
     }
 }

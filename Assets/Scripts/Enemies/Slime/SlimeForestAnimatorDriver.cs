@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>Passes the slime's state to its animator.</summary>
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(SlimeAI))]
-[RequireComponent(typeof(EnemyDeathNotifier))]
+[RequireComponent(typeof(EnemyHealth))]
 public class SlimeForestAnimatorDriver : MonoBehaviour
 {
     private static readonly int SpeedParameter = Animator.StringToHash("Speed");
@@ -15,7 +15,7 @@ public class SlimeForestAnimatorDriver : MonoBehaviour
     private Animator animator;
     private SlimeAI slimeAI;
     private EnemyDeathNotifier deathNotifier;
-    private Flash flash;
+    private EnemyHealth health;
     private bool isDead;
 
     private void Awake()
@@ -23,25 +23,19 @@ public class SlimeForestAnimatorDriver : MonoBehaviour
         animator = GetComponent<Animator>();
         slimeAI = GetComponent<SlimeAI>();
         deathNotifier = GetComponent<EnemyDeathNotifier>();
-        flash = GetComponent<Flash>();
+        health = GetComponent<EnemyHealth>();
     }
 
     private void OnEnable()
     {
         deathNotifier.Died += OnDied;
-        if (flash != null)
-        {
-            flash.StartedFlashing += OnStartedFlashing;
-        }
+        health.Damaged += OnDamaged;
     }
 
     private void OnDisable()
     {
         deathNotifier.Died -= OnDied;
-        if (flash != null)
-        {
-            flash.StartedFlashing -= OnStartedFlashing;
-        }
+        health.Damaged -= OnDamaged;
     }
 
     private void Update()
@@ -59,7 +53,7 @@ public class SlimeForestAnimatorDriver : MonoBehaviour
         }
     }
 
-    private void OnStartedFlashing()
+    private void OnDamaged()
     {
         if (!isDead)
         {
