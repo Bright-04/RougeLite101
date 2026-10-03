@@ -10,7 +10,20 @@ public static class GamePause
 {
     private static readonly HashSet<object> owners = new HashSet<object>();
 
+    private static bool isFrozen;
+
     public static bool IsPaused => owners.Count > 0;
+
+    /// <summary>A freeze of a moment that gives a hard hit weight. A pause always wins over it.</summary>
+    public static bool IsFrozen
+    {
+        get => isFrozen;
+        set
+        {
+            isFrozen = value;
+            Apply();
+        }
+    }
 
     public static void Request(object owner)
     {
@@ -27,12 +40,13 @@ public static class GamePause
     public static void Clear()
     {
         owners.Clear();
+        isFrozen = false;
         Apply();
     }
 
     private static void Apply()
     {
-        Time.timeScale = IsPaused ? 0f : 1f;
+        Time.timeScale = IsPaused || isFrozen ? 0f : 1f;
     }
 
     // A menu can be destroyed by a scene change before it releases its request.

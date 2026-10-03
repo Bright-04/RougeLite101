@@ -48,6 +48,20 @@ public class GamePauseTests
     }
 
     [Test]
+    public void EndOfAHitFreeze_DoesNotEndAPause()
+    {
+        GamePause.IsFrozen = true;
+        Assert.AreEqual(0f, Time.timeScale);
+
+        GamePause.Request(first);
+        GamePause.IsFrozen = false;
+        Assert.AreEqual(0f, Time.timeScale);
+
+        GamePause.Release(first);
+        Assert.AreEqual(1f, Time.timeScale);
+    }
+
+    [Test]
     public void Clear_ResumesTime()
     {
         GamePause.Request(first);

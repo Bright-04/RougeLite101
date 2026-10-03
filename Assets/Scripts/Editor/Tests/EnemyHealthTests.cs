@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using RougeLite.Combat.Damage;
 using UnityEditor;
 using UnityEngine;
 
@@ -66,12 +67,35 @@ public class EnemyHealthTests
         BossHealth boss = Create<BossHealth>(100);
 
         boss.SetInvulnerable(true);
-        boss.TakeDamage(10);
+        Assert.IsFalse(boss.TakeDamage(10));
         Assert.AreEqual(100, boss.CurrentHealth);
 
         boss.SetInvulnerable(false);
-        boss.TakeDamage(10);
+        Assert.IsTrue(boss.TakeDamage(10));
         Assert.AreEqual(90, boss.CurrentHealth);
+    }
+
+    [Test]
+    public void OnlyHitsThatHurt_AreReported()
+    {
+        BossHealth boss = Create<BossHealth>(100);
+        int reported = 0;
+        void Count(IDamageable target, HitDamage damage) => reported += damage.Amount;
+        PlayerDamage.Landed += Count;
+        try
+        {
+            boss.SetInvulnerable(true);
+            PlayerDamage.Hit(boss, new HitDamage(5));
+            Assert.AreEqual(0, reported);
+
+            boss.SetInvulnerable(false);
+            PlayerDamage.Hit(boss, new HitDamage(7));
+            Assert.AreEqual(7, reported);
+        }
+        finally
+        {
+            PlayerDamage.Landed -= Count;
+        }
     }
 
     [Test]
@@ -88,6 +112,7 @@ public class EnemyHealthTests
         {
             Assert.AreEqual(1, enemy.GetComponents<EnemyDeathNotifier>().Length, enemy.name + ": death notifiers");
             Assert.AreEqual(1, enemy.GetComponents<EnemyDeathAnimation>().Length, enemy.name + ": death animations");
+            Assert.IsNotNull(enemy.GetComponent<Flash>(), enemy.name + ": flash when hit");
             Assert.IsNotEmpty(enemy.GetComponents<IEnemyBehaviour>(), enemy.name + ": behaviours that stop on death");
         }
     }

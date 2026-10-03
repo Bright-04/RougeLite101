@@ -16,14 +16,21 @@ public class PlayerDamageTests
     [TestCase(0.05f, 21)]
     public void Weapon_AddsAttackDamage_ThenCrits(float roll, int expected)
     {
-        Assert.AreEqual(expected, PlayerDamage.Weapon(10f, sheet, roll));
+        Assert.AreEqual(expected, PlayerDamage.Weapon(10f, sheet, roll).Amount);
+    }
+
+    [TestCase(0.5f, false)]
+    [TestCase(0.05f, true)]
+    public void Weapon_TellsIfTheHitIsCritical(float roll, bool expected)
+    {
+        Assert.AreEqual(expected, PlayerDamage.Weapon(10f, sheet, roll).IsCritical);
     }
 
     [Test]
     public void NoCritChance_MeansNoCrit()
     {
         sheet.AddBonus(StatType.CritChance, -1f);
-        Assert.AreEqual(14, PlayerDamage.Weapon(10f, sheet, 0f));
+        Assert.AreEqual(14, PlayerDamage.Weapon(10f, sheet, 0f).Amount);
     }
 
     [Test]
@@ -31,7 +38,7 @@ public class PlayerDamageTests
     {
         sheet.AddBonus(StatType.CritChance, 1f);
         sheet.AddBonus(StatType.AttackDamage, 50f);
-        Assert.AreEqual(25, PlayerDamage.Spell(20f, sheet));
+        Assert.AreEqual(25, PlayerDamage.Spell(20f, sheet).Amount);
     }
 
     [TestCase("Assets/Prefabs/Arrow.prefab", true)]
@@ -51,7 +58,7 @@ public class PlayerDamageTests
             // The pool component keeps the shot alive, so a second touch can be tried.
             shot.AddComponent<PooledProjectile>();
             PlayerProjectile projectile = shot.GetComponent<PlayerProjectile>();
-            projectile.Launch(Vector2.up, 14);
+            projectile.Launch(Vector2.up, new HitDamage(14));
             Touch(projectile, body);
             Touch(projectile, body);
 

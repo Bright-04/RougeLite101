@@ -314,11 +314,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9061b560f6459a14c80a454285f66cfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  whiteFlashMat: {fileID: 2100000, guid: 288a9ba680f315742be43afa2a09190a, type: 2}
-  defaultMat: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  restoreDefaultMatTime: 0.2
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
-  forceColorFlash: 0
+  flashMaterial: {fileID: 2100000, guid: 288a9ba680f315742be43afa2a09190a, type: 2}
+  duration: 0.1
   targetRenderer: {fileID: 0}
 --- !u!95 &8641304617333191631
 Animator:
@@ -356,9 +353,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 32
   hitKnockbackForce: 15
+  headHeight: 0.25
   goldReward: 25
   expReward: 3
-  healthBar: {fileID: 0}
 --- !u!114 &6547125303889819846
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class SpellCaster : MonoBehaviour
@@ -108,7 +108,7 @@ public class SpellCaster : MonoBehaviour
             return;
         }
 
-        int damage = PlayerDamage.Spell(spell.damage, stats.Sheet);
+        HitDamage damage = PlayerDamage.Spell(spell.damage, stats.Sheet);
         Vector2 handPosition = (Vector2)transform.position + Vector2.up * 0.5f;
         bool isThrown = spell.spellPrefab.GetComponent<PlayerProjectile>() != null;
         GameObject effect = Instantiate(spell.spellPrefab, isThrown ? handPosition : mouseWorldPos, Quaternion.identity);

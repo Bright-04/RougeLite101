@@ -1,47 +1,79 @@
 using UnityEngine;
 
-public class CameraFollowStrict : MonoBehaviour
+/// <summary>Follows the player smoothly and shakes on hard hits.</summary>
+public class CameraFollow : MonoBehaviour
 {
-    [Header("Target")]
-    public Transform player;               // Assign in Inspector (or enable auto-find)
-    public bool autoFindPlayerByTag = true;
-    public string playerTag = "Player";
+    private const string ShakeSetting = "ScreenShake";
+    private const float ShakeTime = 0.18f;
 
-    [Header("Follow")]
-    public Vector2 offset = Vector2.zero;  // e.g. (0, 0)
-    [Range(0.01f, 1f)]
-    public float smoothTime = 0.2f;
+    [SerializeField, Range(0.01f, 1f)] private float smoothTime = 0.2f;
 
-    private bool hasSnapped = false;
-    private Vector3 velocity = Vector3.zero;
+    private static CameraFollow active;
 
-    void Awake()
+    private Vector3 followed;
+    private Vector3 velocity;
+    private bool hasSnapped;
+    private float shakeStrength;
+    private float shakeLeft;
+
+    /// <summary>The player can turn the shaking off in the options.</summary>
+    public static bool IsShakeOn
     {
-        if (player == null && autoFindPlayerByTag)
+        get => PlayerPrefs.GetInt(ShakeSetting, 1) == 1;
+        set => PlayerPrefs.SetInt(ShakeSetting, value ? 1 : 0);
+    }
+
+    private void OnEnable()
+    {
+        active = this;
+    }
+
+    private void OnDisable()
+    {
+        if (active == this)
         {
-            var go = GameObject.FindGameObjectWithTag(playerTag);
-            if (go) player = go.transform;
+            active = null;
         }
     }
 
-    void LateUpdate()
+    /// <param name="strength">The largest distance from the middle, in units.</param>
+    public static void Shake(float strength)
     {
-        if (player == null) return;
-
-        // Desired camera position (preserve current Z)
-        Vector3 target = new Vector3(player.position.x + offset.x,
-                                     player.position.y + offset.y,
-                                     transform.position.z);
-
-        if (!hasSnapped)
+        if (active == null || !IsShakeOn)
         {
-            // 1) Snap EXACTLY to the player on the very first frame
-            transform.position = target;
-            hasSnapped = true;
-            return; // don't smooth on this frame
+            return;
         }
 
-        // 2) Smooth follow from now on
-        transform.position = Vector3.SmoothDamp(transform.position, target, ref velocity, smoothTime);
+        // A weak shake must not cut off a strong one.
+        if (active.shakeLeft <= 0f || strength >= active.shakeStrength)
+        {
+            active.shakeStrength = strength;
+            active.shakeLeft = ShakeTime;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        PlayerMovement player = PlayerMovement.Instance;
+        if (player == null)
+        {
+            return;
+        }
+
+        Vector3 target = new Vector3(player.transform.position.x, player.transform.position.y, transform.position.z);
+        followed = hasSnapped ? Vector3.SmoothDamp(followed, target, ref velocity, smoothTime) : target;
+        hasSnapped = true;
+        transform.position = followed + ShakeOffset();
+    }
+
+    private Vector3 ShakeOffset()
+    {
+        if (shakeLeft <= 0f)
+        {
+            return Vector3.zero;
+        }
+
+        shakeLeft -= Time.unscaledDeltaTime;
+        return Random.insideUnitCircle * (shakeStrength * Mathf.Clamp01(shakeLeft / ShakeTime));
     }
 }

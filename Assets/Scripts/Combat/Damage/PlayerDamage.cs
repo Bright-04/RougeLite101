@@ -1,39 +1,50 @@
 using RougeLite.Combat.Damage;
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 /// <summary>The rules for how hard the player hits. Every player attack uses them.</summary>
 public static class PlayerDamage
 {
+    /// <summary>A hit of the player that really hurt its target.</summary>
+    public static event Action<IDamageable, HitDamage> Landed;
+
     /// <summary>Weapon damage plus attack damage, then a chance to crit.</summary>
-    public static int Weapon(float weaponDamage, PlayerStats player)
+    public static HitDamage Weapon(float weaponDamage, PlayerStats player)
     {
         return player != null
             ? Weapon(weaponDamage, player.Sheet, Random.value)
-            : Mathf.Max(1, Mathf.RoundToInt(weaponDamage));
+            : new HitDamage(Mathf.Max(1, Mathf.RoundToInt(weaponDamage)));
     }
 
     /// <param name="roll">From 0 to 1. The hit is critical when this is below the crit chance.</param>
-    public static int Weapon(float weaponDamage, StatSheet sheet, float roll)
+    public static HitDamage Weapon(float weaponDamage, StatSheet sheet, float roll)
     {
         float damage = weaponDamage + sheet.Get(StatType.AttackDamage);
-        if (roll < sheet.Get(StatType.CritChance))
+        bool isCritical = roll < sheet.Get(StatType.CritChance);
+        if (isCritical)
         {
             damage *= sheet.Get(StatType.CritDamage);
         }
 
-        return Mathf.Max(1, Mathf.RoundToInt(damage));
+        return new HitDamage(Mathf.Max(1, Mathf.RoundToInt(damage)), isCritical);
     }
 
     /// <summary>Spell damage plus ability power. Spells never crit.</summary>
-    public static int Spell(float spellDamage, StatSheet sheet)
+    public static HitDamage Spell(float spellDamage, StatSheet sheet)
     {
-        return Mathf.Max(1, Mathf.RoundToInt(spellDamage + sheet.Get(StatType.AbilityPower)));
+        return new HitDamage(Mathf.Max(1, Mathf.RoundToInt(spellDamage + sheet.Get(StatType.AbilityPower))));
     }
 
-    /// <summary>Damages a target and tells the adaptive difficulty about it.</summary>
-    public static void Hit(IDamageable target, int damage)
+    /// <summary>Damages a target. If that worked, the adaptive difficulty and the hit effects hear about it.</summary>
+    public static void Hit(IDamageable target, HitDamage damage)
     {
-        target.TakeDamage(damage);
-        DdaTelemetryService.Instance?.RecordDamageDealt(damage);
+        if (!target.TakeDamage(damage.Amount))
+        {
+            return;
+        }
+
+        DdaTelemetryService.Instance?.RecordDamageDealt(damage.Amount);
+        Landed?.Invoke(target, damage);
     }
 }

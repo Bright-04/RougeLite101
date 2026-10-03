@@ -1,3 +1,4 @@
+using System;
 using RougeLite.Combat.Damage;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -14,12 +15,15 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
     [SerializeField, Min(1)] private int maxHealth = 20;
     [SerializeField] private float hitKnockbackForce = 15f;
 
+    [Tooltip("Height of the drawn head above the position. Damage numbers and the health bar appear there.")]
+    [SerializeField] private float headHeight = 1f;
+
     [Header("Rewards")]
     [SerializeField] private int goldReward = 10;
     [SerializeField] private float expReward = 5f;
 
-    [Header("Optional")]
-    [SerializeField] private EnemyHealthBar healthBar;
+    /// <summary>A hit that the enemy survived.</summary>
+    public event Action Damaged;
 
     private Knockback knockback;
     private Flash flash;
@@ -28,6 +32,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
     public int MaxHealth => maxHealth;
     public int CurrentHealth { get; private set; }
     public bool IsDead { get; private set; }
+    public Vector3 HeadPosition => transform.position + Vector3.up * headHeight;
 
     private void Awake()
     {
@@ -54,11 +59,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
         CurrentHealth = maxHealth;
     }
 
-    public void TakeDamage(int damage)
+    public bool TakeDamage(int damage)
     {
         if (IsDead || !CanTakeDamage)
         {
-            return;
+            return false;
         }
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
@@ -67,10 +72,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
         if (CurrentHealth == 0)
         {
             Die();
-            return;
+            return true;
         }
 
         ReactToHit();
+        return true;
     }
 
     protected virtual bool CanTakeDamage => true;
@@ -79,18 +85,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
 
     protected virtual void ShowHealthBar()
     {
-        if (healthBar != null)
-        {
-            healthBar.Initialize(transform, maxHealth);
-        }
     }
 
     protected virtual void UpdateHealthBar()
     {
-        if (healthBar != null)
-        {
-            healthBar.UpdateHealth(CurrentHealth);
-        }
     }
 
     protected virtual void HideHealthBar()
@@ -106,8 +104,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
 
         if (flash != null)
         {
-            StartCoroutine(flash.FlashRoutine());
+            flash.Play();
         }
+
+        Damaged?.Invoke();
     }
 
     private void Die()

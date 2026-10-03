@@ -13,7 +13,7 @@ public class PlayerProjectile : MonoBehaviour
     private PooledProjectile pooledProjectile;
     private Vector2 velocity;
     private Vector2 lastPosition;
-    private int damage;
+    private HitDamage damage;
     private float timeLeft;
     private bool hasHit;
 
@@ -23,13 +23,13 @@ public class PlayerProjectile : MonoBehaviour
     }
 
     /// <summary>Flies with the projectile's own speed and lifetime.</summary>
-    public void Launch(Vector2 direction, int hitDamage)
+    public void Launch(Vector2 direction, HitDamage hitDamage)
     {
         Launch(direction, hitDamage, speed, speed * lifetime);
     }
 
     /// <summary>Flies with the speed and range of the weapon that fired it.</summary>
-    public void Launch(Vector2 direction, int hitDamage, float launchSpeed, float range)
+    public void Launch(Vector2 direction, HitDamage hitDamage, float launchSpeed, float range)
     {
         direction = direction.sqrMagnitude > 0f ? direction.normalized : Vector2.right;
         velocity = direction * launchSpeed;

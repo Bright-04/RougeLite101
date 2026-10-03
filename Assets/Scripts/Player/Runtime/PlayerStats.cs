@@ -1,8 +1,12 @@
+using System;
 using UnityEngine;
 
 /// <summary>The player's stats, health, mana and death.</summary>
 public class PlayerStats : MonoBehaviour
 {
+    /// <summary>The player lost health. Tells how much.</summary>
+    public static event Action<PlayerStats, float> Hurt;
+
     [SerializeField] private EquipmentManager equipmentManager;
     [SerializeField] private ArmorController armorController;
     [SerializeField] private InventoryController inventoryController;
@@ -116,6 +120,7 @@ public class PlayerStats : MonoBehaviour
         CurrentHealth = Mathf.Max(0f, CurrentHealth - reducedDamage);
         damageTimer = damageCooldown;
         DdaTelemetryService.Instance?.RecordDamageTaken(reducedDamage);
+        Hurt?.Invoke(this, reducedDamage);
 
         if (CurrentHealth <= 0f)
         {
@@ -141,7 +146,7 @@ public class PlayerStats : MonoBehaviour
     {
         if (TryGetComponent(out Flash flash))
         {
-            flash.ResetMaterial();
+            flash.Stop();
         }
 
         if (TryGetComponent(out Knockback knockback))

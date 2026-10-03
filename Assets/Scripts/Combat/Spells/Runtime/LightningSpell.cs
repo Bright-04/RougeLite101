@@ -8,7 +8,7 @@ public class LightningSpell : MonoBehaviour
     [SerializeField] private float lifetime = 0.5f;
     [SerializeField] private float radius = 1f;
 
-    public void Strike(int damage)
+    public void Strike(HitDamage damage)
     {
         HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>();
         foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position, radius))

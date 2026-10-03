@@ -5,15 +5,18 @@ using UnityEngine.UI;
 public class DisplayOptions : MonoBehaviour
 {
     [SerializeField] private Toggle fullScreenToggle;
+    [SerializeField] private Toggle screenShakeToggle;
 
     private void Awake()
     {
         fullScreenToggle.onValueChanged.AddListener(SetFullScreen);
+        screenShakeToggle.onValueChanged.AddListener(isOn => CameraFollow.IsShakeOn = isOn);
     }
 
     private void OnEnable()
     {
         fullScreenToggle.SetIsOnWithoutNotify(Screen.fullScreen);
+        screenShakeToggle.SetIsOnWithoutNotify(CameraFollow.IsShakeOn);
     }
 
     private static void SetFullScreen(bool isFullScreen)
