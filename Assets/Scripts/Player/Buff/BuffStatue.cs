@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Gives its blessing to the player once.</summary>
+/// <summary>Offers its blessing to the player once. The player may leave it.</summary>
 public class BuffStatue : MonoBehaviour, IInteractable
 {
     [SerializeField] private BuffSO buff;
@@ -14,12 +14,17 @@ public class BuffStatue : MonoBehaviour, IInteractable
             return;
         }
 
-        PlayerStatModifierSO.ApplyAll(buff.modifiersData, interactor);
-        used = true;
+        FindAnyObjectByType<BlessingWindow>().Offer(buff, () => Give(interactor));
     }
 
     public string GetInteractionText(GameObject interactor)
     {
-        return used || buff == null ? "" : $"[F] Receive {buff.buffName} Blessing";
+        return used || buff == null ? "" : $"[F] Blessing of {buff.buffName}";
+    }
+
+    private void Give(GameObject receiver)
+    {
+        PlayerStatModifierSO.ApplyAll(buff.modifiersData, receiver);
+        used = true;
     }
 }
