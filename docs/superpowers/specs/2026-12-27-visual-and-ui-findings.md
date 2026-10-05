@@ -21,8 +21,6 @@ Standard: `Slime1_Idle_shadow_0`, or the wider frames `Slime1_Walk_shadow_4` and
 
 | Fault | Fix with what exists |
 |---|---|
-| Skeletons and tribals do not react to hits | Add `Flash` |
-| Bnny's flash is invisible | Assign the white flash material |
 | Attack animation of Skeleton Archer, SkeletonMage and TribalMage starts late | `Idle` needs a transition to `Attack` |
 | Player has no hit animation | `spr_player_right_hit.png`, 4 frames |
 | Old slime has one animation | `SlimeDeath-Sheet.png` and `idle-Sheet.png`, or replace it with Slime_Forest |
@@ -35,6 +33,8 @@ No art exists for: player death, hurt and death of bat, skeletons, tribals and b
 ## UI
 
 A complete, almost unused kit lies in `Assets/Sprites/UI/Rework` (panels, buttons, slots, bars, icons in one palette). It becomes the one style. Its dark brown parts suit the HUD, parchment only where text is read. Missing: a pixel font with Vietnamese letters for the credits, a boss bar frame, blessing cards.
+
+Done since: all of the list below. Items 2 and 3 came last (damage numbers, bars above enemies that were hit, a window that shows a blessing before it is taken).
 
 In order of effect on the player:
 

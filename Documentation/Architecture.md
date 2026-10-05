@@ -21,7 +21,7 @@ All scripts are in `Assets/Scripts`. A script belongs to the system that owns th
 | `Director` | Adaptive difficulty | `DdaTelemetryService`, `DdaScoreCalculator`, `AIDirector` |
 | `Run` | End of a run, stars, the way back to the hub | `RunResultController`, `RunResultSession`, `HubReturn` |
 | `Save` | One save file for everything | `SaveSystem`, `SaveFileStore`, `AutoSaveManager` |
-| `UI` | Showing things. No game rules here | `UiWindow` (pauses the game, Escape closes the top one), `PauseMenu`, HUD scripts |
+| `UI` | Showing things. No game rules here | `UiWindow` (pauses the game, Escape closes the top one), `PauseMenu`, `BlessingWindow`, `CombatFeedback`, HUD scripts |
 | `Editor/Tests` | EditMode tests | |
 
 Authored data is in `Assets/ScriptableObjects` and `Assets/Data`.
@@ -35,11 +35,13 @@ Authored data is in `Assets/ScriptableObjects` and `Assets/Data`.
 ```text
 Weapon or spell hits -> PlayerDamage works out the damage from the StatSheet
 -> EnemyHealth takes it, pushes and flashes the enemy, gives rewards on death
+-> PlayerDamage.Landed tells CombatFeedback, which shows the number and the health bar
 
 Enemy attack touches the player -> EnemyDamage applies the difficulty
 -> PlayerStats subtracts defense and handles death
 ```
 
+- `CombatFeedback` only shows things. Critical hits, kills and hits on the player also freeze time for a moment and shake the camera; the shaking can be turned off in the options.
 - `EnemyHitbox` is for shots and hit areas, `EnemyDamageSource` for touching the body.
 - Shots, blows and routes ask `Walls` or `FloorNavigation` about walls. They do not cast their own rays.
 - Everything that must stop on an enemy's death implements `IEnemyBehaviour`.
