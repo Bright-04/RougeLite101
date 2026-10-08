@@ -22,6 +22,7 @@ public class PlayerStats : MonoBehaviour
     public float CurrentHealth { get; private set; }
     public float CurrentMana { get; private set; }
     public bool IsDead { get; private set; }
+    public float DamageCooldown => damageCooldown;
 
     public float MaxHealth => sheet.Get(StatType.MaxHealth);
     public float MaxMana => sheet.Get(StatType.MaxMana);
@@ -144,11 +145,6 @@ public class PlayerStats : MonoBehaviour
 
     public void ResetTransientState()
     {
-        if (TryGetComponent(out Flash flash))
-        {
-            flash.Stop();
-        }
-
         if (TryGetComponent(out Knockback knockback))
         {
             knockback.ResetState();

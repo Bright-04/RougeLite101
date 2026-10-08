@@ -18,13 +18,14 @@ GameObject:
   - component: {fileID: 6817578523957917170}
   - component: {fileID: 1339241568981859123}
   - component: {fileID: 4215567663166107315}
-  - component: {fileID: 6630334986598602266}
   - component: {fileID: -4104276699102849048}
   - component: {fileID: 7707758155450303520}
   - component: {fileID: 8703753072280480964}
   - component: {fileID: 7881785789551820743}
   - component: {fileID: 4224413695501365352}
   - component: {fileID: 2119524526681443308}
+  - component: {fileID: 1533096510482277811}
+  - component: {fileID: 9161571903624263958}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -146,7 +147,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -295,21 +296,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   knockBackTime: 0.2
---- !u!114 &6630334986598602266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1918963932709273604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9061b560f6459a14c80a454285f66cfb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  flashMaterial: {fileID: 2100000, guid: 288a9ba680f315742be43afa2a09190a, type: 2}
-  duration: 0.1
-  targetRenderer: {fileID: 0}
 --- !u!96 &-4104276699102849048
 TrailRenderer:
   serializedVersion: 4
@@ -502,6 +488,35 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1533096510482277811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918963932709273604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c77b4a8f488c34441be25e2698f4adf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DashTrail
+  interval: 0.04
+  fadeTime: 0.3
+  color: {r: 1, g: 1, b: 1, a: 0.4}
+--- !u!114 &9161571903624263958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918963932709273604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3292088426b895f47be2a8a17ece7578, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHurtLook
+  blinkInterval: 0.08
+  blinkAlpha: 0.45
 --- !u!1 &3247644244558153244
 GameObject:
   m_ObjectHideFlags: 0

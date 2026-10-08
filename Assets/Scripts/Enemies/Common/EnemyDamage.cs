@@ -5,7 +5,7 @@ public static class EnemyDamage
 {
     /// <summary>
     /// Hurts the player if the target is the player. Damage follows the adaptive difficulty.
-    /// Knockback and the flash only happen when the hit really hurts.
+    /// Knockback only happens when the hit really hurts.
     /// </summary>
     /// <returns>True if the target is the player, even if the player could not be hurt.</returns>
     public static bool Hit(GameObject target, float damage, bool isBoss, Transform source, float knockbackForce)
@@ -29,11 +29,6 @@ public static class EnemyDamage
         if (knockbackForce > 0f && target.TryGetComponent(out Knockback knockback))
         {
             knockback.GetKnockedBack(source, knockbackForce);
-        }
-
-        if (!player.IsDead && target.TryGetComponent(out Flash flash))
-        {
-            flash.Play();
         }
 
         return true;
