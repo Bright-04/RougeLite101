@@ -21,8 +21,6 @@ Standard: `Slime1_Idle_shadow_0`, or the wider frames `Slime1_Walk_shadow_4` and
 
 | Fault | Fix with what exists |
 |---|---|
-| Attack animation of Skeleton Archer, SkeletonMage and TribalMage starts late | `Idle` needs a transition to `Attack` |
-| Player has no hit animation | `spr_player_right_hit.png`, 4 frames |
 | Old slime has one animation | `SlimeDeath-Sheet.png` and `idle-Sheet.png`, or replace it with Slime_Forest |
 | New slimes: death animation is cut off, run animation is never used | Longer delay, transitions |
 | Slime_Forest attack left and Slime_Magma death right use wrong frames | Correct the clips |
