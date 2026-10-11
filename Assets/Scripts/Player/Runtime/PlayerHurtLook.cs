@@ -9,6 +9,8 @@ public class PlayerHurtLook : MonoBehaviour
 {
     private static readonly int HurtParameter = Animator.StringToHash("Hurt");
 
+    [Tooltip("How long the hit animation runs before the blinking starts.")]
+    [SerializeField] private float blinkDelay = 0.2f;
     [SerializeField] private float blinkInterval = 0.08f;
     [SerializeField, Range(0f, 1f)] private float blinkAlpha = 0.45f;
 
@@ -61,6 +63,8 @@ public class PlayerHurtLook : MonoBehaviour
     private IEnumerator Blink()
     {
         float end = Time.time + stats.DamageCooldown;
+        yield return new WaitForSeconds(blinkDelay);
+
         bool isFaint = false;
         while (Time.time < end && !stats.IsDead)
         {
