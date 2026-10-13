@@ -204,24 +204,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81ed3828d54a08740ad8ba05febaf04f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detectionRange: 8
-  timeBetweenSkills: 2
-  playerTag: Player
-  debugSkillOverride: -1
-  drawDetectionRadius: 1
+  attackRange: 20
+  firstAttackDelay: 1.5
+  pauseBetweenAttacks: 2
+  handHeight: 3.2
   behindDistance: 1.5
-  skill1WindupTime: 0.2
-  skill1SlashDuration: 0.3
-  skill1SlashHitbox: {fileID: 5713662614118887941, guid: 58d9269c24739d64dbe3a50299fb0eaf, type: 3}
-  fireballProjectilePrefab: {fileID: 4805958783469390884, guid: b44112e62ea3d704a84f75993ee24165, type: 3}
+  slashWindUp: 0.45
+  slashRecovery: 0.3
+  slashRadius: 2.5
+  slashDamage: 10
+  slashKnockback: 10
+  slashCooldown: 3
+  fireballPrefab: {fileID: 4805958783469390884, guid: b44112e62ea3d704a84f75993ee24165, type: 3}
   fireballCount: 15
   fireballDelay: 0.05
-  bigSlashProjectilePrefab: {fileID: 690977366998500834, guid: fcdca55154b03e64db2849bc1d626b95, type: 3}
-  skill3ChargeTime: 1.5
-  skill3ReleaseDuration: 0.7
-  skill1Cooldown: 3
-  skill2Cooldown: 4
-  skill3Cooldown: 6
+  fireCooldown: 4
+  bigSlashDistance: 1.3
+  bigSlashPrefab: {fileID: 690977366998500834, guid: fcdca55154b03e64db2849bc1d626b95, type: 3}
+  bigSlashCharge: 1.5
+  bigSlashRecovery: 0.7
+  bigSlashCooldown: 6
 --- !u!114 &8882316761995760070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,7 +325,7 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.37846947, y: 0}
+  m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.8930702, y: 1.41}
   m_Direction: 0
 --- !u!50 &466946007039666190
@@ -387,17 +389,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.3935444, y: -0.032380313}
+  m_Offset: {x: 0, y: -0.56}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.1986, y: 0.5}
     oldSize: {x: 1.41, y: 1.25}
     newSize: {x: 1.41, y: 1.25}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.6229113, y: 1.1852393}
+  m_Size: {x: 0.27, y: 0.14}
   m_EdgeRadius: 0
 --- !u!114 &4069035201086383412
 MonoBehaviour:

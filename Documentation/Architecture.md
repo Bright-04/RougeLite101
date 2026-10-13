@@ -16,7 +16,7 @@ All scripts are in `Assets/Scripts`. A script belongs to the system that owns th
 | `ShopSystem` | Shop, stock and gold display | `ShopWindow` |
 | `InteractionSystem` | "Press F" objects and their prompt | `PlayerInteraction`, `InteractionPromptUI` |
 | `Construction` | Chests | `Chest` |
-| `Enemies` | Health, movement, attacks and bosses | `EnemyHealth`, `EnemyMover`, `EnemyDamage`, `SlimeAI`, `BatAI`, `RangedEnemyAI` |
+| `Enemies` | Health, movement, attacks and bosses | `EnemyHealth`, `EnemyMover`, `EnemyDamage`, `SlimeAI`, `BatAI`, `RangedEnemyAI`, `BossAI` |
 | `Dungeon` | Floor plans, drawing, room fights, routes, themes | `DungeonManager`, `FloorPlanner`, `FloorPainter`, `DungeonRoom` |
 | `Director` | Adaptive difficulty | `DdaTelemetryService`, `DdaScoreCalculator`, `AIDirector` |
 | `Run` | End of a run, stars, the way back to the hub | `RunResultController`, `RunResultSession`, `HubReturn` |
@@ -44,6 +44,7 @@ Enemy attack touches the player -> EnemyDamage applies the difficulty
 - `CombatFeedback` only shows things. Critical hits, kills and hits on the player also freeze time for a moment and shake the camera; the shaking can be turned off in the options.
 - `EnemyHitbox` is for shots and hit areas, `EnemyDamageSource` for touching the body.
 - Shots, blows and routes ask `Walls` or `FloorNavigation` about walls. They do not cast their own rays.
+- `BossAI` chooses a random attack that is ready while the player is near. `SlimeKingAI` and `BnnyAI` only bring the attacks. Every attack shows itself before it hurts.
 - Everything that must stop on an enemy's death implements `IEnemyBehaviour`.
 
 ## Adaptive difficulty

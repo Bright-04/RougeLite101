@@ -91,7 +91,6 @@ public class EnemyDamageTests
     [TestCase("Projectiles/FireStorm", 20f, 0f, 4f)]
     [TestCase("Projectiles/SlimeBlob", 10f, 10f, 6f)]
     [TestCase("Projectiles/TribalArrow", 10f, 0f, 5f)]
-    [TestCase("Hitbox/BnnySlashHitbox", 10f, 10f, 0.25f)]
     public void HitboxPrefab_HasItsValues(string path, float damage, float knockback, float lifetime)
     {
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/{path}.prefab");

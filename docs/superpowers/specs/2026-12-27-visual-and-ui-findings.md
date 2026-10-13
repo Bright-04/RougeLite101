@@ -13,7 +13,6 @@ The weapon floats at the character's face instead of the hand. Player and weapon
 | Player | Drawn into the sprite, darkness 0.53 |
 | Slime_Forest, Slime_Ice, Slime_Magma | Own animated shadow, darkness 0.35 |
 | Old slime, bat, skeletons, tribals, both bosses, chests, shrines | None |
-| Slime King's landing mark | Smooth, opaque circle, much smaller than the king |
 
 Standard: `Slime1_Idle_shadow_0`, or the wider frames `Slime1_Walk_shadow_4` and `_5`, as a child below the character. Shrines draw over every character (order 20) and should sort by height like the rest.
 

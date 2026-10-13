@@ -15,12 +15,12 @@ GameObject:
   - component: {fileID: 7831233603094762531}
   - component: {fileID: 6588066404168825308}
   - component: {fileID: 2028139364825511722}
-  - component: {fileID: 1393045823956214814}
   - component: {fileID: 7197321653074833112}
   - component: {fileID: 3142711620818108195}
   - component: {fileID: 5650279000253913298}
   - component: {fileID: -2209151483412701216}
   - component: {fileID: 1946104170354710869}
+  - component: {fileID: 7111752340428135635}
   m_Layer: 6
   m_Name: SlimeKing
   m_TagString: Untagged
@@ -214,21 +214,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &1393045823956214814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2875232870586230586}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69c6e7f440b05cc488787c7924b7a40c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 2.5
-  stopDistance: 0.5
-  showTargetLine: 0
 --- !u!114 &7197321653074833112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,28 +226,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3e46ce1257692c4a91f35c0c0a1de7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerLayerName: Player
-  detectionRange: 20
-  attackRange: 5
-  behaviourCheckInterval: 0.2
+  attackRange: 6
+  firstAttackDelay: 2
+  pauseBetweenAttacks: 0.6
   jumpChargeDuration: 0.6
   shadowFollowDuration: 1
   shadowStayDuration: 0.5
-  jumpImpactRadius: 1.2
+  landingDuration: 0.6
+  jumpImpactRadius: 2.5
   jumpDamage: 30
   jumpKnockbackForce: 15
-  jumpShadowPrefab: {fileID: 6732982517423490798, guid: 8da2b13d851c5c843beaa59e6b5969fe, type: 3}
+  landingMarkPrefab: {fileID: 1430389435464417261, guid: 8da2b13d851c5c843beaa59e6b5969fe, type: 3}
   jumpCooldown: 5
   projectilePrefab: {fileID: 4450038565501130734, guid: 9bceaafc71e21294897a8c88d8edc242, type: 3}
   projectileCount: 8
   projectileRadius: 2.2
-  delayBeforeLaunch: 1.5
   shakeDuration: 0.6
+  delayBeforeLaunch: 1.5
   shakeCooldown: 5
-  timeBetweenAttacks: 3
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!95 &3142711620818108195
 Animator:
   serializedVersion: 7
@@ -361,6 +342,22 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.3958579, y: 1.4348559}
   m_EdgeRadius: 0
+--- !u!114 &7111752340428135635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2875232870586230586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4337e2df59c75b74382b47c65d07ee88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMover
+  moveSpeed: 2.5
+  bodyRadius: 0
+  hoverHeight: 0
+  hoverSpeed: 2
 --- !u!1 &5253724667409236294
 GameObject:
   m_ObjectHideFlags: 0
