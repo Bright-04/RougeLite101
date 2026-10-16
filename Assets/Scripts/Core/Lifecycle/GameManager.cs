@@ -1,27 +1,31 @@
 using UnityEngine;
 
+/// <summary>
+/// Keeps the player, the UI and the managers alive between scenes. Every scene brings its own copies, so it can be
+/// started alone. When a scene is loaded into a running game, its copies are destroyed here.
+/// </summary>
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance;
+    [SerializeField] private GameObject[] persistentObject;
 
-    [Header("Persistent Objects")]
-    public GameObject[] persistentObject;
+    public static GameManager Instance { get; private set; }
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (Instance != null)
         {
-            //Destroy(gameObject);
-            CleanUpAndDestroy();  //TienHQ: i need this:))
+            DestroyEverything();
             return;
         }
-        else
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        foreach (GameObject persistent in persistentObject)
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-            MarkPersistentObjects();
+            DontDestroyOnLoad(persistent);
         }
     }
+
     private void OnDestroy()
     {
         if (Instance == this)
@@ -30,34 +34,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void MarkPersistentObjects()
+    /// <summary>Ends the game that is running. The main menu then starts from nothing.</summary>
+    public void DestroyEverything()
     {
-        foreach (GameObject obj in persistentObject)
+        foreach (GameObject persistent in persistentObject)
         {
-            if (obj != null)
-            {
-                DontDestroyOnLoad(obj);
-            }
-        }
-    }
-
-    private void CleanUpAndDestroy()
-    {
-        foreach (GameObject obj in persistentObject)
-        {
-            if (obj != null)
-            {
-                Destroy(obj);
-            }
+            Destroy(persistent);
         }
 
         Destroy(gameObject);
     }
-
-    // Cleanup tất cả persistent objects trước khi quit
-    public void CleanupBeforeQuit()
-    {
-        CleanUpAndDestroy();
-    }
-
 }
