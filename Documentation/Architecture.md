@@ -18,7 +18,7 @@ All scripts are in `Assets/Scripts`. A script belongs to the system that owns th
 | `Construction` | Chests | `Chest` |
 | `Enemies` | Health, movement, attacks and bosses | `EnemyHealth`, `EnemyMover`, `EnemyDamage`, `SlimeAI`, `BatAI`, `RangedEnemyAI`, `BossAI` |
 | `Dungeon` | Floor plans, drawing, room fights, routes, themes | `DungeonManager`, `FloorPlanner`, `FloorPainter`, `DungeonRoom` |
-| `Director` | Adaptive difficulty | `DdaTelemetryService`, `DdaScoreCalculator`, `AIDirector` |
+| `Director` | Adaptive difficulty | `AIDirector`, `RoomRecord`, `DdaScoreCalculator` |
 | `Run` | End of a run, stars, the way back to the hub | `RunResultController`, `RunResultSession`, `HubReturn` |
 | `Save` | One save file for everything | `SaveSystem`, `SaveFileStore`, `AutoSaveManager` |
 | `UI` | Showing things. No game rules here | `UiWindow` (pauses the game, Escape closes the top one), `PauseMenu`, `BlessingWindow`, `CombatFeedback`, HUD scripts |
@@ -50,7 +50,7 @@ Enemy attack touches the player -> EnemyDamage applies the difficulty
 ## Adaptive difficulty
 
 ```text
-Room starts -> DdaTelemetryService counts damage, hits, kills and time
+Room starts -> AIDirector.Current counts damage, hits, kills and time in a RoomRecord
 Room cleared -> DdaScoreCalculator gives 0 to 100
 -> AIDirector chooses Assist, Balanced or Challenge
 -> DdaRuntimeModifiers change number, health, damage and speed of the next enemies

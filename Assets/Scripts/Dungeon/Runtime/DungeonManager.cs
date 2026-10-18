@@ -35,11 +35,7 @@ public class DungeonManager : MonoBehaviour
         }
 
         // A new run starts here. Resetting now, not on death, keeps the history exportable after a loss.
-        if (DdaTelemetryService.Instance != null)
-        {
-            DdaTelemetryService.Instance.ResetTelemetry();
-        }
-
+        AIDirector.StartRun();
         GenerateFloor();
     }
 

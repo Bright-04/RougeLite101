@@ -93,21 +93,17 @@ public class DungeonRoom : MonoBehaviour
 
     private IEnumerator Fight()
     {
-        DdaTelemetryService telemetry = DdaTelemetryService.Instance;
+        AIDirector director = AIDirector.Current;
         List<GameObject> prefabs = SpawnRules.ChooseEnemies(
             profile,
-            total => telemetry != null ? telemetry.ScaleSpawnTotal(total, IsBossRoom) : total,
+            total => director.Modifiers.ScaleEnemyCount(total, IsBossRoom),
             random);
         if (prefabs.Count == 0)
         {
             yield break;
         }
 
-        if (telemetry != null)
-        {
-            telemetry.BeginRoom(this, IsBossRoom);
-        }
-
+        director.BeginRoom(name, IsBossRoom, PlayerMovement.Instance.GetComponent<PlayerStats>());
         SetLocked(true);
         yield return new WaitForSeconds(profile.initialDelay);
 
@@ -123,10 +119,7 @@ public class DungeonRoom : MonoBehaviour
         yield return new WaitUntil(() => enemies.TrueForAll(enemy => enemy == null || enemy.IsDead));
 
         SetLocked(false);
-        if (telemetry != null)
-        {
-            telemetry.EndRoom(this);
-        }
+        director.EndRoom();
     }
 
     private void Spawn(GameObject prefab)
@@ -139,11 +132,7 @@ public class DungeonRoom : MonoBehaviour
         }
 
         GameObject instance = Instantiate(prefab, place - bodyCenter, Quaternion.identity, transform);
-        if (DdaTelemetryService.Instance != null)
-        {
-            DdaTelemetryService.Instance.ApplyCurrentProfileToEnemy(instance);
-        }
-
+        AIDirector.Current.Adapt(instance);
         enemies.Add(instance.GetComponentInChildren<EnemyHealth>());
         if (instance.TryGetComponent(out EnemyMover mover))
         {

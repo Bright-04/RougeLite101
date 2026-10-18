@@ -36,7 +36,7 @@ public static class PlayerDamage
         return new HitDamage(Mathf.Max(1, Mathf.RoundToInt(spellDamage + sheet.Get(StatType.AbilityPower))));
     }
 
-    /// <summary>Damages a target. If that worked, the adaptive difficulty and the hit effects hear about it.</summary>
+    /// <summary>Damages a target. If that worked, the hit effects hear about it.</summary>
     public static void Hit(IDamageable target, HitDamage damage)
     {
         if (!target.TakeDamage(damage.Amount))
@@ -44,7 +44,6 @@ public static class PlayerDamage
             return;
         }
 
-        DdaTelemetryService.Instance?.RecordDamageDealt(damage.Amount);
         Landed?.Invoke(target, damage);
     }
 }

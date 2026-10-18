@@ -120,7 +120,7 @@ public class PlayerStats : MonoBehaviour
         float reducedDamage = Mathf.Max(1f, damage - sheet.Get(StatType.Defense));
         CurrentHealth = Mathf.Max(0f, CurrentHealth - reducedDamage);
         damageTimer = damageCooldown;
-        DdaTelemetryService.Instance?.RecordDamageTaken(reducedDamage);
+        AIDirector.Current.RecordDamageTaken(reducedDamage);
         Hurt?.Invoke(this, reducedDamage);
 
         if (CurrentHealth <= 0f)

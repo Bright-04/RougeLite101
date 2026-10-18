@@ -1,48 +1,44 @@
 using UnityEngine;
 
 /// <summary>Rates how well the player did in a room, from 0 (struggling) to 100 (perfect).</summary>
-[System.Serializable]
-public sealed class DdaScoreCalculator
+public static class DdaScoreCalculator
 {
-    [Header("Weights (add up to 1)")]
-    [SerializeField] private float hpWeight = 0.35f;
-    [SerializeField] private float damageTakenWeight = 0.40f;
-    [SerializeField] private float hitsTakenWeight = 0.20f;
-    [SerializeField] private float clearTimeWeight = 0.04f;
-    [SerializeField] private float killWeight = 0.01f;
+    // The weights add up to 1.
+    private const float HealthWeight = 0.35f;
+    private const float DamageWeight = 0.40f;
+    private const float HitsWeight = 0.20f;
+    private const float TimeWeight = 0.04f;
+    private const float KillsWeight = 0.01f;
 
-    [Header("Seconds for the best and worst clear time rating")]
-    [SerializeField] private float normalRoomFastClearSeconds = 20f;
-    [SerializeField] private float normalRoomSlowClearSeconds = 75f;
-    [SerializeField] private float bossRoomFastClearSeconds = 45f;
-    [SerializeField] private float bossRoomSlowClearSeconds = 150f;
+    private static readonly Limits NormalRoom = new Limits(bestSeconds: 20f, worstSeconds: 75f, worstHits: 6f, bestKills: 4f);
+    private static readonly Limits BossRoom = new Limits(bestSeconds: 45f, worstSeconds: 150f, worstHits: 10f, bestKills: 1f);
 
-    [Header("Hits taken for the worst rating")]
-    [SerializeField] private float normalRoomMaxHits = 6f;
-    [SerializeField] private float bossRoomMaxHits = 10f;
-
-    [Header("Kills for the best rating")]
-    [SerializeField] private float normalRoomExpectedKills = 4f;
-    [SerializeField] private float bossRoomExpectedKills = 1f;
-
-    public float Calculate(DdaTelemetryService.RoomTelemetrySample sample)
+    public static float Calculate(RoomRecord room)
     {
-        bool isBoss = sample.isBossRoom;
-        float maxHp = Mathf.Max(1f, sample.playerMaxHp);
-
-        float hpScore = Mathf.Clamp01(sample.playerHpEnd / maxHp);
-        float damageScore = 1f - Mathf.Clamp01(sample.damageTaken / maxHp);
-        float hitsScore = 1f - Mathf.Clamp01(sample.hitsTaken / (isBoss ? bossRoomMaxHits : normalRoomMaxHits));
-        float killScore = Mathf.Clamp01(sample.enemiesKilled / (isBoss ? bossRoomExpectedKills : normalRoomExpectedKills));
-        float clearTimeScore = isBoss
-            ? Mathf.InverseLerp(bossRoomSlowClearSeconds, bossRoomFastClearSeconds, sample.clearTime)
-            : Mathf.InverseLerp(normalRoomSlowClearSeconds, normalRoomFastClearSeconds, sample.clearTime);
+        Limits limits = room.IsBossRoom ? BossRoom : NormalRoom;
 
         return 100f * Mathf.Clamp01(
-            hpScore * hpWeight +
-            damageScore * damageTakenWeight +
-            hitsScore * hitsTakenWeight +
-            clearTimeScore * clearTimeWeight +
-            killScore * killWeight);
+            HealthWeight * Mathf.Clamp01(room.PlayerHealth / room.PlayerMaxHealth) +
+            DamageWeight * (1f - Mathf.Clamp01(room.DamageTaken / room.PlayerMaxHealth)) +
+            HitsWeight * (1f - Mathf.Clamp01(room.HitsTaken / limits.WorstHits)) +
+            TimeWeight * Mathf.InverseLerp(limits.WorstSeconds, limits.BestSeconds, room.Seconds) +
+            KillsWeight * Mathf.Clamp01(room.Kills / limits.BestKills));
+    }
+
+    /// <summary>The values that give the best or the worst rating.</summary>
+    private readonly struct Limits
+    {
+        public readonly float BestSeconds;
+        public readonly float WorstSeconds;
+        public readonly float WorstHits;
+        public readonly float BestKills;
+
+        public Limits(float bestSeconds, float worstSeconds, float worstHits, float bestKills)
+        {
+            BestSeconds = bestSeconds;
+            WorstSeconds = worstSeconds;
+            WorstHits = worstHits;
+            BestKills = bestKills;
+        }
     }
 }

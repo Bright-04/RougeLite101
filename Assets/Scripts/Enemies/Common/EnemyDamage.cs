@@ -15,13 +15,7 @@ public static class EnemyDamage
             return false;
         }
 
-        DdaTelemetryService director = DdaTelemetryService.Instance;
-        if (director != null)
-        {
-            damage = director.currentModifiers.ScaleDamage(damage, isBoss);
-        }
-
-        if (!player.TakeDamage(damage))
+        if (!player.TakeDamage(AIDirector.Current.Modifiers.ScaleDamage(damage, isBoss)))
         {
             return true;
         }

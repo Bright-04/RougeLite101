@@ -1,28 +1,28 @@
-using System;
 using UnityEngine;
 
-/// <summary>How much the adaptive difficulty currently changes rooms and enemies. 1 means no change.</summary>
-[Serializable]
-public class DdaRuntimeModifiers
+/// <summary>How much the adaptive difficulty changes rooms and enemies. 1 means no change.</summary>
+public sealed class DdaRuntimeModifiers
 {
     private const float MinBossMultiplier = 0.8f;
     private const float MaxBossMultiplier = 1.25f;
 
-    public float SpawnMultiplier = 1f;
-    public float HealthMultiplier = 1f;
-    public float DamageMultiplier = 1f;
-    public float SpeedMultiplier = 1f;
+    public float SpawnMultiplier { get; }
+    public float HealthMultiplier { get; }
+    public float DamageMultiplier { get; }
+    public float SpeedMultiplier { get; }
 
-    public DdaRuntimeModifiers()
-    {
-    }
-
-    public DdaRuntimeModifiers(float spawn, float health, float damage, float speed)
+    public DdaRuntimeModifiers(float spawn = 1f, float health = 1f, float damage = 1f, float speed = 1f)
     {
         SpawnMultiplier = spawn;
         HealthMultiplier = health;
         DamageMultiplier = damage;
         SpeedMultiplier = speed;
+    }
+
+    /// <summary>A room with enemies keeps at least one. The number of bosses never changes.</summary>
+    public int ScaleEnemyCount(int count, bool isBossRoom)
+    {
+        return isBossRoom || count <= 0 ? count : Mathf.Max(1, Mathf.RoundToInt(count * SpawnMultiplier));
     }
 
     public float ScaleHealth(float health, bool isBoss)
