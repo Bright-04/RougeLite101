@@ -45,6 +45,7 @@ Enemy attack touches the player -> EnemyDamage applies the difficulty
 - `EnemyHitbox` is for shots and hit areas, `EnemyDamageSource` for touching the body.
 - Shots, blows and routes ask `Walls` or `FloorNavigation` about walls. They do not cast their own rays.
 - `BossAI` chooses a random attack that is ready while the player is near. `SlimeKingAI` and `BnnyAI` only bring the attacks. Every attack shows itself before it hurts.
+- The slimes share one animator, `Slime.controller`. Ice and Magma only override its clips.
 - Everything that must stop on an enemy's death implements `IEnemyBehaviour`.
 
 ## Adaptive difficulty

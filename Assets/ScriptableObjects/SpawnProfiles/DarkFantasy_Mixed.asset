@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DarkFantasy_Mixed
   m_EditorClassIdentifier: 
   entries:
-  - prefab: {fileID: 875806337206470879, guid: 180bb1070612454438b120a3ea20107d, type: 3}
+  - prefab: {fileID: 6305600521460819044, guid: 4b19028c54d6e2b4d945d8a555285196, type: 3}
     minCount: 2
     maxCount: 3
   - prefab: {fileID: 1416822661671252518, guid: 13439e286361eb14f83ed50154d84926, type: 3}

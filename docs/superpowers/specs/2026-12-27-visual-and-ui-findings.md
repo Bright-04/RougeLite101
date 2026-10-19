@@ -8,22 +8,13 @@ The weapon floats at the character's face instead of the hand. Player and weapon
 
 ## Shadows
 
-| Character | Today |
-|---|---|
-| Player | Drawn into the sprite, darkness 0.53 |
-| Slime_Forest, Slime_Ice, Slime_Magma | Own animated shadow, darkness 0.35 |
-| Old slime, bat, skeletons, tribals, both bosses, chests, shrines | None |
-
-Standard: `Slime1_Idle_shadow_0`, or the wider frames `Slime1_Walk_shadow_4` and `_5`, as a child below the character. Shrines draw over every character (order 20) and should sort by height like the rest.
+Every character, chest and shrine has one. Standard for new ones: `Slime1_Idle_shadow_0`, or the wider frames `Slime1_Walk_shadow_4` and `_5`, as a child below the character.
 
 ## Animations
 
 | Fault | Fix with what exists |
 |---|---|
-| Old slime has one animation | `SlimeDeath-Sheet.png` and `idle-Sheet.png`, or replace it with Slime_Forest |
-| New slimes: death animation is cut off, run animation is never used | Longer delay, transitions |
-| Slime_Forest attack left and Slime_Magma death right use wrong frames | Correct the clips |
-| Pixel size differs up to four times (old slime and Slime King fine, player coarse) | Scale, or replace the old slime |
+| Pixel size differs up to four times (Slime King fine, player coarse) | Scale |
 
 No art exists for: player death, hurt and death of bat, skeletons, tribals and bosses, views from above and below for all except the new slimes, a longer bat flight.
 

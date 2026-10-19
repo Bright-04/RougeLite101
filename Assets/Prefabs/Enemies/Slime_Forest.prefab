@@ -534,8 +534,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathKnockbackForce: 20
-  fadeOutDuration: 0.5
-  deathDelay: 0.35
+  fadeOutDuration: 0.4
+  deathDelay: 0.6
   disableAnimatorOnDeath: 0
   fadeRenderers:
   - {fileID: 825872031674786935}

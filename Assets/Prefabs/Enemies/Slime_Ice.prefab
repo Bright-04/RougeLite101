@@ -329,7 +329,7 @@ Animator:
   m_GameObject: {fileID: 6305600521460819044}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c70727a763c1bab42be805559c1f0198, type: 2}
+  m_Controller: {fileID: 22100000, guid: a7cfdb7f11565e245b78d4b5db4e3c17, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -534,8 +534,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathKnockbackForce: 20
-  fadeOutDuration: 0.5
-  deathDelay: 0.35
+  fadeOutDuration: 0.4
+  deathDelay: 0.6
   disableAnimatorOnDeath: 0
   fadeRenderers:
   - {fileID: 825872031674786935}

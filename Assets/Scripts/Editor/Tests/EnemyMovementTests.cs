@@ -8,7 +8,7 @@ public class EnemyMovementTests
 {
     private static readonly string[] Walkers =
     {
-        "Slime", "Bat", "Enemies/Slime_Forest", "Enemies/Slime_Ice", "Enemies/Slime_Magma",
+        "Bat", "Enemies/Slime_Forest", "Enemies/Slime_Ice", "Enemies/Slime_Magma",
         "Enemies/Skeleton Archer", "Enemies/SkeletonMage", "Enemies/TribalArcher", "Enemies/TribalMage"
     };
 

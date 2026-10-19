@@ -107,7 +107,7 @@ public class EnemyHealthTests
             .Where(health => health != null)
             .ToArray();
 
-        Assert.AreEqual(11, enemies.Length);
+        Assert.AreEqual(10, enemies.Length);
         foreach (EnemyHealth enemy in enemies)
         {
             Assert.AreEqual(1, enemy.GetComponents<EnemyDeathNotifier>().Length, enemy.name + ": death notifiers");
