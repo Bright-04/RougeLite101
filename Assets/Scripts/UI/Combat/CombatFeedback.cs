@@ -1,17 +1,15 @@
-using System.Collections;
 using System.Collections.Generic;
 using RougeLite.Combat.Damage;
 using UnityEngine;
 
 /// <summary>
-/// Makes hits felt: numbers, bars above enemies, a very short freeze and a camera shake.
-/// Normal hits stay calm. Only critical hits, kills and hits on the player shake the screen.
+/// Makes hits felt: numbers, bars above enemies, a very short freeze and a moving camera.
+/// HitImpact says how much of it a hit gets.
 /// </summary>
 public class CombatFeedback : MonoBehaviour
 {
-    private const float FreezeTime = 0.05f;
-    private const float StrongHitShake = 0.08f;
-    private const float PlayerHurtShake = 0.16f;
+    // After a freeze time runs at least this long, unless a harder hit lands.
+    private const float FreezeGap = 0.12f;
     private const float CriticalScale = 1.5f;
     private const float NumberSpread = 0.3f;
     private const float PlayerHeadHeight = 1.4f;
@@ -25,7 +23,8 @@ public class CombatFeedback : MonoBehaviour
     private readonly List<DamageNumber> numbers = new List<DamageNumber>();
     private readonly List<EnemyHealthBar> bars = new List<EnemyHealthBar>();
 
-    private Coroutine freeze;
+    private float lastFreeze;
+    private float freezeEnd;
 
     private void OnEnable()
     {
@@ -37,7 +36,15 @@ public class CombatFeedback : MonoBehaviour
     {
         PlayerDamage.Landed -= OnPlayerHit;
         PlayerStats.Hurt -= OnPlayerHurt;
-        EndFreeze();
+        GamePause.IsFrozen = false;
+    }
+
+    private void Update()
+    {
+        if (GamePause.IsFrozen && Time.unscaledTime >= freezeEnd)
+        {
+            GamePause.IsFrozen = false;
+        }
     }
 
     private static Vector3 TopOf(Component target)
@@ -72,16 +79,15 @@ public class CombatFeedback : MonoBehaviour
             ShowBar(enemy);
         }
 
-        if (damage.IsCritical || (enemy != null && enemy.IsDead))
-        {
-            Strike(StrongHitShake);
-        }
+        float share = enemy != null ? (float)damage.Amount / enemy.MaxHealth : 0f;
+        HitImpact impact = HitImpact.OnEnemy(share, damage.IsCritical, enemy != null && enemy.IsDead, enemy is BossHealth);
+        Strike(impact, body.transform.position);
     }
 
     private void OnPlayerHurt(PlayerStats player, float damage)
     {
         ShowNumber(Mathf.RoundToInt(damage), playerHurtColor, 1f, player);
-        Strike(PlayerHurtShake);
+        Strike(HitImpact.OnPlayer(damage / player.MaxHealth), player.transform.position);
     }
 
     private void ShowNumber(int amount, Color color, float scale, Component target)
@@ -109,27 +115,29 @@ public class CombatFeedback : MonoBehaviour
         return free;
     }
 
-    private void Strike(float shake)
+    private void Strike(HitImpact impact, Vector2 target)
     {
-        CameraFollow.Shake(shake);
-
-        // Hits during a freeze do not make it longer, so many hits cannot slow the game down.
-        if (freeze == null)
+        CameraFollow.Shake(impact.Shake);
+        if (PlayerMovement.Instance != null)
         {
-            freeze = StartCoroutine(Freeze());
+            Vector2 direction = target - (Vector2)PlayerMovement.Instance.transform.position;
+            CameraFollow.Kick(direction.normalized * impact.Kick);
         }
+
+        Freeze(impact.Freeze);
     }
 
-    private IEnumerator Freeze()
+    private void Freeze(float seconds)
     {
+        // Many small hits in a row must not slow the game down.
+        float now = Time.unscaledTime;
+        if (now < freezeEnd + FreezeGap && seconds <= lastFreeze)
+        {
+            return;
+        }
+
+        lastFreeze = seconds;
+        freezeEnd = now + seconds;
         GamePause.IsFrozen = true;
-        yield return new WaitForSecondsRealtime(FreezeTime);
-        EndFreeze();
-    }
-
-    private void EndFreeze()
-    {
-        freeze = null;
-        GamePause.IsFrozen = false;
     }
 }

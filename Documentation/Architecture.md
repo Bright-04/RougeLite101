@@ -41,7 +41,8 @@ Enemy attack touches the player -> EnemyDamage applies the difficulty
 -> PlayerStats subtracts defense and handles death
 ```
 
-- `CombatFeedback` only shows things. Critical hits, kills and hits on the player also freeze time for a moment and shake the camera; the shaking can be turned off in the options.
+- `CombatFeedback` only shows things. `HitImpact` holds the numbers: every hit stops time for a moment and moves the camera, more for a larger share of the health, a critical hit, a kill or a boss. The camera movement can be turned off in the options.
+- `Spring` is the one way to let something swing back: camera kicks, weapon recoil, damage numbers.
 - `EnemyHitbox` is for shots and hit areas, `EnemyDamageSource` for touching the body.
 - Shots, blows and routes ask `Walls` or `FloorNavigation` about walls. They do not cast their own rays.
 - `BossAI` chooses a random attack that is ready while the player is near. `SlimeKingAI` and `BnnyAI` only bring the attacks. Every attack shows itself before it hurts.

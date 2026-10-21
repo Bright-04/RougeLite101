@@ -7,9 +7,12 @@ public class DamageNumber : MonoBehaviour
     private const float Lifetime = 0.6f;
     private const float RiseHeight = 0.7f;
     private const float FadeStart = 0.6f;
+    private const float PopSize = 0.5f;
 
     [SerializeField] private TMP_Text text;
 
+    private Spring pop = new Spring(5f, 0.45f);
+    private float baseScale;
     private Vector3 start;
     private float age;
 
@@ -18,7 +21,8 @@ public class DamageNumber : MonoBehaviour
     {
         text.text = number;
         text.color = color;
-        transform.localScale = Vector3.one * scale;
+        baseScale = scale;
+        pop.Release(PopSize);
         start = worldPosition;
         age = 0f;
         gameObject.SetActive(true);
@@ -34,6 +38,10 @@ public class DamageNumber : MonoBehaviour
             gameObject.SetActive(false);
             return;
         }
+
+        // Starts too large and swings to its size.
+        pop.Step(Time.deltaTime);
+        transform.localScale = Vector3.one * (baseScale * (1f + pop.Value));
 
         // Fast at first, then slower.
         float height = RiseHeight * (1f - (1f - progress) * (1f - progress));
