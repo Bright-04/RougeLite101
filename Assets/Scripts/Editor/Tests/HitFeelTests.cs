@@ -1,7 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>Springs and hit weight: the numbers behind how a hit feels.</summary>
+/// <summary>Springs, hit weight and recoil: the numbers behind how a hit feels.</summary>
 public class HitFeelTests
 {
     private const float Frame = 1f / 60f;
@@ -80,5 +80,12 @@ public class HitFeelTests
         Assert.Greater(large.Freeze, small.Freeze);
         Assert.LessOrEqual(deadly.Freeze, 0.12f);
         Assert.LessOrEqual(deadly.Shake, 0.3f);
+    }
+
+    [Test]
+    public void Recoil_IsStrongerForSlowWeapons_ButHasALimit()
+    {
+        Assert.Greater(ProjectileWeapon.RecoilOf(1f), ProjectileWeapon.RecoilOf(0.35f));
+        Assert.AreEqual(ProjectileWeapon.RecoilOf(3f), ProjectileWeapon.RecoilOf(10f));
     }
 }
