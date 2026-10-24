@@ -3,7 +3,6 @@ using RougeLite.Combat.Damage;
 using UnityEngine;
 
 /// <summary>Something in the hub to try weapons and spells on. It never breaks.</summary>
-[RequireComponent(typeof(SpriteRenderer))]
 public sealed class ScarecrowTestDummy : MonoBehaviour, IDamageable
 {
     [SerializeField, Min(0f)] private float flashDuration = 0.1f;
@@ -14,7 +13,7 @@ public sealed class ScarecrowTestDummy : MonoBehaviour, IDamageable
 
     private void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = BodyPicture.Of(this).Renderer;
         originalColor = spriteRenderer.color;
     }
 

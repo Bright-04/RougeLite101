@@ -4,7 +4,6 @@ using UnityEngine.Serialization;
 
 /// <summary>Stays in one place and leaves it only to attack.</summary>
 [RequireComponent(typeof(Rigidbody2D))]
-[RequireComponent(typeof(SpriteRenderer))]
 public class BnnyAI : BossAI
 {
     private static readonly int SlashParameter = Animator.StringToHash("Skill1_Slash");
@@ -56,7 +55,7 @@ public class BnnyAI : BossAI
     protected override void Awake()
     {
         base.Awake();
-        picture = GetComponent<SpriteRenderer>();
+        picture = BodyPicture.Of(this).Renderer;
         home = Center;
     }
 

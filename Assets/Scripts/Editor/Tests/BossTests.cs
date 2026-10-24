@@ -38,7 +38,7 @@ public class BossTests
         BossAI bnny = LoadBoss("Bnny");
         SerializedObject values = new SerializedObject(bnny);
         (Vector2 center, float radius) = SpawnRules.BodyOf(bnny.gameObject);
-        Bounds picture = bnny.GetComponent<SpriteRenderer>().sprite.bounds;
+        Bounds picture = BodyPicture.Of(bnny.transform).Renderer.sprite.bounds;
         float feet = picture.min.y * bnny.transform.localScale.y;
 
         Assert.AreEqual(feet, center.y, 0.6f, "The solid body is not at the feet.");

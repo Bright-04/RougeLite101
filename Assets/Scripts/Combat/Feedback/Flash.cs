@@ -9,20 +9,15 @@ public class Flash : MonoBehaviour
     [SerializeField] private Material flashMaterial;
     [FormerlySerializedAs("restoreDefaultMatTime")]
     [SerializeField] private float duration = 0.1f;
-    [Tooltip("Only needed if the picture is on a child.")]
-    [SerializeField] private SpriteRenderer targetRenderer;
 
+    private SpriteRenderer picture;
     private Material normalMaterial;
     private Coroutine routine;
 
     private void Awake()
     {
-        if (targetRenderer == null)
-        {
-            targetRenderer = GetComponent<SpriteRenderer>();
-        }
-
-        normalMaterial = targetRenderer.sharedMaterial;
+        picture = BodyPicture.Of(this).Renderer;
+        normalMaterial = picture.sharedMaterial;
     }
 
     // Disabling ends the coroutine, so the flash has to end here too.
@@ -43,13 +38,13 @@ public class Flash : MonoBehaviour
         {
             StopCoroutine(routine);
             routine = null;
-            targetRenderer.sharedMaterial = normalMaterial;
+            picture.sharedMaterial = normalMaterial;
         }
     }
 
     private IEnumerator Run()
     {
-        targetRenderer.sharedMaterial = flashMaterial;
+        picture.sharedMaterial = flashMaterial;
         yield return new WaitForSeconds(duration);
         Stop();
     }

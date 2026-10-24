@@ -27,7 +27,7 @@ AnimationClip:
     - time: 0.6666667
       value: {fileID: -8263563164085839366, guid: cbf136112cf7bec48a327aa7a7016a8c, type: 3}
     attribute: m_Sprite
-    path: 
+    path: Picture
     classID: 212
     script: {fileID: 0}
     flags: 2
@@ -39,7 +39,7 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 0
+      path: 3647370773
       attribute: 0
       script: {fileID: 0}
       typeID: 212

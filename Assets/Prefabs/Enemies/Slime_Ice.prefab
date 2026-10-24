@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1362148221972494220}
   - component: {fileID: 825872031674786935}
+  - component: {fileID: 3393781054120694500}
   m_Layer: 6
   m_Name: BodyRenderer
   m_TagString: Untagged
@@ -91,6 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &3393781054120694500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286483769157485673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e638d0ff2937a04ea82ba83f181e1ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BodyPicture
+  feetHeight: -0.08
 --- !u!1 &1581292675892894347
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,7 +506,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   flashMaterial: {fileID: 2100000, guid: 288a9ba680f315742be43afa2a09190a, type: 2}
   duration: 0.1
-  targetRenderer: {fileID: 825872031674786935}
 --- !u!114 &7572886892731458722
 MonoBehaviour:
   m_ObjectHideFlags: 0

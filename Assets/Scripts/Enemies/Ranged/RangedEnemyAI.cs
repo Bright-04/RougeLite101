@@ -41,7 +41,7 @@ public class RangedEnemyAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     {
         mover = GetComponent<EnemyMover>();
         bodyAnimator = GetComponent<Animator>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = BodyPicture.Of(this).Renderer;
         attack = GetComponent<EnemyAttack>();
     }
 

@@ -4,7 +4,6 @@ using UnityEngine;
 /// <summary>Shows that the player was hit: a red moment, then blinking while no other hit counts.</summary>
 [RequireComponent(typeof(PlayerStats))]
 [RequireComponent(typeof(Animator))]
-[RequireComponent(typeof(SpriteRenderer))]
 public class PlayerHurtLook : MonoBehaviour
 {
     private static readonly int HurtParameter = Animator.StringToHash("Hurt");
@@ -23,7 +22,7 @@ public class PlayerHurtLook : MonoBehaviour
     {
         stats = GetComponent<PlayerStats>();
         animator = GetComponent<Animator>();
-        picture = GetComponent<SpriteRenderer>();
+        picture = BodyPicture.Of(this).Renderer;
     }
 
     private void OnEnable()

@@ -3,7 +3,6 @@ using UnityEngine;
 
 /// <summary>Leaves fading pictures of the player behind during a dash.</summary>
 [RequireComponent(typeof(PlayerMovement))]
-[RequireComponent(typeof(SpriteRenderer))]
 public class DashTrail : MonoBehaviour
 {
     [SerializeField] private float interval = 0.04f;
@@ -19,7 +18,7 @@ public class DashTrail : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
-        picture = GetComponent<SpriteRenderer>();
+        picture = BodyPicture.Of(this).Renderer;
     }
 
     private void OnDestroy()
@@ -62,8 +61,8 @@ public class DashTrail : MonoBehaviour
             ghosts.Add(ghost);
         }
 
-        ghost.transform.position = transform.position;
-        ghost.transform.localScale = transform.lossyScale;
+        ghost.transform.position = picture.transform.position;
+        ghost.transform.localScale = picture.transform.lossyScale;
         ghost.sharedMaterial = picture.sharedMaterial;
         ghost.sprite = picture.sprite;
         ghost.flipX = picture.flipX;

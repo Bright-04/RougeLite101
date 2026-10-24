@@ -55,7 +55,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         Body = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
-        picture = GetComponent<SpriteRenderer>();
+        picture = BodyPicture.Of(this).Renderer;
         knockback = GetComponent<Knockback>();
         stats = GetComponent<PlayerStats>();
     }

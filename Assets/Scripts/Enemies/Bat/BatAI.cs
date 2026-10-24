@@ -57,7 +57,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     private void Awake()
     {
         mover = GetComponent<EnemyMover>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = BodyPicture.Of(this).Renderer;
         state = BatAIState.Idle;
     }
 
