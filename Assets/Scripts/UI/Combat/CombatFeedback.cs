@@ -81,13 +81,13 @@ public class CombatFeedback : MonoBehaviour
 
         float share = enemy != null ? (float)damage.Amount / enemy.MaxHealth : 0f;
         HitImpact impact = HitImpact.OnEnemy(share, damage.IsCritical, enemy != null && enemy.IsDead, enemy is BossHealth);
-        Strike(impact, body.transform.position);
+        Strike(impact, body);
     }
 
     private void OnPlayerHurt(PlayerStats player, float damage)
     {
         ShowNumber(Mathf.RoundToInt(damage), playerHurtColor, 1f, player);
-        Strike(HitImpact.OnPlayer(damage / player.MaxHealth), player.transform.position);
+        Strike(HitImpact.OnPlayer(damage / player.MaxHealth), player);
     }
 
     private void ShowNumber(int amount, Color color, float scale, Component target)
@@ -115,12 +115,18 @@ public class CombatFeedback : MonoBehaviour
         return free;
     }
 
-    private void Strike(HitImpact impact, Vector2 target)
+    private void Strike(HitImpact impact, Component target)
     {
+        BodyPicture picture = BodyPicture.Of(target);
+        if (picture != null)
+        {
+            picture.Squash(impact.Squash);
+        }
+
         CameraFollow.Shake(impact.Shake);
         if (PlayerMovement.Instance != null)
         {
-            Vector2 direction = target - (Vector2)PlayerMovement.Instance.transform.position;
+            Vector2 direction = target.transform.position - PlayerMovement.Instance.transform.position;
             CameraFollow.Kick(direction.normalized * impact.Kick);
         }
 

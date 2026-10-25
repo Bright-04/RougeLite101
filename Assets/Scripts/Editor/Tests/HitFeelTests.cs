@@ -66,6 +66,7 @@ public class HitFeelTests
             Assert.Greater(impacts[i].Freeze, impacts[i - 1].Freeze, "freeze " + i);
             Assert.Greater(impacts[i].Shake, impacts[i - 1].Shake, "shake " + i);
             Assert.Greater(impacts[i].Kick, impacts[i - 1].Kick, "kick " + i);
+            Assert.Greater(impacts[i].Squash, impacts[i - 1].Squash, "squash " + i);
         }
     }
 

@@ -42,7 +42,8 @@ Enemy attack touches the player -> EnemyDamage applies the difficulty
 ```
 
 - `CombatFeedback` only shows things. `HitImpact` holds the numbers: every hit stops time for a moment and moves the camera, more for a larger share of the health, a critical hit, a kill or a boss. The camera movement can be turned off in the options.
-- `Spring` is the one way to let something swing back: camera kicks, weapon recoil, damage numbers.
+- `Spring` is the one way to let something swing back: camera kicks, weapon recoil, damage numbers, bodies.
+- Every character is drawn by a `BodyPicture` on a child object. Only that object changes its shape, never the character itself, because its colliders would change too.
 - `EnemyHitbox` is for shots and hit areas, `EnemyDamageSource` for touching the body.
 - Shots, blows and routes ask `Walls` or `FloorNavigation` about walls. They do not cast their own rays.
 - `BossAI` chooses a random attack that is ready while the player is near. `SlimeKingAI` and `BnnyAI` only bring the attacks. Every attack shows itself before it hurts.

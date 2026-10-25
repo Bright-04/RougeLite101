@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
 
     // Closer to the character the mouse gives no clear direction.
     private const float MinAimDistance = 0.01f;
+    private const float DashStretch = 0.2f;
 
     [Tooltip("The aim goes from here to the mouse. These are the shoulders, where the weapon holder is.")]
     [SerializeField] private Transform aimPivot;
@@ -25,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Animator animator;
-    private SpriteRenderer picture;
+    private BodyPicture picture;
     private Knockback knockback;
     private PlayerStats stats;
 
@@ -55,7 +56,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         Body = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
-        picture = BodyPicture.Of(this).Renderer;
+        picture = BodyPicture.Of(this);
         knockback = GetComponent<Knockback>();
         stats = GetComponent<PlayerStats>();
     }
@@ -122,6 +123,10 @@ public class PlayerMovement : MonoBehaviour
         IsDashing = true;
         knockback.ResetState();
         stats.TriggerInvincibility(dashDuration);
+
+        // Longer in the direction of the dash.
+        bool isSideways = Mathf.Abs(dashDirection.x) >= Mathf.Abs(dashDirection.y);
+        picture.Squash(isSideways ? DashStretch : -DashStretch);
     }
 
     private void EndDash()
@@ -147,7 +152,7 @@ public class PlayerMovement : MonoBehaviour
         LastAimDirection = aim.normalized;
         if (Mathf.Abs(aim.x) >= MinAimDistance)
         {
-            picture.flipX = aim.x < 0f;
+            picture.Renderer.flipX = aim.x < 0f;
         }
     }
 }

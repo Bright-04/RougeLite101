@@ -13,6 +13,7 @@ public class SlimeKingAI : BossAI
     private static readonly int ShakeParameter = Animator.StringToHash("Shake");
 
     private const float LandingShake = 0.2f;
+    private const float LandingSquash = 0.25f;
 
     [Header("Jump")]
     [SerializeField] private float jumpChargeDuration = 0.6f;
@@ -100,6 +101,7 @@ public class SlimeKingAI : BossAI
         SetInAir(false);
         Animator.SetTrigger(LandParameter);
         CameraFollow.Shake(LandingShake);
+        BodyPicture.Of(this).Squash(LandingSquash);
         if (HasPlayer && mark.Covers(PlayerCenter, PlayerMovement.Instance.Body.bounds.extents.x))
         {
             EnemyDamage.Hit(PlayerMovement.Instance.gameObject, jumpDamage, true, transform, jumpKnockbackForce);
