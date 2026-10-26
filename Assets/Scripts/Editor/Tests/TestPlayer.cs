@@ -5,6 +5,9 @@ public static class TestPlayer
 {
     public static PlayerStats AddTo(GameObject target)
     {
+        // The difficulty of an earlier test or play session would change the damage.
+        AIDirector.StartRun();
+
         PlayerStats stats = target.AddComponent<PlayerStats>();
         TestItems.SetPrivate(stats, "sheet", CreateSheet());
         stats.RefillHealthAndMana();
