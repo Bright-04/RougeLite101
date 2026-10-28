@@ -297,7 +297,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 50
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -351,8 +351,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -371,10 +371,10 @@ TextureImporter:
       name: ArrowNormal_1
       rect:
         serializedVersion: 2
-        x: 240
+        x: 120
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -393,10 +393,10 @@ TextureImporter:
       name: ArrowNormal_2
       rect:
         serializedVersion: 2
-        x: 480
+        x: 240
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -415,10 +415,10 @@ TextureImporter:
       name: ArrowNormal_3
       rect:
         serializedVersion: 2
-        x: 720
+        x: 360
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -437,10 +437,10 @@ TextureImporter:
       name: ArrowNormal_4
       rect:
         serializedVersion: 2
-        x: 960
+        x: 480
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -459,10 +459,10 @@ TextureImporter:
       name: ArrowNormal_5
       rect:
         serializedVersion: 2
-        x: 1200
+        x: 600
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -481,10 +481,10 @@ TextureImporter:
       name: ArrowNormal_6
       rect:
         serializedVersion: 2
-        x: 1440
+        x: 720
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -503,10 +503,10 @@ TextureImporter:
       name: ArrowNormal_7
       rect:
         serializedVersion: 2
-        x: 1680
+        x: 840
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -525,10 +525,10 @@ TextureImporter:
       name: ArrowNormal_8
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 960
         y: 0
-        width: 240
-        height: 512
+        width: 120
+        height: 256
       alignment: 9
       pivot: {x: 0.5, y: 0.08}
       border: {x: 0, y: 0, z: 0, w: 0}

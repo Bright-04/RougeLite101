@@ -14,7 +14,7 @@ Every character, chest and shrine has one. Standard for new ones: `Slime1_Idle_s
 
 | Fault | Fix with what exists |
 |---|---|
-| Pixel size differs up to four times (Slime King fine, player coarse) | Scale |
+| Player, trees, skeletons and slimes are drawn 1.3 to 2 times coarser than the floor | Needs a closer camera, which shows less of a fight. Left as it is |
 
 No art exists for: player death, hurt and death of bat, skeletons, tribals and bosses, views from above and below for all except the new slimes, a longer bat flight.
 
