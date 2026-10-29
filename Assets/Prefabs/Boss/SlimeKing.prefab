@@ -233,6 +233,7 @@ MonoBehaviour:
   goldReward: 100
   expReward: 10
   bossName: Slime King
+  viewHeight: 4.2
 --- !u!50 &2028139364825511722
 Rigidbody2D:
   serializedVersion: 5

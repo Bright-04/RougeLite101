@@ -195,6 +195,7 @@ MonoBehaviour:
   goldReward: 100
   expReward: 12
   bossName: Bnny
+  viewHeight: 5.6
 --- !u!114 &2954440164730203618
 MonoBehaviour:
   m_ObjectHideFlags: 0

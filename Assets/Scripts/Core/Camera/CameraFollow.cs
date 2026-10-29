@@ -9,10 +9,16 @@ public class CameraFollow : MonoBehaviour
     private const float ShakeSpeed = 28f;
     private const float MaxKick = 0.4f;
 
+    // In units: the boss bar with a little space below it, and how far the player may leave the middle.
+    private const float BossBarHeight = 2.6f;
+    private const float MaxLean = 5f;
+
     [SerializeField, Range(0.01f, 1f)] private float smoothTime = 0.2f;
 
     private static CameraFollow active;
+    private static BossHealth boss;
 
+    private Camera view;
     private Vector3 followed;
     private Vector3 velocity;
     private bool hasSnapped;
@@ -31,6 +37,11 @@ public class CameraFollow : MonoBehaviour
 
     private static bool CanMove => active != null && IsShakeOn;
 
+    private void Awake()
+    {
+        view = GetComponent<Camera>();
+    }
+
     private void OnEnable()
     {
         active = this;
@@ -42,6 +53,20 @@ public class CameraFollow : MonoBehaviour
         {
             active = null;
         }
+    }
+
+    /// <summary>Keeps this boss below the boss bar until the boss dies.</summary>
+    public static void KeepInView(BossHealth newBoss)
+    {
+        boss = newBoss;
+    }
+
+    /// <summary>How far the camera has to go up so that the boss bar does not cover the boss.</summary>
+    /// <param name="topAbovePlayer">Height of the highest point above the player, in units.</param>
+    /// <param name="halfView">Half of the height that the camera shows, in units.</param>
+    public static float LeanFor(float topAbovePlayer, float halfView)
+    {
+        return Mathf.Clamp(topAbovePlayer - (halfView - BossBarHeight), 0f, MaxLean);
     }
 
     /// <summary>Strong shakes also last longer.</summary>
@@ -86,6 +111,11 @@ public class CameraFollow : MonoBehaviour
         }
 
         Vector3 target = new Vector3(player.transform.position.x, player.transform.position.y, transform.position.z);
+        if (boss != null && !boss.IsDead)
+        {
+            target.y += LeanFor(boss.ViewTop - target.y, view.orthographicSize);
+        }
+
         followed = hasSnapped ? Vector3.SmoothDamp(followed, target, ref velocity, smoothTime) : target;
         hasSnapped = true;
         transform.position = followed + ShakeOffset() + KickOffset();

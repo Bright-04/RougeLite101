@@ -6,7 +6,13 @@ public class BossHealth : EnemyHealth
     [Header("Boss")]
     [SerializeField] private string bossName = "Boss";
 
+    [Tooltip("Height of the drawing above the position in its tallest attack. The camera keeps this below the boss bar.")]
+    [SerializeField] private float viewHeight = 4f;
+
     private bool isInvulnerable;
+
+    /// <summary>The highest point that the player has to see.</summary>
+    public float ViewTop => transform.position.y + viewHeight;
 
     protected override bool CanTakeDamage => !isInvulnerable;
 
@@ -25,6 +31,7 @@ public class BossHealth : EnemyHealth
 
     protected override void ShowHealthBar()
     {
+        CameraFollow.KeepInView(this);
         if (BossHealthBar.Instance != null)
         {
             BossHealthBar.Instance.Show(bossName);
