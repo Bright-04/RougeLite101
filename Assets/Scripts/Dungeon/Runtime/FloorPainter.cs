@@ -29,12 +29,18 @@ public class FloorPainter : MonoBehaviour
     private CompositeCollider2D wallCollider;
     private Transform obstacles;
 
+    private Tilemap[] AllMaps => new[] { outside, ground, details, walls, frontWalls };
+
     public Collider2D WallCollider => wallCollider;
 
     public void Paint(FloorPlan plan, FloorGrid grid, FloorArtSO art)
     {
         CreateTilemaps();
         Clear();
+        foreach (Tilemap map in AllMaps)
+        {
+            map.color = art.GroundTint;
+        }
 
         System.Random random = new System.Random(plan.Seed);
         PaintCells(grid, art, random);
@@ -55,7 +61,7 @@ public class FloorPainter : MonoBehaviour
             return;
         }
 
-        foreach (Tilemap map in new[] { outside, ground, details, walls, frontWalls })
+        foreach (Tilemap map in AllMaps)
         {
             map.ClearAllTiles();
         }

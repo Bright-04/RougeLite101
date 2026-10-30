@@ -88,3 +88,8 @@ MonoBehaviour:
     size: {x: 2, y: 2}
   outsideColor: {r: 0.14509805, g: 0.07450981, b: 0.101960786, a: 1}
   outsideObjects: []
+  groundTint: {r: 0.84, g: 0.82, b: 0.92, a: 1}
+  playerLamp:
+    color: {r: 1, g: 0.78, b: 0.5, a: 1}
+    intensity: 0.5
+    radius: 9

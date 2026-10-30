@@ -23,6 +23,15 @@ public class FloorArtSO : ScriptableObject
         public Vector2Int size = new Vector2Int(2, 2);
     }
 
+    [Serializable]
+    public struct Lamp
+    {
+        public Color color;
+        [Min(0f)] public float intensity;
+        [Tooltip("In units.")]
+        [Min(0f)] public float radius;
+    }
+
     [Header("Ground")]
     [SerializeField] private Sprite[] ground;
     [SerializeField] private Sprite[] details;
@@ -42,12 +51,19 @@ public class FloorArtSO : ScriptableObject
     [Tooltip("Optional. Fills the outside, such as trees.")]
     [SerializeField] private Sprite[] outsideObjects;
 
+    [Header("Light")]
+    [Tooltip("Darkens ground and walls, so that characters stand out.")]
+    [SerializeField] private Color groundTint = Color.white;
+    [SerializeField] private Lamp playerLamp;
+
     public IReadOnlyList<Sprite> Ground => ground;
     public IReadOnlyList<Sprite> Details => details;
     public float DetailChance => detailChance;
     public Sprite Door => door;
     public Color OutsideColor => outsideColor;
     public IReadOnlyList<Sprite> OutsideObjects => outsideObjects;
+    public Color GroundTint => groundTint;
+    public Lamp PlayerLamp => playerLamp;
     public Vector2Int PillarSize => pillar.size;
     public Vector2Int[] ObstacleSizes => obstacles.Select(obstacle => obstacle.size).ToArray();
 

@@ -27,8 +27,15 @@ Every fifth floor is a boss floor: start, arena, exit. The other floors have a m
 | Which enemies belong to a group, and how many | The spawn profile in `Assets/ScriptableObjects/SpawnProfiles` |
 | When a group appears | `First Floor` and `First Depth` of the group in the theme |
 | Look of ground, walls, obstacles and doors | The sheet in `Assets/Sprites/Tilemap/Floors` and the asset in `Assets/ScriptableObjects/FloorArt` |
+| How dark ground and walls are, light around the player | `Ground Tint` and `Player Lamp` in the same asset |
 | Room sizes and shapes | `RoomShapes` |
 | The same floor again, to look for a fault | Set `Seed` on the `DungeonManager` in the `Dungeon` scene. The seed of each floor is in the log |
+
+## Light
+
+Only ground and walls are darkened, by tinting their tilemaps. Characters, obstacles and items keep their full colours. Things that glow have a `Light2D` on a child called `Glow`: fire, magic shots, the portal and the statues.
+
+Every scene in which something can glow needs a white global light. Without one, the first light turns everything out of its reach black. `LightTests` checks this.
 
 ## Rules for enemy prefabs
 

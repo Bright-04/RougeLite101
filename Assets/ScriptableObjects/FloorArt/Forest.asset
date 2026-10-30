@@ -80,3 +80,8 @@ MonoBehaviour:
   outsideObjects:
   - {fileID: -2135423478, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
   - {fileID: 1223174307, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
+  groundTint: {r: 0.72, g: 0.8, b: 0.8, a: 1}
+  playerLamp:
+    color: {r: 1, g: 0.93, b: 0.78, a: 1}
+    intensity: 0.35
+    radius: 8

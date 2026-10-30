@@ -16,6 +16,7 @@ public class DungeonManager : MonoBehaviour
     [Header("Scene")]
     [SerializeField] private FloorPainter painter;
     [SerializeField] private Transform roomsParent;
+    [SerializeField] private PlayerLight playerLight;
 
     [Header("Debug")]
     [Tooltip("0 gives a new dungeon every time. Any other number always gives the same one.")]
@@ -73,6 +74,7 @@ public class DungeonManager : MonoBehaviour
         FloorGrid grid = new FloorGrid(Plan);
         FloorNavigation.Current = new FloorNavigation(grid);
         painter.Paint(Plan, grid, theme.art);
+        playerLight.Set(theme.art.PlayerLamp);
 
         System.Random random = new System.Random(Plan.Seed);
         foreach (RoomPlan room in Plan.Rooms)
