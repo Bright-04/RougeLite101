@@ -7,10 +7,7 @@ public class PlayerLight : MonoBehaviour
 {
     public void Set(FloorArtSO.Lamp lamp)
     {
-        Light2D shine = GetComponent<Light2D>();
-        shine.color = lamp.color;
-        shine.intensity = lamp.intensity;
-        shine.pointLightOuterRadius = lamp.radius;
+        lamp.ApplyTo(GetComponent<Light2D>());
     }
 
     private void LateUpdate()

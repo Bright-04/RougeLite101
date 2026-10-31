@@ -85,3 +85,8 @@ MonoBehaviour:
     color: {r: 1, g: 0.93, b: 0.78, a: 1}
     intensity: 0.35
     radius: 8
+  torch: {fileID: 0}
+  torchLamp:
+    color: {r: 0, g: 0, b: 0, a: 0}
+    intensity: 0
+    radius: 0

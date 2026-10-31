@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>The pictures a theme's floors are drawn with. One cell is 16x16 pixels.</summary>
 [CreateAssetMenu(menuName = "Dungeon/Floor Art")]
@@ -30,6 +31,15 @@ public class FloorArtSO : ScriptableObject
         [Min(0f)] public float intensity;
         [Tooltip("In units.")]
         [Min(0f)] public float radius;
+
+        public readonly void ApplyTo(Light2D light)
+        {
+            light.color = color;
+            light.intensity = intensity;
+            light.pointLightOuterRadius = radius;
+            light.pointLightInnerRadius = radius * 0.1f;
+            light.falloffIntensity = 0.6f;
+        }
     }
 
     [Header("Ground")]
@@ -55,6 +65,9 @@ public class FloorArtSO : ScriptableObject
     [Tooltip("Darkens ground and walls, so that characters stand out.")]
     [SerializeField] private Color groundTint = Color.white;
     [SerializeField] private Lamp playerLamp;
+    [Tooltip("Optional. Hangs on the back walls.")]
+    [SerializeField] private Sprite torch;
+    [SerializeField] private Lamp torchLamp;
 
     public IReadOnlyList<Sprite> Ground => ground;
     public IReadOnlyList<Sprite> Details => details;
@@ -64,6 +77,8 @@ public class FloorArtSO : ScriptableObject
     public IReadOnlyList<Sprite> OutsideObjects => outsideObjects;
     public Color GroundTint => groundTint;
     public Lamp PlayerLamp => playerLamp;
+    public Sprite Torch => torch;
+    public Lamp TorchLamp => torchLamp;
     public Vector2Int PillarSize => pillar.size;
     public Vector2Int[] ObstacleSizes => obstacles.Select(obstacle => obstacle.size).ToArray();
 

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
 /// <summary>Draws a floor and gives its walls and obstacles colliders. The colliders come from the drawn tiles.</summary>
@@ -11,6 +12,7 @@ public class FloorPainter : MonoBehaviour
     private const int GroundOrder = -19;
     private const int DetailOrder = -18;
     private const int WallOrder = -17;
+    private const int TorchOrder = -16;
     private const int ObstacleOrder = -16;
     private const int FrontWallOrder = 50;
 
@@ -27,7 +29,7 @@ public class FloorPainter : MonoBehaviour
     private Tilemap walls;
     private Tilemap frontWalls;
     private CompositeCollider2D wallCollider;
-    private Transform obstacles;
+    private Transform objects;
 
     private Tilemap[] AllMaps => new[] { outside, ground, details, walls, frontWalls };
 
@@ -46,6 +48,7 @@ public class FloorPainter : MonoBehaviour
         PaintCells(grid, art, random);
         PaintOutside(grid, art, random);
         PlaceObstacles(plan, art);
+        HangTorches(grid, art);
         UpdateWallCollider();
 
         if (Camera.main != null)
@@ -66,17 +69,17 @@ public class FloorPainter : MonoBehaviour
             map.ClearAllTiles();
         }
 
-        for (int i = obstacles.childCount - 1; i >= 0; i--)
+        for (int i = objects.childCount - 1; i >= 0; i--)
         {
-            GameObject obstacle = obstacles.GetChild(i).gameObject;
-            obstacle.SetActive(false);
+            GameObject child = objects.GetChild(i).gameObject;
+            child.SetActive(false);
             if (Application.isPlaying)
             {
-                Destroy(obstacle);
+                Destroy(child);
             }
             else
             {
-                DestroyImmediate(obstacle);
+                DestroyImmediate(child);
             }
         }
     }
@@ -176,7 +179,7 @@ public class FloorPainter : MonoBehaviour
             {
                 GameObject instance = new GameObject("Obstacle", typeof(SpriteRenderer), typeof(BoxCollider2D));
                 instance.layer = LayerMask.NameToLayer(WallLayer);
-                instance.transform.SetParent(obstacles, false);
+                instance.transform.SetParent(objects, false);
                 instance.transform.position = obstacle.Area.center;
                 instance.GetComponent<BoxCollider2D>().size = obstacle.Area.size - ObstacleGap;
 
@@ -184,6 +187,29 @@ public class FloorPainter : MonoBehaviour
                 spriteRenderer.sprite = art.ObstacleSprite(obstacle.Kind);
                 spriteRenderer.sortingOrder = ObstacleOrder;
             }
+        }
+    }
+
+    private void HangTorches(FloorGrid grid, FloorArtSO art)
+    {
+        if (art.Torch == null)
+        {
+            return;
+        }
+
+        foreach (Vector2Int cell in TorchSpots.Find(grid))
+        {
+            GameObject torch = new GameObject("Torch", typeof(SpriteRenderer), typeof(Light2D), typeof(Flicker));
+            torch.transform.SetParent(objects, false);
+            torch.transform.position = FloorGrid.CenterOf(cell);
+
+            SpriteRenderer spriteRenderer = torch.GetComponent<SpriteRenderer>();
+            spriteRenderer.sprite = art.Torch;
+            spriteRenderer.sortingOrder = TorchOrder;
+
+            Light2D shine = torch.GetComponent<Light2D>();
+            shine.lightType = Light2D.LightType.Point;
+            art.TorchLamp.ApplyTo(shine);
         }
     }
 
@@ -218,8 +244,8 @@ public class FloorPainter : MonoBehaviour
         walls = CreateWallTilemap("Back Walls", wallRoot.transform, WallOrder);
         frontWalls = CreateWallTilemap("Front Walls", wallRoot.transform, FrontWallOrder);
 
-        obstacles = new GameObject("Obstacles").transform;
-        obstacles.SetParent(transform, false);
+        objects = new GameObject("Objects").transform;
+        objects.SetParent(transform, false);
     }
 
     private static Tilemap CreateWallTilemap(string mapName, Transform parent, int order)

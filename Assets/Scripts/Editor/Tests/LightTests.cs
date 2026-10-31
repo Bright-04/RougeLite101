@@ -77,6 +77,37 @@ public class LightTests
         CollectionAssert.AreEquivalent(SortingLayer.layers.Select(layer => layer.id), lights[0].targetSortingLayers);
     }
 
+    [Test]
+    public void TorchesHangApartOnStraightBackWalls()
+    {
+        for (int seed = 0; seed < 20; seed++)
+        {
+            FloorPlan plan = FloorPlanner.Plan(new FloorSettings { Fights = 4 }, seed);
+            FloorGrid grid = new FloorGrid(plan);
+            Vector2Int[] spots = TorchSpots.Find(grid).ToArray();
+
+            Assert.Greater(spots.Length, plan.Rooms.Count / 2, $"seed {seed}");
+            foreach (Vector2Int spot in spots)
+            {
+                foreach (Vector2Int cell in new[] { spot + Vector2Int.left, spot, spot + Vector2Int.right })
+                {
+                    Assert.AreEqual(CellKind.Wall, grid[cell], $"seed {seed}, {cell}");
+                    Assert.AreEqual(WallPart.Top, WallParts.At(grid, cell), $"seed {seed}, {cell}");
+                }
+
+                Assert.IsFalse(spots.Any(other => other.y == spot.y && other.x > spot.x && other.x - spot.x < 4), $"seed {seed}, {spot}");
+            }
+        }
+    }
+
+    [Test]
+    public void OnlyTheDarkThemeHasTorches()
+    {
+        Assert.IsNull(Load("Forest").Torch);
+        Assert.IsNotNull(Load("DarkFantasy").Torch);
+        Assert.Greater(Load("DarkFantasy").TorchLamp.intensity, 0f);
+    }
+
     private static FloorArtSO Load(string theme) =>
         AssetDatabase.LoadAssetAtPath<FloorArtSO>($"Assets/ScriptableObjects/FloorArt/{theme}.asset");
 }
