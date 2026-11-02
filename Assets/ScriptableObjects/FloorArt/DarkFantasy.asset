@@ -98,3 +98,7 @@ MonoBehaviour:
     color: {r: 1, g: 0.6, b: 0.3, a: 1}
     intensity: 1.5
     radius: 6
+  air:
+    color: {r: 1, g: 0.55, b: 0.3, a: 0.8}
+    perSecond: 7
+    drift: {x: 0.1, y: 0.6}

@@ -108,6 +108,12 @@ public class LightTests
         Assert.Greater(Load("DarkFantasy").TorchLamp.intensity, 0f);
     }
 
+    [Test]
+    public void AirHasFewSpecks([Values("Forest", "DarkFantasy")] string theme)
+    {
+        Assert.That(Load(theme).FloatingSpecks.perSecond, Is.InRange(1f, 8f));
+    }
+
     private static FloorArtSO Load(string theme) =>
         AssetDatabase.LoadAssetAtPath<FloorArtSO>($"Assets/ScriptableObjects/FloorArt/{theme}.asset");
 }

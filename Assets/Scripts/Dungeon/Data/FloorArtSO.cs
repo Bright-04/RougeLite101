@@ -42,6 +42,16 @@ public class FloorArtSO : ScriptableObject
         }
     }
 
+    [Serializable]
+    public struct Air
+    {
+        public Color color;
+        [Tooltip("New specks per second in and around the view.")]
+        [Min(0f)] public float perSecond;
+        [Tooltip("Units per second.")]
+        public Vector2 drift;
+    }
+
     [Header("Ground")]
     [SerializeField] private Sprite[] ground;
     [SerializeField] private Sprite[] details;
@@ -69,6 +79,10 @@ public class FloorArtSO : ScriptableObject
     [SerializeField] private Sprite torch;
     [SerializeField] private Lamp torchLamp;
 
+    [Header("Air")]
+    [Tooltip("Tiny specks that float through the view, such as fireflies or embers.")]
+    [SerializeField] private Air air;
+
     public IReadOnlyList<Sprite> Ground => ground;
     public IReadOnlyList<Sprite> Details => details;
     public float DetailChance => detailChance;
@@ -79,6 +93,7 @@ public class FloorArtSO : ScriptableObject
     public Lamp PlayerLamp => playerLamp;
     public Sprite Torch => torch;
     public Lamp TorchLamp => torchLamp;
+    public Air FloatingSpecks => air;
     public Vector2Int PillarSize => pillar.size;
     public Vector2Int[] ObstacleSizes => obstacles.Select(obstacle => obstacle.size).ToArray();
 
