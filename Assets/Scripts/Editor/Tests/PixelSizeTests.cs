@@ -43,6 +43,22 @@ public class PixelSizeTests
     }
 
     [Test]
+    public void NoPictureInTheWorld_IsBlurry()
+    {
+        string[] world = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs" })
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .Where(path => !path.Contains("UI"))
+            .Concat(new[] { "Assets/Scenes/GameHome.unity", "Assets/Scenes/Dungeon.unity" })
+            .ToArray();
+        List<string> blurry = AssetDatabase.GetDependencies(world, true)
+            .Where(path => path.StartsWith("Assets/Sprites/") && !path.StartsWith("Assets/Sprites/UI/"))
+            .Where(path => AssetImporter.GetAtPath(path) is TextureImporter importer && importer.filterMode != FilterMode.Point)
+            .ToList();
+
+        Assert.IsEmpty(blurry, string.Join("\n", blurry));
+    }
+
+    [Test]
     public void SlimeKing_StaysInPlace_BetweenHisAnimations()
     {
         var king = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Boss/SlimeKing.prefab");
