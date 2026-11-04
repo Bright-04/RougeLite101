@@ -206,9 +206,9 @@ TextureImporter:
       name: TilesetVillageAbandoned_3
       rect:
         serializedVersion: 2
-        x: 191
+        x: 192
         y: 15
-        width: 65
+        width: 63
         height: 81
       alignment: 0
       pivot: {x: 0, y: 0}
