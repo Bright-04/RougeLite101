@@ -82,6 +82,12 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        if (stats.IsDead)
+        {
+            StandStill();
+            return;
+        }
+
         PlayerControls controls = InputManager.Instance.Controls;
         walkInput = controls.Movement.Move.ReadValue<Vector2>();
         UpdateAim();
@@ -112,6 +118,15 @@ public class PlayerMovement : MonoBehaviour
         else if (!knockback.gettingKnockedBack)
         {
             rb.MovePosition(rb.position + walkInput * (stats.Get(StatType.MoveSpeed) * Time.fixedDeltaTime));
+        }
+    }
+
+    private void StandStill()
+    {
+        walkInput = Vector2.zero;
+        if (IsDashing)
+        {
+            EndDash();
         }
     }
 

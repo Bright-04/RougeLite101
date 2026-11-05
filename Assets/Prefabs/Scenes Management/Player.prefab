@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: 2119524526681443308}
   - component: {fileID: 1533096510482277811}
   - component: {fileID: 9161571903624263958}
+  - component: {fileID: 942811642446676215}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -459,6 +460,20 @@ MonoBehaviour:
   blinkDelay: 0.2
   blinkInterval: 0.08
   blinkAlpha: 0.45
+--- !u!114 &942811642446676215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918963932709273604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b9e8b06790e31c4ab153e13992b00bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
+  duration: 1.8
+  weaponHolder: {fileID: 101754627609309293}
 --- !u!1 &3247644244558153244
 GameObject:
   m_ObjectHideFlags: 0

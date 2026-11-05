@@ -38,7 +38,7 @@ Weapon or spell hits -> PlayerDamage works out the damage from the StatSheet
 -> PlayerDamage.Landed tells CombatFeedback, which shows the number and the health bar
 
 Enemy attack touches the player -> EnemyDamage applies the difficulty
--> PlayerStats subtracts defense and handles death
+-> PlayerStats subtracts defense. At 0 health PlayerDeath stops the controls, shows the fall and then opens the lose screen
 ```
 
 - `CombatFeedback` only shows things. `HitImpact` holds the numbers: every hit stops time for a moment and moves the camera, more for a larger share of the health, a critical hit, a kill or a boss. The camera movement can be turned off in the options.

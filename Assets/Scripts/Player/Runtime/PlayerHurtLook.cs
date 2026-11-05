@@ -44,6 +44,12 @@ public class PlayerHurtLook : MonoBehaviour
         }
 
         Stop();
+        if (player.CurrentHealth <= 0f)
+        {
+            // The fall starts right away.
+            return;
+        }
+
         animator.SetTrigger(HurtParameter);
         blinking = StartCoroutine(Blink());
     }

@@ -7,6 +7,11 @@ public class PlayerStats : MonoBehaviour
     /// <summary>The player lost health. Tells how much.</summary>
     public static event Action<PlayerStats, float> Hurt;
 
+    public event Action Died;
+
+    /// <summary>The dead player is ready for a new run.</summary>
+    public event Action Revived;
+
     [SerializeField] private EquipmentManager equipmentManager;
     [SerializeField] private ArmorController armorController;
     [SerializeField] private InventoryController inventoryController;
@@ -136,7 +141,7 @@ public class PlayerStats : MonoBehaviour
     /// </summary>
     public void RestoreForHub()
     {
-        IsDead = false;
+        Revive();
         damageTimer = 0f;
         ResetTransientState();
         RebuildBonuses();
@@ -161,7 +166,7 @@ public class PlayerStats : MonoBehaviour
         }
 
         hasLoadedSave = true;
-        IsDead = false;
+        Revive();
         sheet.ClearBonuses();
         sheet.SetProgress(Mathf.RoundToInt(data.level), data.currentExp);
         RefillHealthAndMana();
@@ -180,6 +185,15 @@ public class PlayerStats : MonoBehaviour
         armorController?.ReapplyArmorBuffs();
     }
 
+    private void Revive()
+    {
+        if (IsDead)
+        {
+            IsDead = false;
+            Revived?.Invoke();
+        }
+    }
+
     private void Die()
     {
         IsDead = true;
@@ -188,14 +202,6 @@ public class PlayerStats : MonoBehaviour
             inventoryController.OnPlayerDeath();
         }
 
-        RunResultController runResultController = RunResultController.Instance != null
-            ? RunResultController.Instance
-            : FindAnyObjectByType<RunResultController>(FindObjectsInactive.Include);
-
-        if (runResultController == null || !runResultController.ShowLose(this))
-        {
-            Debug.LogError("PlayerStats: The lose screen could not be shown, so the player returns to the hub.", this);
-            HubReturn.Go();
-        }
+        Died?.Invoke();
     }
 }
