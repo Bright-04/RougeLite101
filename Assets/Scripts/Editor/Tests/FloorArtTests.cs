@@ -41,6 +41,16 @@ public class FloorArtTests
     }
 
     [Test]
+    public void EveryObstacleHasAShadow([Values("Forest", "DarkFantasy")] string theme)
+    {
+        FloorArtSO art = Load(theme);
+        foreach (int kind in Enumerable.Range(0, art.ObstacleSizes.Length).Append(ObstaclePlan.Pillar))
+        {
+            Assert.IsNotNull(art.ObstacleShadow(kind), $"Obstacle {kind}");
+        }
+    }
+
+    [Test]
     public void CollidersMatchTheWalls([Values("Forest", "DarkFantasy")] string theme)
     {
         FloorArtSO art = Load(theme);

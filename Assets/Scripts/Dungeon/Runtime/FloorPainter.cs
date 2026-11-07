@@ -12,6 +12,7 @@ public class FloorPainter : MonoBehaviour
     private const int GroundOrder = -19;
     private const int DetailOrder = -18;
     private const int WallOrder = -17;
+    private const int ShadowOrder = -17;
     private const int TorchOrder = -16;
     private const int ObstacleOrder = -16;
     private const int FrontWallOrder = 50;
@@ -186,6 +187,11 @@ public class FloorPainter : MonoBehaviour
                 SpriteRenderer spriteRenderer = instance.GetComponent<SpriteRenderer>();
                 spriteRenderer.sprite = art.ObstacleSprite(obstacle.Kind);
                 spriteRenderer.sortingOrder = ObstacleOrder;
+
+                SpriteRenderer shadow = new GameObject("Shadow").AddComponent<SpriteRenderer>();
+                shadow.transform.SetParent(instance.transform, false);
+                shadow.sprite = art.ObstacleShadow(obstacle.Kind);
+                shadow.sortingOrder = ShadowOrder;
             }
         }
     }

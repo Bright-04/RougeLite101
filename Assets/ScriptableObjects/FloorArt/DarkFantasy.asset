@@ -81,11 +81,14 @@ MonoBehaviour:
   obstacles:
   - sprite: {fileID: -1386496281, guid: 815f284c8406097408e3cd91588def92, type: 3}
     size: {x: 2, y: 2}
+    shadow: {fileID: 937636785, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   - sprite: {fileID: -1850127219, guid: 815f284c8406097408e3cd91588def92, type: 3}
     size: {x: 2, y: 2}
+    shadow: {fileID: 959189940, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   pillar:
     sprite: {fileID: -1224491575, guid: 815f284c8406097408e3cd91588def92, type: 3}
     size: {x: 2, y: 2}
+    shadow: {fileID: -446260487, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   outsideColor: {r: 0.14509805, g: 0.07450981, b: 0.101960786, a: 1}
   outsideObjects: []
   groundTint: {r: 0.84, g: 0.82, b: 0.92, a: 1}

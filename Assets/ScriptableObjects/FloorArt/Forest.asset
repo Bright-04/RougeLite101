@@ -67,15 +67,20 @@ MonoBehaviour:
   obstacles:
   - sprite: {fileID: 1154970750, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
     size: {x: 4, y: 3}
+    shadow: {fileID: -1459871593, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   - sprite: {fileID: -1544181527, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
     size: {x: 2, y: 2}
+    shadow: {fileID: -1516225988, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   - sprite: {fileID: 1544121768, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
     size: {x: 2, y: 2}
+    shadow: {fileID: -1466659041, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   - sprite: {fileID: -132036199, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
     size: {x: 2, y: 2}
+    shadow: {fileID: -665403989, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   pillar:
     sprite: {fileID: 1233290469, guid: 7deedba27c2721545bb713317ee66b36, type: 3}
     size: {x: 2, y: 2}
+    shadow: {fileID: -1967288647, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   outsideColor: {r: 0.1254902, g: 0.22745098, b: 0.15686275, a: 1}
   outsideObjects:
   - {fileID: -2135423478, guid: 7deedba27c2721545bb713317ee66b36, type: 3}

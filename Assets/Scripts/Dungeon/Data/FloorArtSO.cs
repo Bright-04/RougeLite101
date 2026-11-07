@@ -22,6 +22,8 @@ public class FloorArtSO : ScriptableObject
         public Sprite sprite;
         [Tooltip("Cells the obstacle covers.")]
         public Vector2Int size = new Vector2Int(2, 2);
+        [Tooltip("Lies below the obstacle. Both pictures have the same centre.")]
+        public Sprite shadow;
     }
 
     [Serializable]
@@ -103,8 +105,9 @@ public class FloorArtSO : ScriptableObject
         return wall != null ? wall.sprites : Array.Empty<Sprite>();
     }
 
-    public Sprite ObstacleSprite(int kind)
-    {
-        return kind == ObstaclePlan.Pillar ? pillar.sprite : obstacles[kind].sprite;
-    }
+    public Sprite ObstacleSprite(int kind) => ObstacleOf(kind).sprite;
+
+    public Sprite ObstacleShadow(int kind) => ObstacleOf(kind).shadow;
+
+    private Obstacle ObstacleOf(int kind) => kind == ObstaclePlan.Pillar ? pillar : obstacles[kind];
 }

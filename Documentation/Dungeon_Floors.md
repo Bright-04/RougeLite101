@@ -27,6 +27,7 @@ Every fifth floor is a boss floor: start, arena, exit. The other floors have a m
 | Which enemies belong to a group, and how many | The spawn profile in `Assets/ScriptableObjects/SpawnProfiles` |
 | When a group appears | `First Floor` and `First Depth` of the group in the theme |
 | Look of ground, walls, obstacles and doors | The sheet in `Assets/Sprites/Tilemap/Floors` and the asset in `Assets/ScriptableObjects/FloorArt` |
+| Shadow of an obstacle | `ObstacleShadows` in the same folder, and `Shadow` of the obstacle in the same asset. Every obstacle needs one |
 | How dark ground and walls are, light around the player | `Ground Tint` and `Player Lamp` in the same asset |
 | Torches on the back walls | `Torch` and `Torch Lamp` in the same asset. `TorchSpots` chooses the places |
 | Fireflies, embers | `Air` in the same asset. What all themes share is in `Floating Specks` below the camera of the `Dungeon` scene |
