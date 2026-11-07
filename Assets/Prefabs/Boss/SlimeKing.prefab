@@ -211,8 +211,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathKnockbackForce: 20
+  fallFrames:
+  - {fileID: -8612876814553149622, guid: b46c24d3ccf4de54191e16875a411c79, type: 3}
+  - {fileID: -3924089033018879910, guid: b46c24d3ccf4de54191e16875a411c79, type: 3}
+  - {fileID: 5839589285884090796, guid: b46c24d3ccf4de54191e16875a411c79, type: 3}
+  - {fileID: 1031575352390916503, guid: b46c24d3ccf4de54191e16875a411c79, type: 3}
+  - {fileID: -1698559609953249424, guid: b46c24d3ccf4de54191e16875a411c79, type: 3}
+  - {fileID: 8640614118224718382, guid: b46c24d3ccf4de54191e16875a411c79, type: 3}
+  - {fileID: 1745450845552572642, guid: b46c24d3ccf4de54191e16875a411c79, type: 3}
+  - {fileID: 1977863858927877458, guid: b46c24d3ccf4de54191e16875a411c79, type: 3}
+  fallTime: 1.2
+  fallHeight: 0
+  drawnInFrames: []
+  deathDelay: 0.8
   fadeOutDuration: 0.5
-  deathDelay: 0.1
   disableAnimatorOnDeath: 1
   fadeRenderers: []
 --- !u!114 &6588066404168825308

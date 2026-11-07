@@ -217,8 +217,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeathAnimation
   deathKnockbackForce: 20
+  fallFrames:
+  - {fileID: 1709939345105560988, guid: 093a3ade7320f044f861c5d742af23ca, type: 3}
+  - {fileID: -2644241140633024227, guid: 093a3ade7320f044f861c5d742af23ca, type: 3}
+  - {fileID: 1332975767602789984, guid: 093a3ade7320f044f861c5d742af23ca, type: 3}
+  - {fileID: 7692180224113791329, guid: 093a3ade7320f044f861c5d742af23ca, type: 3}
+  - {fileID: 2390985371247098104, guid: 093a3ade7320f044f861c5d742af23ca, type: 3}
+  - {fileID: 4095560769593156512, guid: 093a3ade7320f044f861c5d742af23ca, type: 3}
+  - {fileID: -1128949953203253732, guid: 093a3ade7320f044f861c5d742af23ca, type: 3}
+  - {fileID: 4323341296637650710, guid: 093a3ade7320f044f861c5d742af23ca, type: 3}
+  fallTime: 0.55
+  fallHeight: 0
+  drawnInFrames: []
+  deathDelay: 0.5
   fadeOutDuration: 0.5
-  deathDelay: 0.1
   disableAnimatorOnDeath: 1
   fadeRenderers: []
 --- !u!114 &4658231687181563871

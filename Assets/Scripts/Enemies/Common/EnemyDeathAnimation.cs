@@ -1,30 +1,44 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// Handles death animation for enemies: knockback + fade out.
-/// </summary>
+/// <summary>The end of an enemy: it is pushed away, falls, lies there for a moment and fades out.</summary>
 public class EnemyDeathAnimation : MonoBehaviour
 {
-    [Header("Death Animation Settings")]
+    // The push works freely for this long. Then the body slows down.
+    private const float FreeSlideTime = 0.1f;
+    private const float SlideDamping = 3f;
+
     [SerializeField] private float deathKnockbackForce = 20f;
-    [SerializeField] private float fadeOutDuration = 0.5f;
+
+    [Header("Fall")]
+    [Tooltip("Shown one after the other. Leave empty if the enemy's animator plays the death.")]
+    [SerializeField] private Sprite[] fallFrames;
+    [SerializeField, Min(0.01f)] private float fallTime = 0.5f;
+    [Tooltip("For flying enemies: units from the body down to its shadow.")]
+    [SerializeField, Min(0f)] private float fallHeight;
+    [Tooltip("Pictures that the frames already contain, such as a bow.")]
+    [SerializeField] private SpriteRenderer[] drawnInFrames;
+
+    [Header("Fade")]
+    [Tooltip("Seconds the body lies there. Without frames this is also the time for the animator.")]
     [SerializeField] private float deathDelay = 0.1f;
+    [SerializeField] private float fadeOutDuration = 0.5f;
     [SerializeField] private bool disableAnimatorOnDeath = true;
+    [Tooltip("Empty fades every picture.")]
     [SerializeField] private SpriteRenderer[] fadeRenderers;
 
-    private SpriteRenderer[] resolvedFadeRenderers;
     private Rigidbody2D rb;
-    private Collider2D[] colliders;
     private bool isDying;
+
+    public bool HasFall => fallFrames != null && fallFrames.Length > 0;
 
     private void Awake()
     {
-        resolvedFadeRenderers = fadeRenderers != null && fadeRenderers.Length > 0
-            ? fadeRenderers
-            : GetComponentsInChildren<SpriteRenderer>(true);
         rb = GetComponent<Rigidbody2D>();
-        colliders = GetComponentsInChildren<Collider2D>(true);
+        if (fadeRenderers == null || fadeRenderers.Length == 0)
+        {
+            fadeRenderers = GetComponentsInChildren<SpriteRenderer>(true);
+        }
     }
 
     public void PlayDeathAnimation(Transform damageSource)
@@ -38,76 +52,85 @@ public class EnemyDeathAnimation : MonoBehaviour
         DisableEnemyBehavior();
 
         // Nothing touches the body any more, except the walls that stop it.
-        foreach (Collider2D col in colliders)
+        foreach (Collider2D col in GetComponentsInChildren<Collider2D>(true))
         {
             col.enabled = !col.isTrigger;
             col.excludeLayers = ~Walls.Layers;
         }
 
-        StartCoroutine(DeathSequence(damageSource));
+        PushAwayFrom(damageSource);
+        StartCoroutine(SlowDown());
+        StartCoroutine(FallAndFade());
     }
 
-    private IEnumerator DeathSequence(Transform damageSource)
+    private void PushAwayFrom(Transform damageSource)
     {
         if (rb != null && damageSource != null)
         {
-            Vector2 knockbackDirection = (transform.position - damageSource.position).normalized;
             rb.linearVelocity = Vector2.zero;
-            rb.AddForce(knockbackDirection * deathKnockbackForce, ForceMode2D.Impulse);
+            rb.AddForce((transform.position - damageSource.position).normalized * deathKnockbackForce, ForceMode2D.Impulse);
+        }
+    }
+
+    private IEnumerator SlowDown()
+    {
+        yield return new WaitForSeconds(FreeSlideTime);
+        while (rb != null)
+        {
+            rb.linearVelocity *= Mathf.Exp(-SlideDamping * Time.deltaTime);
+            yield return null;
+        }
+    }
+
+    private IEnumerator FallAndFade()
+    {
+        if (HasFall)
+        {
+            yield return Fall();
         }
 
         yield return new WaitForSeconds(deathDelay);
+        yield return Fade();
+        Destroy(gameObject);
+    }
 
-        float elapsedTime = 0f;
-        Color[] startColors = new Color[resolvedFadeRenderers.Length];
-        Color[] targetColors = new Color[resolvedFadeRenderers.Length];
-        for (int i = 0; i < resolvedFadeRenderers.Length; i++)
+    private IEnumerator Fall()
+    {
+        foreach (SpriteRenderer part in drawnInFrames)
         {
-            SpriteRenderer fadeRenderer = resolvedFadeRenderers[i];
-            if (fadeRenderer == null)
-            {
-                continue;
-            }
-
-            startColors[i] = fadeRenderer.color;
-            targetColors[i] = new Color(startColors[i].r, startColors[i].g, startColors[i].b, 0f);
+            part.enabled = false;
         }
 
-        while (elapsedTime < fadeOutDuration)
+        BodyPicture body = BodyPicture.Of(this);
+        for (float time = 0f; time < fallTime; time += Time.deltaTime)
         {
-            elapsedTime += Time.deltaTime;
-            float t = elapsedTime / fadeOutDuration;
-            for (int i = 0; i < resolvedFadeRenderers.Length; i++)
+            float progress = time / fallTime;
+            body.Renderer.sprite = fallFrames[(int)(progress * fallFrames.Length)];
+            body.Drop = fallHeight * progress * progress;
+            yield return null;
+        }
+
+        body.Renderer.sprite = fallFrames[fallFrames.Length - 1];
+        body.Drop = fallHeight;
+    }
+
+    private IEnumerator Fade()
+    {
+        float[] alphas = System.Array.ConvertAll(fadeRenderers, picture => picture != null ? picture.color.a : 0f);
+        for (float time = 0f; time < fadeOutDuration; time += Time.deltaTime)
+        {
+            for (int i = 0; i < fadeRenderers.Length; i++)
             {
-                SpriteRenderer fadeRenderer = resolvedFadeRenderers[i];
-                if (fadeRenderer == null)
+                if (fadeRenderers[i] != null)
                 {
-                    continue;
+                    Color color = fadeRenderers[i].color;
+                    color.a = alphas[i] * (1f - time / fadeOutDuration);
+                    fadeRenderers[i].color = color;
                 }
-
-                fadeRenderer.color = Color.Lerp(startColors[i], targetColors[i], t);
-            }
-
-            if (rb != null)
-            {
-                rb.linearVelocity *= 0.95f;
             }
 
             yield return null;
         }
-
-        for (int i = 0; i < resolvedFadeRenderers.Length; i++)
-        {
-            SpriteRenderer fadeRenderer = resolvedFadeRenderers[i];
-            if (fadeRenderer == null)
-            {
-                continue;
-            }
-
-            fadeRenderer.color = targetColors[i];
-        }
-
-        Destroy(gameObject);
     }
 
     private void DisableEnemyBehavior()

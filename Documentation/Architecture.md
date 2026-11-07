@@ -50,6 +50,7 @@ Enemy attack touches the player -> EnemyDamage applies the difficulty
 - `BossAI` chooses a random attack that is ready while the player is near. `SlimeKingAI` and `BnnyAI` only bring the attacks. Every attack shows itself before it hurts.
 - The slimes share one animator, `Slime.controller`. Ice and Magma only override its clips.
 - Everything that must stop on an enemy's death implements `IEnemyBehaviour`.
+- `EnemyDeathAnimation` shows the drawn fall of an enemy (`Fall Frames` on the prefab). Slimes play theirs with the animator.
 
 ## Adaptive difficulty
 

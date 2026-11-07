@@ -29,6 +29,9 @@ public class BodyPicture : MonoBehaviour
         }
     }
 
+    /// <summary>How far the body has fallen from its normal height, in units.</summary>
+    public float Drop { get; set; }
+
     public static BodyPicture Of(Component character)
     {
         return character.GetComponentInChildren<BodyPicture>(true);
@@ -48,7 +51,8 @@ public class BodyPicture : MonoBehaviour
         flatness = Mathf.Clamp(flatness, -MaxSquash, MaxSquash);
         float height = 1f - flatness;
         transform.localScale = new Vector3(1f + flatness, height, 1f);
-        transform.localPosition = restPosition.Value + Vector3.up * (feetHeight * (1f - height));
+        float drop = Drop != 0f ? Drop / transform.parent.lossyScale.y : 0f;
+        transform.localPosition = restPosition.Value + Vector3.up * (feetHeight * (1f - height) - drop);
     }
 
     // Uses real time, so the body is out of shape while a hit stops the game.

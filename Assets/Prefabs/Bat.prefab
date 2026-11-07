@@ -225,8 +225,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathKnockbackForce: 15
+  fallFrames:
+  - {fileID: -1377770686574035113, guid: 95e432672fd722f42a5bf489bc3f7fb8, type: 3}
+  - {fileID: -8864719341357154723, guid: 95e432672fd722f42a5bf489bc3f7fb8, type: 3}
+  - {fileID: 2238212109230506938, guid: 95e432672fd722f42a5bf489bc3f7fb8, type: 3}
+  - {fileID: -1458318917122892610, guid: 95e432672fd722f42a5bf489bc3f7fb8, type: 3}
+  - {fileID: -2983515327005561975, guid: 95e432672fd722f42a5bf489bc3f7fb8, type: 3}
+  - {fileID: 9083426207347172076, guid: 95e432672fd722f42a5bf489bc3f7fb8, type: 3}
+  fallTime: 0.45
+  fallHeight: 1.1
+  drawnInFrames: []
+  deathDelay: 0.4
   fadeOutDuration: 0.5
-  deathDelay: 0.1
   disableAnimatorOnDeath: 1
   fadeRenderers: []
 --- !u!114 &6015503423634172880
