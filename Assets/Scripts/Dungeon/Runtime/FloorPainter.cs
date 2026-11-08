@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -48,6 +49,7 @@ public class FloorPainter : MonoBehaviour
         System.Random random = new System.Random(plan.Seed);
         PaintCells(grid, art, random);
         PaintOutside(grid, art, random);
+        PaintRock(grid, art, random);
         PlaceObstacles(plan, art);
         HangTorches(grid, art);
         UpdateWallCollider();
@@ -102,7 +104,8 @@ public class FloorPainter : MonoBehaviour
             {
                 WallPart part = WallParts.At(grid, cell);
                 Tilemap map = IsInFront(part) ? frontWalls : walls;
-                map.SetTile(position, TileFor(Choose(art.Wall(part), random)));
+                IReadOnlyList<Sprite> upper = UpperWallAt(grid, cell, art);
+                map.SetTile(position, TileFor(Choose(upper.Count > 0 ? upper : art.Wall(part), random)));
             }
         }
     }
@@ -157,6 +160,58 @@ public class FloorPainter : MonoBehaviour
         }
 
         outside.SetTiles(positions.ToArray(), chosen.ToArray());
+    }
+
+    // Lies on the ground tilemap, because it needs no colliders. Nobody gets there.
+    private void PaintRock(FloorGrid grid, FloorArtSO art, System.Random random)
+    {
+        if (art.Rock.Count == 0)
+        {
+            return;
+        }
+
+        RectInt area = new RectInt(grid.Bounds.position - OutsideMargin, grid.Bounds.size + 2 * OutsideMargin);
+        float[,] strengths = RockFade.Strengths(grid, area);
+        List<TileChangeData> changes = new List<TileChangeData>();
+        foreach (Vector2Int cell in area.allPositionsWithin)
+        {
+            if (grid[cell] != CellKind.Outside)
+            {
+                continue;
+            }
+
+            IReadOnlyList<Sprite> upper = UpperWallAt(grid, cell, art);
+            Vector2Int index = cell - area.position;
+            Color color = new Color(1f, 1f, 1f, strengths[index.x, index.y]);
+            Tile tile = TileFor(Choose(upper.Count > 0 ? upper : art.Rock, random));
+            changes.Add(new TileChangeData((Vector3Int)cell, tile, color, Matrix4x4.identity));
+        }
+
+        ground.SetTiles(changes.ToArray(), true);
+    }
+
+    /// <summary>The second row of a back wall, if the cell is right above one.</summary>
+    private static IReadOnlyList<Sprite> UpperWallAt(FloorGrid grid, Vector2Int cell, FloorArtSO art)
+    {
+        Vector2Int below = cell + Vector2Int.down;
+        if (art.UpperWall.Count == 0 || grid.IsInside(cell) || grid[below] != CellKind.Wall)
+        {
+            return Array.Empty<Sprite>();
+        }
+
+        WallPart part = WallParts.At(grid, below);
+        switch (part)
+        {
+            case WallPart.Top:
+            case WallPart.BlockBottomLeft:
+            case WallPart.BlockBottomRight:
+                return art.UpperWall;
+            case WallPart.CornerTopLeft:
+            case WallPart.CornerTopRight:
+                return grid[cell] == CellKind.Outside ? art.Wall(part) : Array.Empty<Sprite>();
+            default:
+                return Array.Empty<Sprite>();
+        }
     }
 
     private static bool IsOutside(FloorGrid grid, RectInt area)

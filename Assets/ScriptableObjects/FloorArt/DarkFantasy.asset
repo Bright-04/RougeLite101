@@ -77,6 +77,11 @@ MonoBehaviour:
   - part: 11
     sprites:
     - {fileID: -604675191, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  upperWall:
+  - {fileID: 1454678900, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 919482429, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1754013561, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1655723813, guid: 815f284c8406097408e3cd91588def92, type: 3}
   door: {fileID: 1512535128, guid: 815f284c8406097408e3cd91588def92, type: 3}
   obstacles:
   - sprite: {fileID: -1386496281, guid: 815f284c8406097408e3cd91588def92, type: 3}
@@ -91,6 +96,11 @@ MonoBehaviour:
     shadow: {fileID: -446260487, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
   outsideColor: {r: 0.14509805, g: 0.07450981, b: 0.101960786, a: 1}
   outsideObjects: []
+  rock:
+  - {fileID: -1861211473, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: -19066282, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1571447109, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 911294154, guid: 815f284c8406097408e3cd91588def92, type: 3}
   groundTint: {r: 0.84, g: 0.82, b: 0.92, a: 1}
   playerLamp:
     color: {r: 1, g: 0.78, b: 0.5, a: 1}

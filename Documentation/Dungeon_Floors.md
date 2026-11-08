@@ -29,6 +29,7 @@ Every fifth floor is a boss floor: start, arena, exit. The other floors have a m
 | Look of ground, walls, obstacles and doors | The sheet in `Assets/Sprites/Tilemap/Floors` and the asset in `Assets/ScriptableObjects/FloorArt` |
 | Shadow of an obstacle | `ObstacleShadows` in the same folder, and `Shadow` of the obstacle in the same asset. Every obstacle needs one |
 | How dark ground and walls are, light around the player | `Ground Tint` and `Player Lamp` in the same asset |
+| Rock around the rooms, second row of the back walls | `Rock` and `Upper Wall` in the same asset. Both are optional. `RockFade` decides how far the rock can be seen |
 | Torches on the back walls | `Torch` and `Torch Lamp` in the same asset. `TorchSpots` chooses the places |
 | Fireflies, embers | `Air` in the same asset. What all themes share is in `Floating Specks` below the camera of the `Dungeon` scene |
 | Room sizes and shapes | `RoomShapes` |

@@ -62,6 +62,8 @@ public class FloorArtSO : ScriptableObject
 
     [Header("Walls")]
     [SerializeField] private WallSprites[] walls;
+    [Tooltip("Optional. A second row on top of the back walls.")]
+    [SerializeField] private Sprite[] upperWall = Array.Empty<Sprite>();
     [SerializeField] private Sprite door;
 
     [Header("Obstacles")]
@@ -72,6 +74,8 @@ public class FloorArtSO : ScriptableObject
     [SerializeField] private Color outsideColor = Color.black;
     [Tooltip("Optional. Fills the outside, such as trees.")]
     [SerializeField] private Sprite[] outsideObjects;
+    [Tooltip("Optional. Fills the outside and fades away from the rooms.")]
+    [SerializeField] private Sprite[] rock = Array.Empty<Sprite>();
 
     [Header("Light")]
     [Tooltip("Darkens ground and walls, so that characters stand out.")]
@@ -88,9 +92,11 @@ public class FloorArtSO : ScriptableObject
     public IReadOnlyList<Sprite> Ground => ground;
     public IReadOnlyList<Sprite> Details => details;
     public float DetailChance => detailChance;
+    public IReadOnlyList<Sprite> UpperWall => upperWall;
     public Sprite Door => door;
     public Color OutsideColor => outsideColor;
     public IReadOnlyList<Sprite> OutsideObjects => outsideObjects;
+    public IReadOnlyList<Sprite> Rock => rock;
     public Color GroundTint => groundTint;
     public Lamp PlayerLamp => playerLamp;
     public Sprite Torch => torch;

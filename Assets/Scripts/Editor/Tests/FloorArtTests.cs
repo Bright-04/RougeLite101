@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class FloorArtTests
 {
@@ -51,17 +52,53 @@ public class FloorArtTests
     }
 
     [Test]
+    public void DarkBackWalls_AreTwoCellsHigh()
+    {
+        PaintFloor("DarkFantasy", 3, (art, grid, painter) =>
+        {
+            int backWalls = 0;
+            foreach (Vector2Int cell in grid.Bounds.allPositionsWithin)
+            {
+                Vector2Int above = cell + Vector2Int.up;
+                if (grid[cell] == CellKind.Wall && WallParts.At(grid, cell) == WallPart.Top && !grid.IsInside(above))
+                {
+                    backWalls++;
+                    CollectionAssert.Contains(art.UpperWall, SpriteAt(painter, above), $"{above}");
+                }
+            }
+
+            Assert.Greater(backWalls, 0);
+        });
+    }
+
+    [Test]
+    public void DarkOutside_IsRockThatFades()
+    {
+        PaintFloor("DarkFantasy", 3, (art, grid, painter) =>
+        {
+            Tilemap ground = painter.transform.Find("Ground").GetComponent<Tilemap>();
+            RectInt bounds = grid.Bounds;
+            for (int x = bounds.xMin - 18; x < bounds.xMax + 18; x++)
+            {
+                for (int y = bounds.yMin - 10; y < bounds.yMax + 10; y++)
+                {
+                    Assert.IsNotNull(SpriteAt(painter, new Vector2Int(x, y)), $"({x}, {y})");
+                }
+            }
+
+            Vector2Int side = Enumerable.Range(bounds.yMin, bounds.height)
+                .Select(y => new Vector2Int(bounds.xMin, y))
+                .First(cell => grid[cell] == CellKind.Wall);
+            Assert.AreEqual(1f, ground.GetColor((Vector3Int)(side + Vector2Int.left)).a, 0.01f);
+            Assert.Less(ground.GetColor((Vector3Int)(side + Vector2Int.left * 12)).a, 0.2f);
+        });
+    }
+
+    [Test]
     public void CollidersMatchTheWalls([Values("Forest", "DarkFantasy")] string theme)
     {
-        FloorArtSO art = Load(theme);
-        GameObject host = new GameObject("Painter", typeof(FloorPainter));
-        try
+        PaintFloor(theme, 3, (art, grid, painter) =>
         {
-            FloorPlan plan = FloorPlanner.Plan(new FloorSettings { Fights = 4, ObstacleSizes = art.ObstacleSizes, PillarSize = art.PillarSize }, 3);
-            FloorGrid grid = new FloorGrid(plan);
-            FloorPainter painter = host.GetComponent<FloorPainter>();
-            painter.Paint(plan, grid, art);
-
             foreach (Vector2Int cell in grid.Bounds.allPositionsWithin)
             {
                 // The collider is made of several pieces. A point exactly between two of them hits none, so one miss is fine.
@@ -75,12 +112,45 @@ public class FloorArtTests
                     Assert.AreEqual(0, hits, $"{cell}");
                 }
             }
+        });
+    }
 
-            Assert.AreEqual(plan.Rooms.Sum(room => room.Obstacles.Count), host.GetComponentsInChildren<BoxCollider2D>().Length);
+    [Test]
+    public void EveryPlannedObstacleIsPlaced([Values("Forest", "DarkFantasy")] string theme)
+    {
+        FloorPlan plan = PlanFor(Load(theme), 3);
+        PaintFloor(theme, 3, (art, grid, painter) =>
+            Assert.AreEqual(plan.Rooms.Sum(room => room.Obstacles.Count), painter.GetComponentsInChildren<BoxCollider2D>().Length));
+    }
+
+    private static FloorPlan PlanFor(FloorArtSO art, int seed) =>
+        FloorPlanner.Plan(new FloorSettings { Fights = 4, ObstacleSizes = art.ObstacleSizes, PillarSize = art.PillarSize }, seed);
+
+    private static void PaintFloor(string theme, int seed, Action<FloorArtSO, FloorGrid, FloorPainter> check)
+    {
+        FloorArtSO art = Load(theme);
+        GameObject host = new GameObject("Painter", typeof(FloorPainter));
+        try
+        {
+            FloorPlan plan = PlanFor(art, seed);
+            FloorGrid grid = new FloorGrid(plan);
+            FloorPainter painter = host.GetComponent<FloorPainter>();
+            painter.Paint(plan, grid, art);
+            check(art, grid, painter);
         }
         finally
         {
             UnityEngine.Object.DestroyImmediate(host);
         }
+    }
+
+    private static Sprite SpriteAt(FloorPainter painter, Vector2Int cell)
+    {
+        // The last tilemap with a tile there is the one in front.
+        return painter.GetComponentsInChildren<Tilemap>()
+            .Where(map => map.HasTile((Vector3Int)cell))
+            .OrderBy(map => map.GetComponent<TilemapRenderer>().sortingOrder)
+            .Select(map => map.GetSprite((Vector3Int)cell))
+            .LastOrDefault();
     }
 }
