@@ -67,10 +67,21 @@ public class PlayerRecoveryTests
         Assert.AreEqual(5f, (float)typeof(PlayerStats).GetField("damageTimer", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(stats));
     }
 
-    [Test]
-    public void Defense_LowersDamage_ButEveryHitHurts()
+    [TestCase(0f, 90f)]
+    [TestCase(25f, 95f)]
+    [TestCase(75f, 97.5f)]
+    [TestCase(-25f, 85f)]
+    public void Defense_TakesAShareOfEveryHit(float defense, float healthLeft)
     {
-        stats.AddBonus(StatType.Defense, 50f);
+        stats.AddBonus(StatType.Defense, defense);
+        stats.TakeDamage(10f);
+        Assert.AreEqual(healthLeft, stats.CurrentHealth, 0.001f);
+    }
+
+    [Test]
+    public void EveryHitHurts()
+    {
+        stats.AddBonus(StatType.Defense, 1000f);
         stats.TakeDamage(10f);
         Assert.AreEqual(99f, stats.CurrentHealth);
     }

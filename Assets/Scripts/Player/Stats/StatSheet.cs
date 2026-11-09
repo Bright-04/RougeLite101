@@ -8,6 +8,9 @@ using UnityEngine;
 [Serializable]
 public class StatSheet
 {
+    // With this much defense a hit does half its damage.
+    private const float HalvingDefense = 25f;
+
     [SerializeField] private StatValues baseValues = new StatValues();
     [SerializeField] private StatValues growthPerLevel = new StatValues();
 
@@ -48,6 +51,17 @@ public class StatSheet
     public float Get(StatType stat)
     {
         return Limit(stat, baseValues[stat] + growthPerLevel[stat] * Level + bonuses[stat]);
+    }
+
+    /// <summary>
+    /// What is left of a hit. Every point of defense helps, but none makes the player immune.
+    /// Defense below zero raises the damage, up to twice as much.
+    /// </summary>
+    public float DamageAfterDefense(float damage)
+    {
+        float defense = Get(StatType.Defense);
+        float share = HalvingDefense / (HalvingDefense + Mathf.Abs(defense));
+        return damage * (defense >= 0f ? share : 2f - share);
     }
 
     public void AddBonus(StatType stat, float amount)

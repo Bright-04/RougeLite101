@@ -122,7 +122,7 @@ public class PlayerStats : MonoBehaviour
             return false;
         }
 
-        float reducedDamage = Mathf.Max(1f, damage - sheet.Get(StatType.Defense));
+        float reducedDamage = Mathf.Max(1f, sheet.DamageAfterDefense(damage));
         CurrentHealth = Mathf.Max(0f, CurrentHealth - reducedDamage);
         damageTimer = damageCooldown;
         AIDirector.Current.RecordDamageTaken(reducedDamage);
