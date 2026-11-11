@@ -14,17 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuffSO
   buffName: War
   modifiersData:
-  - statModifier: {fileID: 11400000, guid: a383538e6c191484fb288c210e74a149, type: 2}
-    value: 0.2
-  - statModifier: {fileID: 11400000, guid: 9c20b747caade794487bd1f202cb294e, type: 2}
-    value: 0.5
-  - statModifier: {fileID: 11400000, guid: f1fa5a31f0a30e1418c6e63144e9b296, type: 2}
-    value: -50
-  - statModifier: {fileID: 11400000, guid: 889ee5822107d38479bb48f31d70060a, type: 2}
-    value: 20
   - statModifier: {fileID: 11400000, guid: f6853c18de970e341a69030fc167869a, type: 2}
-    value: 20
-  - statModifier: {fileID: 11400000, guid: e05a11d36dda7bd4e97a3134200f7cb4, type: 2}
-    value: 30
-  - statModifier: {fileID: 11400000, guid: 34326e805d7f3cf4d80794fb1ee272ed, type: 2}
-    value: 30
+    value: 6
+  - statModifier: {fileID: 11400000, guid: a383538e6c191484fb288c210e74a149, type: 2}
+    value: 0.1
+  - statModifier: {fileID: 11400000, guid: 9c20b747caade794487bd1f202cb294e, type: 2}
+    value: 0.25
+  - statModifier: {fileID: 11400000, guid: f1fa5a31f0a30e1418c6e63144e9b296, type: 2}
+    value: -15

@@ -366,4 +366,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad55ec7463a80f444ab064ee739cd3af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuffStatue
-  buff: {fileID: 11400000, guid: 479d441a23ff6c24784ba0189a0dce68, type: 2}
+  buff: {fileID: 11400000, guid: d4386c6d9d8df2944913da24f4d1df87, type: 2}

@@ -125,12 +125,31 @@ public class PlayerRecoveryTests
         BuffSO war = AssetDatabase.LoadAssetAtPath<BuffSO>("Assets/ScriptableObjects/Buff/War.asset");
         PlayerStatModifierSO.ApplyAll(war.modifiersData, playerObject);
 
-        Assert.AreEqual(0.3f, stats.Get(StatType.CritChance), 0.0001f);
-        Assert.AreEqual(2f, stats.Get(StatType.CritDamage), 0.0001f);
-        Assert.AreEqual(50f, stats.MaxHealth);
-        Assert.AreEqual(24f, stats.Get(StatType.AttackDamage));
-        Assert.AreEqual(25f, stats.Get(StatType.AbilityPower));
-        Assert.AreEqual(30f, stats.Get(StatType.Defense));
+        Assert.AreEqual(0.2f, stats.Get(StatType.CritChance), 0.0001f);
+        Assert.AreEqual(1.75f, stats.Get(StatType.CritDamage), 0.0001f);
+        Assert.AreEqual(85f, stats.MaxHealth);
+        Assert.AreEqual(10f, stats.Get(StatType.AttackDamage));
+    }
+
+    [Test]
+    public void Blessings_CanBeTakenOnEveryFloor([Values("War", "Lust")] string blessing)
+    {
+        BuffSO buff = AssetDatabase.LoadAssetAtPath<BuffSO>($"Assets/ScriptableObjects/Buff/{blessing}.asset");
+        for (int floor = 0; floor < 4; floor++)
+        {
+            PlayerStatModifierSO.ApplyAll(buff.modifiersData, playerObject);
+        }
+
+        Assert.GreaterOrEqual(stats.MaxHealth, 40f);
+        Assert.Less(stats.Sheet.DamageAfterDefense(10f), 15f);
+        Assert.Greater(stats.Sheet.DamageAfterDefense(10f), 5f);
+    }
+
+    [Test]
+    public void EveryStatue_GivesItsOwnBlessing([Values("War", "Lust")] string blessing)
+    {
+        GameObject statue = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Construction/Pantheons/{blessing}.prefab");
+        StringAssert.Contains($"Blessing of {blessing}", statue.GetComponentInChildren<BuffStatue>().GetInteractionText(null));
     }
 
     [Test]
