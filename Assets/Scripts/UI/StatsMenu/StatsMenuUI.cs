@@ -9,7 +9,7 @@ public class StatsMenuUI : MonoBehaviour
     private static readonly StatType[] ShownStats =
     {
         StatType.MaxHealth, StatType.MaxMana, StatType.ManaRegen, StatType.AttackDamage, StatType.AbilityPower,
-        StatType.Defense, StatType.CritChance, StatType.CritDamage, StatType.Luck
+        StatType.Defense, StatType.CritChance, StatType.CritDamage, StatType.MoveSpeed, StatType.Luck
     };
 
     [SerializeField] private TMP_Text levelText;

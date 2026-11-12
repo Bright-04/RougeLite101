@@ -16,13 +16,13 @@ MonoBehaviour:
   <ItemId>k__BackingField: Golden_boots
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Golden boots
-  <Description>k__BackingField: Golden Boots
-  <ItemImage>k__BackingField: {fileID: -5913364563320166719, guid: 5a47c337dac262c4396477a30a066557, type: 3}
-  modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
-  series: 
+  <Description>k__BackingField: Golden boots
+  <ItemImage>k__BackingField: {fileID: 514471913, guid: e4a7e8f0ec6293240ad859eb79668e87, type: 3}
+  modifiersData:
+  - statModifier: {fileID: 11400000, guid: 3dc8d23243e675646a3174c4effcdc43, type: 2}
+    value: 1
+  rarity: 2
+  <BuyPrice>k__BackingField: 600
+  <SellPrice>k__BackingField: 300
   equipmentClass: 
-  tags: []
   armorType: 3

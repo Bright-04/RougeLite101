@@ -16,13 +16,15 @@ MonoBehaviour:
   <ItemId>k__BackingField: Golden_chestplate
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Golden chestplate
-  <Description>k__BackingField: Golden Chestplate
-  <ItemImage>k__BackingField: {fileID: -2172193720553474978, guid: 5a47c337dac262c4396477a30a066557, type: 3}
-  modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
-  series: 
+  <Description>k__BackingField: Golden chestplate
+  <ItemImage>k__BackingField: {fileID: 1378138162, guid: e4a7e8f0ec6293240ad859eb79668e87, type: 3}
+  modifiersData:
+  - statModifier: {fileID: 11400000, guid: b3a4ae9e201e41947a6020421420a9ba, type: 2}
+    value: 40
+  - statModifier: {fileID: 11400000, guid: 34326e805d7f3cf4d80794fb1ee272ed, type: 2}
+    value: 2
+  rarity: 2
+  <BuyPrice>k__BackingField: 600
+  <SellPrice>k__BackingField: 300
   equipmentClass: 
-  tags: []
   armorType: 1
