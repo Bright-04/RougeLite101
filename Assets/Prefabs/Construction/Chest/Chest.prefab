@@ -192,11 +192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponChest
   pickableItemPrefab: {fileID: 2507520823584168888, guid: 51d1448ffc34f7a4ab1e0c113caf8ddf, type: 3}
-  possibleItems:
-  - {fileID: 11400000, guid: 217e2a4ceec24e56a76076c649b0c45f, type: 2}
-  - {fileID: 11400000, guid: 7864a30096d9608d2309e24a5581e812, type: 2}
-  - {fileID: 11400000, guid: 577c76781c696e9338a9d4b1eef58900, type: 2}
-  - {fileID: 11400000, guid: 68a110418a3886947ba22ae1e05fe483, type: 2}
+  loot: {fileID: 11400000, guid: 50b9cfbbcc827ef4ab4330b1d381c19c, type: 2}
   chestTier: 0
   animator: {fileID: 0}
   openTriggerName: Open

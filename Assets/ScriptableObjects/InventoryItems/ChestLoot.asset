@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54aa7ff870a8e4c479c80efc026f3708, type: 3}
+  m_Name: ChestLoot
+  m_EditorClassIdentifier: Assembly-CSharp::LootTableSO
+  items:
+  - {fileID: 11400000, guid: 217e2a4ceec24e56a76076c649b0c45f, type: 2}
+  - {fileID: 11400000, guid: 7864a30096d9608d2309e24a5581e812, type: 2}
+  - {fileID: 11400000, guid: 577c76781c696e9338a9d4b1eef58900, type: 2}
+  - {fileID: 11400000, guid: 68a110418a3886947ba22ae1e05fe483, type: 2}
+  - {fileID: 11400000, guid: 49e5d1b31c5adb44497ad8bfdf3aa38a, type: 2}
+  - {fileID: 11400000, guid: 267cf4847a147da4cbe3d381829079b4, type: 2}
+  - {fileID: 11400000, guid: 52392d3851ab32948b88cb5dacee2445, type: 2}
+  - {fileID: 11400000, guid: 9e1e341fb7a14194bbe6176235687cab, type: 2}
+  - {fileID: 11400000, guid: 6e7bb659136503b48b717c55410911da, type: 2}
+  - {fileID: 11400000, guid: 6cc359377174e2d41bddd3302847af0d, type: 2}
+  - {fileID: 11400000, guid: a837933da91c5284393fbf9be0237d12, type: 2}
+  - {fileID: 11400000, guid: d1cc1628f195d194aaaed38a5afe99b3, type: 2}
+  - {fileID: 11400000, guid: 0032563600aa5304896eef269e1305cd, type: 2}
+  - {fileID: 11400000, guid: 014387be6afc850419d1ea8c4246b257, type: 2}
+  - {fileID: 11400000, guid: dba216fe8237be34089165964c7239c1, type: 2}
+  - {fileID: 11400000, guid: 96ad57aaba656de4094629e7ad1001ef, type: 2}
+  - {fileID: 11400000, guid: eb2af56f2fa941c4f8c17729c6177c8b, type: 2}
+  - {fileID: 11400000, guid: 87270a9412fafa545bc4801773b7a640, type: 2}
+  - {fileID: 11400000, guid: beb3be34d46dc69428a7d60709295ae5, type: 2}
+  - {fileID: 11400000, guid: 34a14d6131949c345b7e7565064aec04, type: 2}

@@ -26,6 +26,7 @@ Every fifth floor is a boss floor: start, arena, exit. The other floors have a m
 | Number of fights, enemy groups, bosses, chests, blessings | The theme in `Assets/ScriptableObjects/Themes` |
 | Which enemies belong to a group, and how many | The spawn profile in `Assets/ScriptableObjects/SpawnProfiles` |
 | When a group appears | `First Floor` and `First Depth` of the group in the theme |
+| What chests hold | `ChestLoot` in `Assets/ScriptableObjects/InventoryItems`. The chances for each rarity are in `Chest` |
 | Look of ground, walls, obstacles and doors | The sheet in `Assets/Sprites/Tilemap/Floors` and the asset in `Assets/ScriptableObjects/FloorArt` |
 | Shadow of an obstacle | `ObstacleShadows` in the same folder, and `Shadow` of the obstacle in the same asset. Every obstacle needs one |
 | How dark ground and walls are, light around the player | `Ground Tint` and `Player Lamp` in the same asset |
