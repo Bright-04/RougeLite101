@@ -33,7 +33,7 @@ Authored data is in `Assets/ScriptableObjects` and `Assets/Data`.
 ## Combat
 
 ```text
-Weapon or spell hits -> PlayerDamage works out the damage from the StatSheet
+Weapon or spell hits -> PlayerDamage works out the damage from the StatSheet. Slow weapons add more of the attack damage (`WeaponDefinitionSO.AttackDamageShare`)
 -> EnemyHealth takes it, pushes and flashes the enemy, gives rewards on death
 -> PlayerDamage.Landed tells CombatFeedback, which shows the number and the health bar
 

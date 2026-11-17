@@ -43,6 +43,6 @@ public abstract class Weapon : MonoBehaviour
 
     protected HitDamage RollDamage()
     {
-        return PlayerDamage.Weapon(Definition.Damage, GetComponentInParent<PlayerStats>());
+        return PlayerDamage.Weapon(Definition, GetComponentInParent<PlayerStats>());
     }
 }

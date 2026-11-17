@@ -16,21 +16,38 @@ public class PlayerDamageTests
     [TestCase(0.05f, 21)]
     public void Weapon_AddsAttackDamage_ThenCrits(float roll, int expected)
     {
-        Assert.AreEqual(expected, PlayerDamage.Weapon(10f, sheet, roll).Amount);
+        Assert.AreEqual(expected, PlayerDamage.Weapon(10f, 1f, sheet, roll).Amount);
+    }
+
+    [Test]
+    public void AttackDamage_IsWorthTheSame_WithEveryWeapon()
+    {
+        foreach (string guid in AssetDatabase.FindAssets("t:WeaponDefinitionSO"))
+        {
+            WeaponDefinitionSO weapon = AssetDatabase.LoadAssetAtPath<WeaponDefinitionSO>(AssetDatabase.GUIDToAssetPath(guid));
+            int hits = weapon.IsMeleeAttack ? 1 : weapon.ProjectileCount;
+            Assert.AreEqual(2f, weapon.AttackDamageShare * hits / weapon.Cooldown, 0.001f, weapon.name);
+        }
+    }
+
+    [Test]
+    public void SlowWeapon_AddsMoreAttackDamage()
+    {
+        Assert.AreEqual(18, PlayerDamage.Weapon(10f, 2f, sheet, 0.5f).Amount);
     }
 
     [TestCase(0.5f, false)]
     [TestCase(0.05f, true)]
     public void Weapon_TellsIfTheHitIsCritical(float roll, bool expected)
     {
-        Assert.AreEqual(expected, PlayerDamage.Weapon(10f, sheet, roll).IsCritical);
+        Assert.AreEqual(expected, PlayerDamage.Weapon(10f, 1f, sheet, roll).IsCritical);
     }
 
     [Test]
     public void NoCritChance_MeansNoCrit()
     {
         sheet.AddBonus(StatType.CritChance, -1f);
-        Assert.AreEqual(14, PlayerDamage.Weapon(10f, sheet, 0f).Amount);
+        Assert.AreEqual(14, PlayerDamage.Weapon(10f, 1f, sheet, 0f).Amount);
     }
 
     [Test]

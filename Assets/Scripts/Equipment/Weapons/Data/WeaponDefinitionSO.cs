@@ -14,6 +14,9 @@ public enum WeaponAttackType
 [CreateAssetMenu(fileName = "NewWeapon", menuName = "Weapons/Weapon Definition")]
 public class WeaponDefinitionSO : EquipmentDefinitionSO
 {
+    // A weapon with this cooldown adds the player's whole attack damage to every hit.
+    private const float FullShareCooldown = 0.5f;
+
     [Header("Look")]
     [SerializeField] private GameObject weaponPrefab;
     [FormerlySerializedAs("alignmentPreset")]
@@ -73,6 +76,12 @@ public class WeaponDefinitionSO : EquipmentDefinitionSO
     public int ProjectileCount => projectileCount;
     public float SpreadAngle => spreadAngle;
     public float Range => range;
+
+    /// <summary>
+    /// How much of the player's attack damage one hit adds. Slow weapons add more and shots of one attack split it,
+    /// so attack damage is worth the same with every weapon.
+    /// </summary>
+    public float AttackDamageShare => cooldown / FullShareCooldown / (IsMeleeAttack ? 1 : Mathf.Max(1, projectileCount));
 
     protected override string DescribeAbilities()
     {
