@@ -7,15 +7,20 @@ using Object = UnityEngine.Object;
 
 public class EquipmentManagerTests
 {
-    private const string SwordPath = "Assets/ScriptableObjects/Weapons/Definitions/sword_basic.asset";
+    private const string SwordPath = "Assets/ScriptableObjects/Weapons/Definitions/iron_sword.asset";
+    private const string BonusPath = "Assets/ScriptableObjects/Buff/StatModifierSO/MaxHealthModifier.asset";
 
     private GameObject player;
+    private WeaponDefinitionSO sword;
     private PlayerStats stats;
     private EquipmentManager equipment;
 
     [SetUp]
     public void CreatePlayer()
     {
+        sword = Object.Instantiate(AssetDatabase.LoadAssetAtPath<WeaponDefinitionSO>(SwordPath));
+        sword.modifiersData.Add(new ModifierData { statModifier = AssetDatabase.LoadAssetAtPath<PlayerStatModifierSO>(BonusPath), value = 10f });
+
         player = new GameObject("Player");
         stats = player.AddComponent<PlayerStats>();
         equipment = player.AddComponent<EquipmentManager>();
@@ -25,7 +30,7 @@ public class EquipmentManagerTests
 
         SerializedObject fields = new SerializedObject(equipment);
         fields.FindProperty("holder").objectReferenceValue = arm.AddComponent<WeaponHolder>();
-        fields.FindProperty("startingMainWeapon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WeaponDefinitionSO>(SwordPath);
+        fields.FindProperty("startingMainWeapon").objectReferenceValue = sword;
         fields.ApplyModifiedPropertiesWithoutUndo();
     }
 
@@ -33,6 +38,7 @@ public class EquipmentManagerTests
     public void DestroyPlayer()
     {
         Object.DestroyImmediate(player);
+        Object.DestroyImmediate(sword);
     }
 
     [Test]

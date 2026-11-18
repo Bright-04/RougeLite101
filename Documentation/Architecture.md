@@ -73,6 +73,7 @@ A run is won at the exit of the last floor and lost when the player dies. `RunRe
 - A file that cannot be read is renamed to `.damaged-<time>`, never deleted.
 - `AutoSaveManager` saves at intervals and when the game closes.
 - Saves store the text `ItemId` of an item, and `ItemDatabase` finds the item by it. `ItemSO.ID` changes with every start and must never be saved.
+- An item that replaces another one lists the old id in `formerIds`, so old saves still find it.
 - The menu `Tools/Validate/Architecture Identity` finds empty and duplicate ids.
 
 ## Rules

@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemDatabase
   items:
   - {fileID: 11400000, guid: 217e2a4ceec24e56a76076c649b0c45f, type: 2}
-  - {fileID: 11400000, guid: 68a110418a3886947ba22ae1e05fe483, type: 2}
   - {fileID: 11400000, guid: 577c76781c696e9338a9d4b1eef58900, type: 2}
   - {fileID: 11400000, guid: 7864a30096d9608d2309e24a5581e812, type: 2}
   - {fileID: 11400000, guid: 2a042735d0cc5e28bd2e5b6f02efa7bd, type: 2}
@@ -78,7 +77,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 20d8d0f92d3e3ea52cd03880baaf0263, type: 2}
   - {fileID: 11400000, guid: 0378831520f944f59f9744f52ba6261f, type: 2}
   - {fileID: 11400000, guid: fbc10601f63543629cae63f33e0cb54b, type: 2}
-  - {fileID: 11400000, guid: af94eceb075870343ba0b8d9310339f0, type: 2}
   - {fileID: 11400000, guid: c21fdebe0dbc02aa7228eeb6c13c1060, type: 2}
   - {fileID: 11400000, guid: b3b9fb4aef71ede39c8e47b124137989, type: 2}
   - {fileID: 11400000, guid: 5f0d04a72a0636bd06557669b1104396, type: 2}

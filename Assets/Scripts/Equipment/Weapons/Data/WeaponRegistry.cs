@@ -42,6 +42,10 @@ public class WeaponRegistry : ScriptableObject
             }
 
             lookupTable.Add(weapon.WeaponId, weapon);
+            foreach (string formerId in weapon.FormerIds)
+            {
+                lookupTable[formerId] = weapon;
+            }
         }
     }
 

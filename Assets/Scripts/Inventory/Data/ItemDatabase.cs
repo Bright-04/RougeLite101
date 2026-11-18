@@ -16,6 +16,10 @@ public class ItemDatabase : ScriptableObject
         foreach (var item in items)
         {
             lookup[item.ItemId] = item;
+            foreach (string formerId in item.FormerIds)
+            {
+                lookup[formerId] = item;
+            }
         }
     }
 

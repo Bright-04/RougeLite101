@@ -17,6 +17,12 @@ public abstract class ItemSO : ScriptableObject
     [field: SerializeField]
     public string ItemId { get; set; }
 
+    [Tooltip("Ids of items that this one replaced. Old saves still hold them.")]
+    [SerializeField]
+    private string[] formerIds = Array.Empty<string>();
+
+    public IReadOnlyList<string> FormerIds => formerIds;
+
     [field: SerializeField]
     public int MaxStackSize { get; set; } = 1;
 

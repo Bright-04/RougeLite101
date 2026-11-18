@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: iron_sword
+  formerIds:
+  - sword_basic
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Iron Sword
   <Description>k__BackingField: A tier 3 iron sword.

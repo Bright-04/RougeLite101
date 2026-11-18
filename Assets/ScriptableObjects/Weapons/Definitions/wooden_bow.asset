@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: wooden_bow
+  formerIds:
+  - bow_basic
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Wooden Bow
   <Description>k__BackingField: A tier 1 wooden bow.

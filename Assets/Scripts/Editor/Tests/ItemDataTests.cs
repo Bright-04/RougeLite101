@@ -13,11 +13,28 @@ public class ItemDataTests
         Assert.IsNotEmpty(items);
 
         string[] problems = items
-            .GroupBy(item => item.ItemId)
+            .SelectMany(item => item.FormerIds.Append(item.ItemId), (item, id) => (item, id))
+            .GroupBy(pair => pair.id)
             .Where(group => string.IsNullOrWhiteSpace(group.Key) || group.Count() > 1)
-            .Select(group => $"'{group.Key}': {string.Join(", ", group.Select(item => item.name))}")
+            .Select(group => $"'{group.Key}': {string.Join(", ", group.Select(pair => pair.item.name))}")
             .ToArray();
         Assert.IsEmpty(problems, string.Join("\n", problems));
+    }
+
+    [Test]
+    public void EveryItem_HasItsOwnName()
+    {
+        AssertNoneMissing(LoadAll<ItemSO>().GroupBy(item => item.Name).Where(group => group.Count() > 1).SelectMany(group => group));
+    }
+
+    [TestCase("bow_basic", "wooden_bow")]
+    [TestCase("sword_basic", "iron_sword")]
+    public void OldSave_FindsTheWeaponThatReplacedItsOwn(string savedId, string expected)
+    {
+        ItemDatabase database = LoadAll<ItemDatabase>().Single();
+        database.Initialize();
+        Assert.AreEqual(expected, database.GetItem(savedId).ItemId);
+        Assert.AreEqual(expected, LoadAll<WeaponRegistry>().Single().GetById(savedId).ItemId);
     }
 
     [Test]
