@@ -14,21 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: silver_pistol
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Silver Pistol
   <Description>k__BackingField: A tier 4 silver pistol.
   <ItemImage>k__BackingField: {fileID: 575697558848083804, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  rarity: 1
+  <BuyPrice>k__BackingField: 250
+  <SellPrice>k__BackingField: 125
   equipmentClass: pistol
   weaponPrefab: {fileID: 8184291277002341734, guid: 01ae4c397649f6d4da07d86edd0b44d6, type: 3}
   hold: {fileID: 11400000, guid: 99999999999999999999999999999999, type: 2}
   spriteAngle: 45
   visualScale: 1
   attackType: 3
-  damage: 10
+  damage: 7
   cooldown: 0.35
   knockback: 1
   anticipationDuration: 0.05

@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: magma_spear
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Magma Spear
   <Description>k__BackingField: A tier 10 magma spear.
   <ItemImage>k__BackingField: {fileID: -7880560510917792541, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  rarity: 3
+  <BuyPrice>k__BackingField: 1500
+  <SellPrice>k__BackingField: 750
   equipmentClass: spear
   weaponPrefab: {fileID: 7706408078841532381, guid: cd06504aa93a6fb48ae71d1819c2e8ed, type: 3}
   hold: {fileID: 11400000, guid: 55555555555555555555555555555555, type: 2}

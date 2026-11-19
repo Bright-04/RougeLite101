@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: plasma_staff
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Plasma Staff
   <Description>k__BackingField: A tier 8 plasma staff.
   <ItemImage>k__BackingField: {fileID: 7364225122225125127, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  rarity: 2
+  <BuyPrice>k__BackingField: 600
+  <SellPrice>k__BackingField: 300
   equipmentClass: staff
   weaponPrefab: {fileID: 8184291277002341734, guid: 01ae4c397649f6d4da07d86edd0b44d6, type: 3}
   hold: {fileID: 11400000, guid: 77777777777777777777777777777777, type: 2}

@@ -14,21 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: crystal_wand
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Crystal Wand
   <Description>k__BackingField: A tier 7 crystal wand.
   <ItemImage>k__BackingField: {fileID: 2519451034228440175, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  rarity: 2
+  <BuyPrice>k__BackingField: 600
+  <SellPrice>k__BackingField: 300
   equipmentClass: wand
   weaponPrefab: {fileID: 8184291277002341734, guid: 01ae4c397649f6d4da07d86edd0b44d6, type: 3}
   hold: {fileID: 11400000, guid: 88888888888888888888888888888888, type: 2}
   spriteAngle: 45
   visualScale: 1
   attackType: 4
-  damage: 15
+  damage: 6
   cooldown: 0.4
   knockback: 2
   anticipationDuration: 0.05

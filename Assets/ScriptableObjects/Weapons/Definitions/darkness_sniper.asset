@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: darkness_sniper
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Darkness Sniper
   <Description>k__BackingField: A tier 13 darkness sniper.
   <ItemImage>k__BackingField: {fileID: 5999282911430063552, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  rarity: 4
+  <BuyPrice>k__BackingField: 4000
+  <SellPrice>k__BackingField: 2000
   equipmentClass: sniper
   weaponPrefab: {fileID: 8184291277002341734, guid: 01ae4c397649f6d4da07d86edd0b44d6, type: 3}
   hold: {fileID: 11400000, guid: 99999999999999999999999999999999, type: 2}

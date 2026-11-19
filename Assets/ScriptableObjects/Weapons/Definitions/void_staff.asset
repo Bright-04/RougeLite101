@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: void_staff
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Void Staff
   <Description>k__BackingField: A tier 12 void staff.
   <ItemImage>k__BackingField: {fileID: 2758855855744039863, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  rarity: 4
+  <BuyPrice>k__BackingField: 4000
+  <SellPrice>k__BackingField: 2000
   equipmentClass: staff
   weaponPrefab: {fileID: 8184291277002341734, guid: 01ae4c397649f6d4da07d86edd0b44d6, type: 3}
   hold: {fileID: 11400000, guid: 77777777777777777777777777777777, type: 2}
