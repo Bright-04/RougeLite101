@@ -93,7 +93,7 @@ public class Chest : MonoBehaviour, IInteractable
         }
 
         Item item = Instantiate(pickableItemPrefab, transform.position, Quaternion.identity).GetComponent<Item>();
-        item.InventoryItem = loot.Pick(RarityFor(chestTier, roll), Random.value);
+        item.InventoryItem = loot.Pick(RarityFor(chestTier, roll), Random.value, Random.value);
         item.Quantity = 1;
     }
 }
