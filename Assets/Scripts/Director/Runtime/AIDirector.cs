@@ -21,12 +21,15 @@ public sealed class AIDirector
     private PlayerStats player;
     private float roomStartTime;
     private float lastScore = ScoreWithoutRoom;
+    private EnemyStrength floor = EnemyStrength.Normal;
 
     /// <summary>The director of the current run. Outside a run it is the one of the last run.</summary>
     public static AIDirector Current { get; private set; } = new AIDirector();
 
     public DdaDifficultyProfile Profile { get; private set; } = DdaDifficultyProfile.Balanced("No room cleared yet.");
-    public DdaRuntimeModifiers Modifiers => Profile.Modifiers;
+
+    /// <summary>The difficulty and the strength of the current floor together.</summary>
+    public DdaRuntimeModifiers Modifiers => Profile.Modifiers.OnFloor(floor);
 
     /// <summary>The fight that is going on, or null between fights.</summary>
     public RoomRecord Room { get; private set; }
@@ -37,6 +40,12 @@ public sealed class AIDirector
     public static void StartRun()
     {
         Current = new AIDirector();
+    }
+
+    /// <summary>From now on enemies have the strength of this floor.</summary>
+    public void BeginFloor(EnemyStrength strength)
+    {
+        floor = strength;
     }
 
     public void BeginRoom(string roomName, bool isBossRoom, PlayerStats fighter)
@@ -91,7 +100,7 @@ public sealed class AIDirector
         decisions.Add(new DdaDecision(DateTime.Now, previous, Profile.Type, Profile.Reason));
     }
 
-    /// <summary>Makes a new enemy fit the current difficulty.</summary>
+    /// <summary>Makes a new enemy fit the current difficulty and floor.</summary>
     public void Adapt(GameObject enemy)
     {
         foreach (IDdaAdaptiveEnemy part in enemy.GetComponentsInChildren<IDdaAdaptiveEnemy>(true))

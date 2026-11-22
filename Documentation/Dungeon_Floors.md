@@ -25,6 +25,7 @@ Every fifth floor is a boss floor: start, arena, exit. The other floors have a m
 |---|---|
 | Number of fights, enemy groups, bosses, chests, blessings | The theme in `Assets/ScriptableObjects/Themes` |
 | Which enemies belong to a group, and how many | The spawn profile in `Assets/ScriptableObjects/SpawnProfiles` |
+| How strong enemies are on each floor | `Assets/ScriptableObjects/EnemyGrowth`. The values on the prefabs count for floor 1, those of the Slime King for floor 5 |
 | When a group appears | `First Floor` and `First Depth` of the group in the theme |
 | What chests hold | `ChestLoot` in `Assets/ScriptableObjects/InventoryItems`, which also sets how often it is a weapon. The chances for each rarity are in `Chest` |
 | Look of ground, walls, obstacles and doors | The sheet in `Assets/Sprites/Tilemap/Floors` and the asset in `Assets/ScriptableObjects/FloorArt` |

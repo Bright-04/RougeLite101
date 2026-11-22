@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a65c9fb055a798b4eb6f53d4e6c83732, type: 3}
+  m_Name: EnemyGrowth
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyGrowthSO
+  floors:
+  - health: 1
+    damage: 1
+  - health: 1.3
+    damage: 1.08
+  - health: 1.7
+    damage: 1.16
+  - health: 2.2
+    damage: 1.24
+  - health: 1
+    damage: 1
+  - health: 3.2
+    damage: 1.4
+  - health: 3.9
+    damage: 1.48
+  - health: 4.6
+    damage: 1.56
+  - health: 5.3
+    damage: 1.64
+  - health: 2
+    damage: 1.2
+  - health: 7
+    damage: 1.8
+  - health: 7.9
+    damage: 1.88
+  - health: 8.9
+    damage: 1.96
+  - health: 10
+    damage: 2.04
+  - health: 3.3334
+    damage: 1.4

@@ -61,7 +61,9 @@ Room cleared -> DdaScoreCalculator gives 0 to 100
 -> DdaRuntimeModifiers change number, health, damage and speed of the next enemies
 ```
 
-Health and damage of bosses change less than those of other enemies.
+The difficulty changes health and damage of bosses less than those of other enemies.
+
+Enemies also grow from floor to floor. `EnemyGrowthSO` holds the numbers, `DungeonManager` gives those of the current floor to `AIDirector`, and they are multiplied with the difficulty.
 
 ## End of a run
 

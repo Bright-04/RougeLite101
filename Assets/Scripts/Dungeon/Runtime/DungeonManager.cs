@@ -12,6 +12,7 @@ public class DungeonManager : MonoBehaviour
     public int maxFloor = 15;
     [Tooltip("The last theme is used again when there are more floors than themes.")]
     [SerializeField] private ThemeSO[] themes;
+    [SerializeField] private EnemyGrowthSO enemyGrowth;
 
     [Header("Scene")]
     [SerializeField] private FloorPainter painter;
@@ -67,6 +68,7 @@ public class DungeonManager : MonoBehaviour
     public void GenerateFloor()
     {
         ClearFloor();
+        AIDirector.Current.BeginFloor(enemyGrowth.On(currentFloor));
 
         ThemeSO theme = themes[Mathf.Min((currentFloor - 1) / bossEveryXFloor, themes.Length - 1)];
         Plan = FloorPlanner.Plan(SettingsFor(theme), unchecked(seed + currentFloor * 7919));

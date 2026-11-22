@@ -239,7 +239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac13a5e939f44cbf81f038edbee3f5fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 100
+  maxHealth: 1200
   hitKnockbackForce: 12
   headHeight: 2.1875
   goldReward: 100

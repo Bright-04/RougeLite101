@@ -1,10 +1,12 @@
 using UnityEngine;
 
-/// <summary>How much the adaptive difficulty changes rooms and enemies. 1 means no change.</summary>
+/// <summary>How much the adaptive difficulty and the floor change rooms and enemies. 1 means no change.</summary>
 public sealed class DdaRuntimeModifiers
 {
     private const float MinBossMultiplier = 0.8f;
     private const float MaxBossMultiplier = 1.25f;
+
+    private EnemyStrength floor = EnemyStrength.Normal;
 
     public float SpawnMultiplier { get; }
     public float HealthMultiplier { get; }
@@ -19,6 +21,12 @@ public sealed class DdaRuntimeModifiers
         SpeedMultiplier = speed;
     }
 
+    /// <summary>The same difficulty for enemies of this strength.</summary>
+    public DdaRuntimeModifiers OnFloor(EnemyStrength strength)
+    {
+        return new DdaRuntimeModifiers(SpawnMultiplier, HealthMultiplier, DamageMultiplier, SpeedMultiplier) { floor = strength };
+    }
+
     /// <summary>A room with enemies keeps at least one. The number of bosses never changes.</summary>
     public int ScaleEnemyCount(int count, bool isBossRoom)
     {
@@ -27,15 +35,15 @@ public sealed class DdaRuntimeModifiers
 
     public float ScaleHealth(float health, bool isBoss)
     {
-        return health * (isBoss ? LimitForBoss(HealthMultiplier) : HealthMultiplier);
+        return health * floor.health * (isBoss ? LimitForBoss(HealthMultiplier) : HealthMultiplier);
     }
 
     public float ScaleDamage(float damage, bool isBoss)
     {
-        return damage * (isBoss ? LimitForBoss(DamageMultiplier) : DamageMultiplier);
+        return damage * floor.damage * (isBoss ? LimitForBoss(DamageMultiplier) : DamageMultiplier);
     }
 
-    // Bosses are the big moments of a run, so they may only change a little.
+    // Bosses are the big moments of a run, so the difficulty may only change them a little.
     private static float LimitForBoss(float multiplier)
     {
         return Mathf.Clamp(multiplier, MinBossMultiplier, MaxBossMultiplier);
