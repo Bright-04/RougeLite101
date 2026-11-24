@@ -23,8 +23,8 @@ public class SpellCasterUI : MonoBehaviour
 
         for (int i = 0; i < slots.Length; i++)
         {
-            Spell spell = i < caster.spellSlots.Length ? caster.spellSlots[i] : null;
-            slots[i].Show(spell, caster.GetCooldownRemaining(i), player.CurrentMana);
+            bool hasSpell = i < caster.Spells.Count;
+            slots[i].Show(hasSpell ? caster.Spells[i] : null, hasSpell ? caster.GetCooldownRemaining(i) : 0f, player.CurrentMana);
         }
     }
 }

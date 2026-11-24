@@ -9,19 +9,18 @@ public static class PlayerDamage
     /// <summary>A hit of the player that really hurt its target.</summary>
     public static event Action<IDamageable, HitDamage> Landed;
 
-    /// <summary>Weapon damage plus the weapon's share of the attack damage, then a chance to crit.</summary>
+    /// <summary>Weapon damage plus the weapon's share of the player's power, then a chance to crit.</summary>
     public static HitDamage Weapon(WeaponDefinitionSO weapon, PlayerStats player)
     {
         return player != null
-            ? Weapon(weapon.Damage, weapon.AttackDamageShare, player.Sheet, Random.value)
+            ? Weapon(weapon, player.Sheet, Random.value)
             : new HitDamage(Mathf.Max(1, weapon.Damage));
     }
 
-    /// <param name="attackDamageShare">How much of the player's attack damage one hit adds. 1 is all of it.</param>
     /// <param name="roll">From 0 to 1. The hit is critical when this is below the crit chance.</param>
-    public static HitDamage Weapon(float weaponDamage, float attackDamageShare, StatSheet sheet, float roll)
+    public static HitDamage Weapon(WeaponDefinitionSO weapon, StatSheet sheet, float roll)
     {
-        float damage = weaponDamage + sheet.Get(StatType.AttackDamage) * attackDamageShare;
+        float damage = weapon.Damage + sheet.Get(weapon.PowerStat) * weapon.PowerShare;
         bool isCritical = roll < sheet.Get(StatType.CritChance);
         if (isCritical)
         {
@@ -31,10 +30,10 @@ public static class PlayerDamage
         return new HitDamage(Mathf.Max(1, Mathf.RoundToInt(damage)), isCritical);
     }
 
-    /// <summary>Spell damage plus ability power. Spells never crit.</summary>
-    public static HitDamage Spell(float spellDamage, StatSheet sheet)
+    /// <summary>A multiple of the ability power. Spells never crit.</summary>
+    public static HitDamage Spell(float abilityPowerFactor, StatSheet sheet)
     {
-        return new HitDamage(Mathf.Max(1, Mathf.RoundToInt(spellDamage + sheet.Get(StatType.AbilityPower))));
+        return new HitDamage(Mathf.Max(1, Mathf.RoundToInt(abilityPowerFactor * sheet.Get(StatType.AbilityPower))));
     }
 
     /// <summary>Damages a target. If that worked, the hit effects hear about it.</summary>

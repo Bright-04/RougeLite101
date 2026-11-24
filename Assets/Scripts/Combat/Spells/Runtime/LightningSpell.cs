@@ -1,24 +1,15 @@
-using System.Collections.Generic;
-using RougeLite.Combat.Damage;
 using UnityEngine;
 
-/// <summary>A lightning strike that hurts every enemy around it once.</summary>
-public class LightningSpell : MonoBehaviour
+/// <summary>A lightning strike where the player points.</summary>
+public class LightningSpell : MonoBehaviour, ISpellEffect
 {
     [SerializeField] private float lifetime = 0.5f;
     [SerializeField] private float radius = 1f;
 
-    public void Strike(HitDamage damage)
+    public void Cast(Vector2 aim, HitDamage damage)
     {
-        HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>();
-        foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position, radius))
-        {
-            if (hit.TryGetComponent(out IDamageable target) && alreadyHit.Add(target))
-            {
-                PlayerDamage.Hit(target, damage);
-            }
-        }
-
+        transform.position = aim;
+        SpellArea.Strike(aim, radius, damage);
         Destroy(gameObject, lifetime);
     }
 

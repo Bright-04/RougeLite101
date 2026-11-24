@@ -2,8 +2,10 @@ using RougeLite.Combat.Damage;
 using UnityEngine;
 
 /// <summary>An arrow or fireball from the player. It flies straight and hits the first enemy or wall.</summary>
-public class PlayerProjectile : MonoBehaviour
+public class PlayerProjectile : MonoBehaviour, ISpellEffect
 {
+    private const float HandHeight = 0.5f;
+
     [SerializeField] private float speed = 15f;
     [Tooltip("Seconds until it disappears.")]
     [SerializeField] private float lifetime = 5f;
@@ -26,6 +28,13 @@ public class PlayerProjectile : MonoBehaviour
     public void Launch(Vector2 direction, HitDamage hitDamage)
     {
         Launch(direction, hitDamage, speed, speed * lifetime);
+    }
+
+    /// <summary>Flies from the player's hand to the aim, as a spell.</summary>
+    public void Cast(Vector2 aim, HitDamage hitDamage)
+    {
+        transform.position += Vector3.up * HandHeight;
+        Launch(aim - (Vector2)transform.position, hitDamage);
     }
 
     /// <summary>Flies with the speed and range of the weapon that fired it.</summary>

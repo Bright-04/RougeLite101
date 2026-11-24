@@ -1,125 +1,83 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>Casts the player's spells with the keys 1, 2 and 3.</summary>
 public class SpellCaster : MonoBehaviour
 {
-    public Spell[] spellSlots; // drag your 3 spells here in inspector
+    [Tooltip("In the order of their keys.")]
+    [SerializeField] private Spell[] spellSlots;
 
     private PlayerStats stats;
-    private Animator animator;
-    private PlayerControls playerControls;
-    private float[] cooldownTimers;
+    private PlayerControls controls;
+    private float[] readyAt;
+
+    public IReadOnlyList<Spell> Spells => spellSlots;
 
     private void Awake()
     {
         stats = GetComponent<PlayerStats>();
-        animator = GetComponent<Animator>();
-        cooldownTimers = new float[spellSlots.Length];      
-
+        readyAt = new float[spellSlots.Length];
     }
 
     private void Start()
     {
-        // Đợi đến Start để đảm bảo InputManager đã Awake
         if (InputManager.Instance == null)
         {
             Debug.LogError("InputManager.Instance is null! Make sure InputManager prefab exists in the scene.");
             return;
         }
-        
-        playerControls = InputManager.Instance.Controls;
-        playerControls.Combat.SpellCasting.performed += OnSpellCastingPerformed;
-        
+
+        controls = InputManager.Instance.Controls;
+        controls.Combat.SpellCasting.performed += OnSpellCastingPerformed;
     }
 
     private void OnDestroy()
     {
-        if (playerControls != null)
-            playerControls.Combat.SpellCasting.performed -= OnSpellCastingPerformed;
-    }
-
-    private void Update()
-    {
-        for (int i = 0; i < cooldownTimers.Length; i++)
+        if (controls != null)
         {
-            if (cooldownTimers[i] > 0)
-                cooldownTimers[i] -= Time.deltaTime;
+            controls.Combat.SpellCasting.performed -= OnSpellCastingPerformed;
         }
     }
 
     /// <returns>Seconds until the spell can be cast again.</returns>
-    public float GetCooldownRemaining(int index)
+    public float GetCooldownRemaining(int slot)
     {
-        if (index >= 0 && index < cooldownTimers.Length)
-            return Mathf.Max(0, cooldownTimers[index]);
-        return 0;
+        return Mathf.Max(0f, readyAt[slot] - Time.time);
     }
 
     private void OnSpellCastingPerformed(InputAction.CallbackContext context)
     {
-        // Kiểm tra xem UI có đang active không
-        if (InputManager.Instance != null && InputManager.Instance.IsUIActive())
+        if (InputManager.Instance.IsUIActive())
+        {
             return;
+        }
 
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
-            TryCastSpell(0);
-        else if (Keyboard.current.digit2Key.wasPressedThisFrame)
-            TryCastSpell(1);
-        else if (Keyboard.current.digit3Key.wasPressedThisFrame)
-            TryCastSpell(2);
+        Vector2 aim = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        for (int slot = 0; slot < spellSlots.Length; slot++)
+        {
+            if (Keyboard.current[Key.Digit1 + slot].wasPressedThisFrame)
+            {
+                TryCast(slot, aim);
+                return;
+            }
+        }
     }
 
-
-    private void TryCastSpell(int index)
+    /// <returns>False if the slot is empty, the spell is not ready or there is not enough mana.</returns>
+    public bool TryCast(int slot, Vector2 aim)
     {
-        if (index >= spellSlots.Length) return;
-
-        Spell spell = spellSlots[index];
-        if (spell == null)
+        Spell spell = spellSlots[slot];
+        if (spell == null || GetCooldownRemaining(slot) > 0f || stats.CurrentMana < spell.manaCost)
         {
-            return;
+            return false;
         }
 
-        if (cooldownTimers[index] > 0)
-        {
-            return;
-        }
-
-        if (stats.CurrentMana < spell.manaCost)
-        {
-            return;
-        }
-
-        CastSpell(spell);
         stats.UseMana(spell.manaCost);
-        cooldownTimers[index] = spell.cooldown;
-    }
-
-
-    private void CastSpell(Spell spell)
-    {
-        Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-
-        if (!string.IsNullOrEmpty(spell.castAnimation))
-            animator.SetTrigger(spell.castAnimation);
-
-        if (spell.spellPrefab == null)
-        {
-            return;
-        }
-
-        HitDamage damage = PlayerDamage.Spell(spell.damage, stats.Sheet);
-        Vector2 handPosition = (Vector2)transform.position + Vector2.up * 0.5f;
-        bool isThrown = spell.spellPrefab.GetComponent<PlayerProjectile>() != null;
-        GameObject effect = Instantiate(spell.spellPrefab, isThrown ? handPosition : mouseWorldPos, Quaternion.identity);
-
-        if (effect.TryGetComponent(out PlayerProjectile projectile))
-        {
-            projectile.Launch(mouseWorldPos - handPosition, damage);
-        }
-        else if (effect.TryGetComponent(out LightningSpell lightning))
-        {
-            lightning.Strike(damage);
-        }
+        readyAt[slot] = Time.time + spell.cooldown;
+        Instantiate(spell.spellPrefab, transform.position, Quaternion.identity)
+            .GetComponent<ISpellEffect>()
+            .Cast(aim, PlayerDamage.Spell(spell.abilityPowerFactor, stats.Sheet));
+        return true;
     }
 }

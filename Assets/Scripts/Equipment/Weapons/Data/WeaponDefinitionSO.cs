@@ -14,7 +14,7 @@ public enum WeaponAttackType
 [CreateAssetMenu(fileName = "NewWeapon", menuName = "Weapons/Weapon Definition")]
 public class WeaponDefinitionSO : EquipmentDefinitionSO
 {
-    // A weapon with this cooldown adds the player's whole attack damage to every hit.
+    // A weapon with this cooldown adds the player's whole power to every hit.
     private const float FullShareCooldown = 0.5f;
 
     [Header("Look")]
@@ -78,16 +78,20 @@ public class WeaponDefinitionSO : EquipmentDefinitionSO
     public float Range => range;
 
     /// <summary>
-    /// How much of the player's attack damage one hit adds. Slow weapons add more and shots of one attack split it,
-    /// so attack damage is worth the same with every weapon.
+    /// How much of the player's power one hit adds. Slow weapons add more and shots of one attack split it,
+    /// so power is worth the same with every weapon.
     /// </summary>
-    public float AttackDamageShare => cooldown / FullShareCooldown / (IsMeleeAttack ? 1 : Mathf.Max(1, projectileCount));
+    public float PowerShare => cooldown / FullShareCooldown / (IsMeleeAttack ? 1 : Mathf.Max(1, projectileCount));
+
+    /// <summary>The stat that makes this weapon stronger.</summary>
+    public StatType PowerStat => attackType == WeaponAttackType.MagicProjectile ? StatType.AbilityPower : StatType.AttackDamage;
 
     protected override string DescribeAbilities()
     {
         string shots = !IsMeleeAttack && projectileCount > 1 ? $" x {projectileCount}" : "";
         string rate = cooldown > 0f ? $"\n{(1f / cooldown).ToString("0.#", CultureInfo.InvariantCulture)} attacks per second" : "";
-        return $"{damage}{shots} Damage{rate}";
+        string power = PowerStat == StatType.AbilityPower ? "\nUses ability power" : "";
+        return $"{damage}{shots} Damage{rate}{power}";
     }
 
     public override bool PerformAction(GameObject character)

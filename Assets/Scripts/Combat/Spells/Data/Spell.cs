@@ -5,11 +5,10 @@ public class Spell : ScriptableObject
 {
     public string spellName;
     public float manaCost;
-    public float damage;
+    [Tooltip("A hit does this many times the ability power.")]
+    public float abilityPowerFactor;
     public float cooldown;
     public Sprite icon;
+    [Tooltip("Needs a component that implements ISpellEffect.")]
     public GameObject spellPrefab;
-    public string castAnimation;
-
-    public float castRange = 5f;
 }
