@@ -1,0 +1,387 @@
+fileFormatVersion: 2
+guid: 919a3767d3527a747b45d2bcc5c2b0d6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4177428740585232767
+    second: FrostNova_0
+  - first:
+      213: -6613073549604185251
+    second: FrostNova_1
+  - first:
+      213: -251207674362261496
+    second: FrostNova_2
+  - first:
+      213: -702948437038521092
+    second: FrostNova_3
+  - first:
+      213: -1869793882770026363
+    second: FrostNova_4
+  - first:
+      213: 7043272804303632829
+    second: FrostNova_5
+  - first:
+      213: -4006385176575147279
+    second: FrostNova_6
+  - first:
+      213: -6754401038282313046
+    second: FrostNova_7
+  - first:
+      213: -1424844801312122652
+    second: FrostNova_8
+  - first:
+      213: -8483968623968445707
+    second: FrostNova_9
+  - first:
+      213: 7065407250987722616
+    second: FrostNova_10
+  - first:
+      213: -8096044318992919746
+    second: FrostNova_11
+  - first:
+      213: -4003432458168645346
+    second: FrostNova_12
+  - first:
+      213: 4091530363928714132
+    second: FrostNova_13
+  - first:
+      213: -3628003386942255273
+    second: FrostNova_14
+  - first:
+      213: 4655326173105056133
+    second: FrostNova_15
+  - first:
+      213: 4437405728679330198
+    second: FrostNova_16
+  - first:
+      213: 7624778966682560910
+    second: FrostNova_17
+  - first:
+      213: -2609771613535895880
+    second: FrostNova_18
+  - first:
+      213: 5750892505166723088
+    second: FrostNova_19
+  - first:
+      213: 6704208729880191614
+    second: FrostNova_20
+  - first:
+      213: 5255263409775004376
+    second: FrostNova_21
+  - first:
+      213: 2802667794116770460
+    second: FrostNova_22
+  - first:
+      213: -6615492399877747029
+    second: FrostNova_23
+  - first:
+      213: -6957487925050692809
+    second: FrostNova_24
+  - first:
+      213: 3741966495804100492
+    second: FrostNova_25
+  - first:
+      213: -554024881958429664
+    second: FrostNova_26
+  - first:
+      213: 1619804748621456201
+    second: FrostNova_27
+  - first:
+      213: -373439129941743309
+    second: FrostNova_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FrostNova_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96f8530352415714881e27359ec4f097
+      internalID: -4177428740585232767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrostNova_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fca7333bf6bb5c48bacb200ed45a194
+      internalID: -6613073549604185251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrostNova_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 386211a5c9a10814eb5cb1cfb31789f9
+      internalID: -251207674362261496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrostNova_3
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4ec67d9c333dd34db1638c035d130e2
+      internalID: -702948437038521092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrostNova_4
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 218367319ef21fd4d9bf17b1801a9fdf
+      internalID: -1869793882770026363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrostNova_5
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 716843f79b2c9884292181f5b6da8fb9
+      internalID: 7043272804303632829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrostNova_6
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 112
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 489797607618933458850804b339bbf7
+      internalID: -4006385176575147279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e6fd53a82a723184fb39c2d53c575615
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FrostNova_0: -4177428740585232767
+      FrostNova_1: -6613073549604185251
+      FrostNova_10: 7065407250987722616
+      FrostNova_11: -8096044318992919746
+      FrostNova_12: -4003432458168645346
+      FrostNova_13: 4091530363928714132
+      FrostNova_14: -3628003386942255273
+      FrostNova_15: 4655326173105056133
+      FrostNova_16: 4437405728679330198
+      FrostNova_17: 7624778966682560910
+      FrostNova_18: -2609771613535895880
+      FrostNova_19: 5750892505166723088
+      FrostNova_2: -251207674362261496
+      FrostNova_20: 6704208729880191614
+      FrostNova_21: 5255263409775004376
+      FrostNova_22: 2802667794116770460
+      FrostNova_23: -6615492399877747029
+      FrostNova_24: -6957487925050692809
+      FrostNova_25: 3741966495804100492
+      FrostNova_26: -554024881958429664
+      FrostNova_27: 1619804748621456201
+      FrostNova_28: -373439129941743309
+      FrostNova_3: -702948437038521092
+      FrostNova_4: -1869793882770026363
+      FrostNova_5: 7043272804303632829
+      FrostNova_6: -4006385176575147279
+      FrostNova_7: -6754401038282313046
+      FrostNova_8: -1424844801312122652
+      FrostNova_9: -8483968623968445707
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

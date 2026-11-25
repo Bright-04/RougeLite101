@@ -10,6 +10,7 @@ public class PixelSizeTests
     [TestCase("SlimeKing")]
     [TestCase("Fireball")]
     [TestCase("Lightning")]
+    [TestCase("FrostNova")]
     [TestCase("ArrowStrike")]
     [TestCase("BatFireball")]
     public void Picture_IsNotDrawnFinerThanTheFloor(string name)

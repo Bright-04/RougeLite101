@@ -208,7 +208,7 @@ MonoBehaviour:
   spellSlots:
   - {fileID: 11400000, guid: 1d46500fa33843c498a3b4c49f710b5d, type: 2}
   - {fileID: 11400000, guid: 7ba1a5d4b89e65147a3abdc8ab62d3c5, type: 2}
-  - {fileID: 11400000, guid: 1d46500fa33843c498a3b4c49f710b5d, type: 2}
+  - {fileID: 11400000, guid: aac2064eb53b0eb49bfefa5e167db29a, type: 2}
 --- !u!114 &1339241568981859123
 MonoBehaviour:
   m_ObjectHideFlags: 0

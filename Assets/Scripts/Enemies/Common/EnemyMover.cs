@@ -30,7 +30,11 @@ public class EnemyMover : MonoBehaviour, IEnemyBehaviour
     /// <summary>The direction of the last step. Differs from the target's direction on the way around a corner.</summary>
     public Vector2 Direction { get; private set; }
 
-    public float Speed => moveSpeed * speedFactor;
+    public float Speed => moveSpeed * speedFactor * Slowdown;
+
+    /// <summary>1 is no slowdown, 0.5 is half speed.</summary>
+    public float Slowdown { get; set; } = 1f;
+
     public float BodyRadius => bodyRadius;
 
     /// <summary>The middle of the solid body.</summary>
