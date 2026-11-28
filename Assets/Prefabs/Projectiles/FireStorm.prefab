@@ -279,7 +279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43e5e56fa1f8471468f27d14728ebf82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 20
+  damage: 12
   knockbackForce: 0
   isBossAttack: 1
   destroyOnHit: 1

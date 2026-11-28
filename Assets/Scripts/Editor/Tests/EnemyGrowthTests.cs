@@ -23,12 +23,12 @@ public class EnemyGrowthTests
         Assert.AreEqual(damage, modifiers.ScaleDamage(6f, false), 0.01f);
     }
 
-    [TestCase(5, 1200, 30f)]
-    [TestCase(10, 2400, 36f)]
-    [TestCase(15, 4000, 42f)]
-    public void SlimeKing_IsStrongerOnLaterFloors(int floor, int health, float damage)
+    [TestCase("SlimeKing", 5, 1200, 30f)]
+    [TestCase("Bnny", 10, 2400, 36f)]
+    [TestCase("Bnny", 15, 4000, 42f)]
+    public void Boss_IsStrongerOnLaterFloors(string boss, int floor, int health, float damage)
     {
-        int prefabHealth = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Boss/SlimeKing.prefab").GetComponent<BossHealth>().MaxHealth;
+        int prefabHealth = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Boss/{boss}.prefab").GetComponent<BossHealth>().MaxHealth;
         DdaRuntimeModifiers modifiers = new DdaRuntimeModifiers().OnFloor(Growth.On(floor));
 
         Assert.AreEqual(health, Mathf.RoundToInt(modifiers.ScaleHealth(prefabHealth, true)));

@@ -148,12 +148,13 @@ MonoBehaviour:
   attackRange: 20
   firstAttackDelay: 1.5
   pauseBetweenAttacks: 2
+  pauseBelowHalfHealth: 1
   handHeight: 3.2
   behindDistance: 1.5
-  slashWindUp: 0.45
+  slashWindUp: 0.7
   slashRecovery: 0.3
   slashRadius: 2.5
-  slashDamage: 10
+  slashDamage: 20
   slashKnockback: 10
   slashCooldown: 3
   fireballPrefab: {fileID: 4805958783469390884, guid: b44112e62ea3d704a84f75993ee24165, type: 3}
@@ -189,7 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac13a5e939f44cbf81f038edbee3f5fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 150
+  maxHealth: 1200
   hitKnockbackForce: 15
   headHeight: 3.875
   goldReward: 100

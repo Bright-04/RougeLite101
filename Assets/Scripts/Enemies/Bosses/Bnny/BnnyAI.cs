@@ -11,6 +11,9 @@ public class BnnyAI : BossAI
     private static readonly int ChargeParameter = Animator.StringToHash("Skill3_Charge");
     private static readonly int ReleaseParameter = Animator.StringToHash("Skill3_Release");
 
+    [Tooltip("Replaces the pause between attacks when less than half of the health is left.")]
+    [SerializeField] private float pauseBelowHalfHealth = 1f;
+
     [Tooltip("Height of the hands above the feet. Fire and the big slash start there.")]
     [SerializeField] private float handHeight = 3.2f;
 
@@ -18,11 +21,11 @@ public class BnnyAI : BossAI
     [SerializeField] private float behindDistance = 1.5f;
     [Tooltip("Time between appearing and the hit. In this time the player can escape.")]
     [FormerlySerializedAs("skill1WindupTime")]
-    [SerializeField] private float slashWindUp = 0.45f;
+    [SerializeField] private float slashWindUp = 0.7f;
     [FormerlySerializedAs("skill1SlashDuration")]
     [SerializeField] private float slashRecovery = 0.3f;
     [SerializeField] private float slashRadius = 2.5f;
-    [SerializeField] private float slashDamage = 10f;
+    [SerializeField] private float slashDamage = 20f;
     [SerializeField] private float slashKnockback = 10f;
     [FormerlySerializedAs("skill1Cooldown")]
     [SerializeField] private float slashCooldown = 3f;
@@ -49,6 +52,8 @@ public class BnnyAI : BossAI
 
     private SpriteRenderer picture;
     private Vector2 home;
+
+    public override float PauseBetweenAttacks => Health.IsBelowHalf ? pauseBelowHalfHealth : base.PauseBetweenAttacks;
 
     private Vector2 Hands => Center + Vector2.up * handHeight;
 

@@ -39,6 +39,9 @@ public abstract class BossAI : MonoBehaviour, IEnemyBehaviour
 
     private Vector2 bodyCenter;
 
+    /// <summary>Seconds of rest after an attack.</summary>
+    public virtual float PauseBetweenAttacks => pauseBetweenAttacks;
+
     protected Animator Animator { get; private set; }
     protected BossHealth Health { get; private set; }
     protected float BodyRadius { get; private set; }
@@ -74,7 +77,7 @@ public abstract class BossAI : MonoBehaviour, IEnemyBehaviour
             IsAttacking = true;
             yield return ready[Random.Range(0, ready.Length)].Perform();
             IsAttacking = false;
-            yield return new WaitForSeconds(pauseBetweenAttacks);
+            yield return new WaitForSeconds(PauseBetweenAttacks);
         }
     }
 

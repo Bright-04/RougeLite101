@@ -86,9 +86,9 @@ public class EnemyDamageTests
 
     [TestCase("Projectiles/ArrowStrike", 10f, 0f, 0f)]
     [TestCase("Projectiles/BatFireball", 8f, 8f, 4f)]
-    [TestCase("Projectiles/BigSlash", 10f, 10f, 3f)]
+    [TestCase("Projectiles/BigSlash", 30f, 10f, 3f)]
     [TestCase("Projectiles/EnergBall", 10f, 0f, 5f)]
-    [TestCase("Projectiles/FireStorm", 20f, 0f, 4f)]
+    [TestCase("Projectiles/FireStorm", 12f, 0f, 4f)]
     [TestCase("Projectiles/SlimeBlob", 10f, 10f, 6f)]
     [TestCase("Projectiles/TribalArrow", 10f, 0f, 5f)]
     public void HitboxPrefab_HasItsValues(string path, float damage, float knockback, float lifetime)

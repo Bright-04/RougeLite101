@@ -47,7 +47,7 @@ Enemy attack touches the player -> EnemyDamage applies the difficulty
 - Every character is drawn by a `BodyPicture` on a child object. Only that object changes its shape, never the character itself, because its colliders would change too.
 - `EnemyHitbox` is for shots and hit areas, `EnemyDamageSource` for touching the body.
 - Shots, blows and routes ask `Walls` or `FloorNavigation` about walls. They do not cast their own rays.
-- `BossAI` chooses a random attack that is ready while the player is near. `SlimeKingAI` and `BnnyAI` only bring the attacks. Every attack shows itself before it hurts.
+- `BossAI` chooses a random attack that is ready while the player is near. `SlimeKingAI` and `BnnyAI` only bring the attacks. Every attack shows itself before it hurts, long enough to walk away. Below half health Bnny rests less between attacks.
 - The slimes share one animator, `Slime.controller`. Ice and Magma only override its clips.
 - Everything that must stop on an enemy's death implements `IEnemyBehaviour`.
 - `EnemyDeathAnimation` shows the drawn fall of an enemy (`Fall Frames` on the prefab). Slimes play theirs with the animator.

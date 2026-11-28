@@ -14,6 +14,8 @@ public class BossHealth : EnemyHealth
     /// <summary>The highest point that the player has to see.</summary>
     public float ViewTop => transform.position.y + viewHeight;
 
+    public bool IsBelowHalf => CurrentHealth * 2 < MaxHealth;
+
     protected override bool CanTakeDamage => !isInvulnerable;
 
     protected override bool IsBoss => true;

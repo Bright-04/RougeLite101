@@ -29,7 +29,7 @@ MonoBehaviour:
     firstFloor: 3
     firstDepth: 3
   bosses:
-  - {fileID: 11400000, guid: f57f5f98e33d8ba49a65f9cece2999a5, type: 2}
+  - {fileID: 11400000, guid: d79ca4461ce1267448dbbc15af7ce213, type: 2}
   treasures:
   - {fileID: 251155834864777876, guid: 08fe4c7e0634d36478a516b2bb6dc20d, type: 3}
   - {fileID: 251155834864777876, guid: 68aa47ce4a39eb44c866ec7ab6ede1fa, type: 3}

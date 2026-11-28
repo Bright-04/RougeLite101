@@ -8,6 +8,7 @@ using UnityEngine;
 public class PixelSizeTests
 {
     [TestCase("SlimeKing")]
+    [TestCase("Bnny")]
     [TestCase("Fireball")]
     [TestCase("Lightning")]
     [TestCase("FrostNova")]

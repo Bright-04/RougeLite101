@@ -17,7 +17,7 @@ One cell is 1 x 1 unit, which is 16 x 16 pixels. Walls, obstacles and closed doo
 
 ## Floors of a run
 
-Every fifth floor is a boss floor: start, arena, exit. The other floors have a main path of fights from the start to the exit, and side branches with one treasure room and one blessing room. The floor after a boss floor starts the next theme.
+Every fifth floor is a boss floor: start, arena, exit. The other floors have a main path of fights from the start to the exit, and side branches with one treasure room and one blessing room. The floor after a boss floor starts the next theme. The Slime King waits on floor 5 in the Forest, Bnny on floors 10 and 15 in Dark Fantasy.
 
 ## Changing things
 
@@ -25,7 +25,7 @@ Every fifth floor is a boss floor: start, arena, exit. The other floors have a m
 |---|---|
 | Number of fights, enemy groups, bosses, chests, blessings | The theme in `Assets/ScriptableObjects/Themes` |
 | Which enemies belong to a group, and how many | The spawn profile in `Assets/ScriptableObjects/SpawnProfiles` |
-| How strong enemies are on each floor | `Assets/ScriptableObjects/EnemyGrowth`. The values on the prefabs count for floor 1, those of the Slime King for floor 5 |
+| How strong enemies are on each floor | `Assets/ScriptableObjects/EnemyGrowth`. The values on the prefabs count for floor 1, those of the bosses for floor 5 |
 | When a group appears | `First Floor` and `First Depth` of the group in the theme |
 | What chests hold | `ChestLoot` in `Assets/ScriptableObjects/InventoryItems`, which also sets how often it is a weapon. The chances for each rarity are in `Chest` |
 | Look of ground, walls, obstacles and doors | The sheet in `Assets/Sprites/Tilemap/Floors` and the asset in `Assets/ScriptableObjects/FloorArt` |
