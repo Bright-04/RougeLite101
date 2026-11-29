@@ -496,7 +496,7 @@ MonoBehaviour:
   maxHealth: 20
   hitKnockbackForce: 15
   headHeight: 2.375
-  goldReward: 10
+  goldReward: 30
   expReward: 5
 --- !u!114 &303177520152310500
 MonoBehaviour:

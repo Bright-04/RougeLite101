@@ -242,7 +242,7 @@ MonoBehaviour:
   maxHealth: 1200
   hitKnockbackForce: 12
   headHeight: 2.1875
-  goldReward: 100
+  goldReward: 300
   expReward: 10
   bossName: Slime King
   viewHeight: 4.2

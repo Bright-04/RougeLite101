@@ -193,7 +193,7 @@ MonoBehaviour:
   maxHealth: 1200
   hitKnockbackForce: 15
   headHeight: 3.875
-  goldReward: 100
+  goldReward: 300
   expReward: 12
   bossName: Bnny
   viewHeight: 5.6
