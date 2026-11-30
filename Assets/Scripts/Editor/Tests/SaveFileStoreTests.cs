@@ -41,7 +41,7 @@ public class SaveFileStoreTests
         data.hasHubPosition = true;
         playerObject.transform.position = new Vector3(1f, 2f, 0f);
         data.hubPosition = new GameHomePositionData(playerObject);
-        data.shops.Add(new ShopSaveData { shopId = "shop", nextRestockTicks = 123456789L });
+        data.shops.Add(new ShopSaveData { shopId = "shop" });
         data.shops[0].items.Add(new ShopItemSaveData { itemId = "potion", currentStock = 4 });
 
         Assert.IsTrue(store.Save(data));
@@ -57,7 +57,7 @@ public class SaveFileStoreTests
         Assert.AreEqual(0, loaded.dungeonInventory.items.Count);
         Assert.AreEqual("helmet", loaded.equipment.helmetArmorId);
         Assert.AreEqual(2f, loaded.hubPosition.position[1]);
-        Assert.AreEqual(123456789L, loaded.shops[0].nextRestockTicks);
+        Assert.AreEqual("shop", loaded.shops[0].shopId);
         Assert.AreEqual(4, loaded.shops[0].items[0].currentStock);
     }
 

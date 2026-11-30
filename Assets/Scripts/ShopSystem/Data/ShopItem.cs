@@ -1,32 +1,12 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
+/// <summary>An item for sale and how many of it are left.</summary>
 [Serializable]
 public class ShopItem
 {
     public ItemSO item;
-    [SerializeField]
-    private int currentStock = 99;
-
-    [SerializeField]
-    private int maxStock = 99;
-
-    public int CurrentStock
-    {
-        get => currentStock;
-        set => currentStock = Mathf.Clamp(value, 0, maxStock);
-    }
-
-    public int MaxStock
-    {
-        get => maxStock;
-        set
-        {
-            maxStock = Mathf.Max(0, value);
-            currentStock = Mathf.Min(currentStock, maxStock);
-        }
-    }
-
-    public bool IsEmpty => item == null;
-
+    [FormerlySerializedAs("maxStock")]
+    [Min(0)] public int stock = 1;
 }

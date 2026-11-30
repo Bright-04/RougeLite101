@@ -27,6 +27,7 @@ public class ShopWindow : MonoBehaviour
     private readonly List<ItemSlotUI> slots = new List<ItemSlotUI>();
 
     private ShopInventorySO shop;
+    private ShopStock stock;
     private InventorySO bag;
     private PlayerMoney money;
     private bool isSelling;
@@ -40,15 +41,9 @@ public class ShopWindow : MonoBehaviour
         lessButton.onClick.AddListener(() => SetAmount(amount - 1));
         moreButton.onClick.AddListener(() => SetAmount(amount + 1));
         tradeButton.onClick.AddListener(Trade);
-        window.Closed += StopListening;
     }
 
-    private void OnDestroy()
-    {
-        StopListening();
-    }
-
-    public void Open(ShopInventorySO openedShop, GameObject customer)
+    public void Open(ShopInventorySO openedShop, ShopStock openedStock, GameObject customer)
     {
         if (UiWindow.IsAnyOpen)
         {
@@ -56,27 +51,12 @@ public class ShopWindow : MonoBehaviour
         }
 
         shop = openedShop;
+        stock = openedStock;
         bag = customer.GetComponent<InventoryController>().CurrentInventoryData;
         money = customer.GetComponent<PlayerMoney>();
-        titleText.text = shop.shopName;
-
-        // The shop can get new stock while the player looks at it.
-        shop.OnShopInventoryUpdated += OnStockChanged;
+        titleText.text = shop.ShopName;
         window.Open();
         ShowList(false);
-    }
-
-    private void StopListening()
-    {
-        if (shop != null)
-        {
-            shop.OnShopInventoryUpdated -= OnStockChanged;
-        }
-    }
-
-    private void OnStockChanged(Dictionary<int, ShopItem> stock)
-    {
-        Refresh();
     }
 
     private void ShowList(bool selling)
@@ -88,14 +68,14 @@ public class ShopWindow : MonoBehaviour
         Refresh();
         if (selectedIndex < 0)
         {
-            descriptionText.text = shop.greeting;
+            descriptionText.text = shop.Greeting;
         }
     }
 
     private void Refresh()
     {
         List<InventoryItem> filledSlots = bag.GetNonEmptyItems();
-        int count = isSelling ? filledSlots.Count : shop.items.Count;
+        int count = isSelling ? filledSlots.Count : stock.Goods.Count;
 
         while (slots.Count < count)
         {
@@ -116,7 +96,7 @@ public class ShopWindow : MonoBehaviour
             }
             else
             {
-                slots[i].Show(shop.items[i].item, shop.items[i].CurrentStock.ToString());
+                slots[i].Show(stock.Goods[i].item, stock.Goods[i].stock.ToString());
             }
 
             slots[i].gameObject.SetActive(slots[i].Item != null);
@@ -150,7 +130,7 @@ public class ShopWindow : MonoBehaviour
     {
         int available = isSelling
             ? bag.GetNonEmptyItems()[selectedIndex].quantity
-            : shop.items[selectedIndex].CurrentStock;
+            : stock.Goods[selectedIndex].stock;
         amount = Mathf.Clamp(newAmount, 1, Mathf.Max(1, available));
 
         ItemSO item = slots[selectedIndex].Item;
@@ -181,7 +161,7 @@ public class ShopWindow : MonoBehaviour
             return;
         }
 
-        switch (ShopTransaction.TryBuy(shop, selectedIndex, amount, money, bag))
+        switch (ShopTransaction.TryBuy(stock, selectedIndex, amount, money, bag))
         {
             case PurchaseResult.Success:
                 FinishTrade();
@@ -200,7 +180,7 @@ public class ShopWindow : MonoBehaviour
     // The player and the shop go into the same save, so gold, items and stock always agree.
     private void FinishTrade()
     {
-        SaveSystem.StoreShop(shop);
+        SaveSystem.StoreShop(stock.ToSaveData(shop.ShopId));
         AutoSaveManager.TrySaveActiveSceneState();
         Refresh();
     }

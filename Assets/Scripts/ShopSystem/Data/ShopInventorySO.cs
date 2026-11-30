@@ -1,166 +1,59 @@
-using System.Collections.Generic;
-using UnityEngine;
 using System;
-using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
+using UnityEngine.Serialization;
 
+/// <summary>What a shop can sell. What it has right now is in <see cref="ShopStock"/>.</summary>
 [CreateAssetMenu(fileName = "ShopInventory", menuName = "Shop/Inventory")]
 public class ShopInventorySO : ScriptableObject
 {
-    public string shopName;
-    [Header("Save")]
-    [SerializeField]
-    private string shopId;
+    // Enough tries to find different items, even in a small table.
+    private const int MaxTries = 200;
 
-    public string ShopId => shopId;
-
-    [Header("Restock")]
-    [SerializeField] private int restockMinutes = 1;
-
-    [NonSerialized] private DateTime nextRestockTime;
-    public DateTime NextRestockTime => nextRestockTime;
-
+    [SerializeField] private string shopName;
+    [Tooltip("Saves find the shop by this. Do not change it.")]
+    [SerializeField] private string shopId;
     [TextArea]
-    public string greeting;
+    [SerializeField] private string greeting;
 
-    [Header("Portrait")]
-    public Sprite portraitSprite;
+    [Header("Goods")]
+    [Tooltip("In the shop after every run.")]
+    [FormerlySerializedAs("items")]
+    [SerializeField] private ShopItem[] always = Array.Empty<ShopItem>();
+    [Tooltip("Some of these are in the shop, others after every run.")]
+    [SerializeField] private LootTableSO equipment;
+    [SerializeField] private int equipmentCount = 6;
+    [Tooltip("The equipment is as rare as in a chest of this kind.")]
+    [SerializeField] private ChestTier equipmentTier = ChestTier.Tier2;
 
-    [Header("Items")]
-    public List<ShopItem> items = new List<ShopItem>();
-    public event Action<Dictionary<int, ShopItem>> OnShopInventoryUpdated;
+    public string ShopName => shopName;
+    public string ShopId => shopId;
+    public string Greeting => greeting;
 
-
-    /// <summary>Full stock, used when no save exists for this shop.</summary>
-    public void StartFresh(DateTime utcNow)
+    /// <param name="roll">Gives a random number from 0 to 1.</param>
+    public ShopStock CreateStock(Func<float> roll)
     {
-        ScheduleNextRestock(utcNow);
-        RestockAllItems();
-    }
-
-    public Dictionary<int, ShopItem> GetCurrentShopInventoryState()
-    {
-        Dictionary<int, ShopItem> returnValue =  new Dictionary<int, ShopItem>();
-
-        for (int i = 0; i < items.Count; i++)
+        HashSet<ItemSO> chosen = new HashSet<ItemSO>();
+        for (int i = 0; i < MaxTries && chosen.Count < equipmentCount; i++)
         {
-            if (items[i].IsEmpty) continue;
-            returnValue[i] = items[i];
-        }
-        return returnValue;
-    }
-
-    public ShopItem GetItemAt(int itemIndex)
-    {
-        return items[itemIndex];
-    }
-
-    private void InformAboutChange()
-    {
-        OnShopInventoryUpdated?.Invoke(GetCurrentShopInventoryState());
-    }
-
-    //==========================
-    // BUY / SELL LOGIC
-    //==========================
-
-    public bool CanBuy(int index, int amount)
-    {
-        ShopItem item = items[index];
-
-        if (item.IsEmpty)
-            return false;
-
-        return item.CurrentStock >= amount;
-    }
-
-    public bool RemoveStock(int index, int amount)
-    {
-        ShopItem item = items[index];
-
-        if (item.IsEmpty) return false;
-
-        if (item.CurrentStock < amount) return false;
-
-        item.CurrentStock -= amount;
-        InformAboutChange();
-        return true;
-    }
-
-
-
-    //RESTOCK LOGIC
-    public void CheckRestock(DateTime utcNow)
-    {
-        if (utcNow >= nextRestockTime)
-        {
-            ScheduleNextRestock(utcNow);
-            RestockAllItems();
-        }
-        else if (nextRestockTime > utcNow.AddMinutes(RestockInterval))
-        {
-            // The system clock was moved back. Don't make the player wait for the old time.
-            ScheduleNextRestock(utcNow);
-        }
-    }
-
-    private int RestockInterval => Mathf.Max(1, restockMinutes);
-
-    private void ScheduleNextRestock(DateTime utcNow)
-    {
-        nextRestockTime = utcNow.AddMinutes(RestockInterval);
-    }
-
-    public void RestockAllItems()
-    {
-        foreach (var item in items)
-        {
-            if (item.IsEmpty)
-                continue;
-            item.CurrentStock = item.MaxStock;
+            chosen.Add(equipment.Pick(Chest.RarityFor(equipmentTier, roll()), roll(), roll()));
         }
 
-        InformAboutChange();
+        IEnumerable<ShopItem> goods = always.Select(good => new ShopItem { item = good.item, stock = good.stock });
+        return new ShopStock(goods.Concat(chosen.OrderBy(item => item.Rarity).Select(item => new ShopItem { item = item })));
     }
 
-    //SAVE and LOAD
-    public ShopSaveData GetSaveData()
+    /// <summary>The goods from a save. Items that the game no longer has are left out.</summary>
+    public ShopStock LoadStock(ShopSaveData data)
     {
-        ShopSaveData data = new();
-
-        data.shopId = shopId;
-        data.nextRestockTicks = nextRestockTime.Ticks;
-
-        foreach (var item in items)
-        {
-            if (item == null || item.IsEmpty) continue;
-
-            data.items.Add(new ShopItemSaveData
+        ItemSO[] known = always.Select(good => good.item).Concat(equipment.Items).ToArray();
+        return new ShopStock(data.items
+            .Select(saved => new ShopItem
             {
-                itemId = item.item.ItemId,
-                currentStock = item.CurrentStock
-            });
-        }
-
-        return data;
+                item = known.FirstOrDefault(item => item.ItemId == saved.itemId || item.FormerIds.Contains(saved.itemId)),
+                stock = saved.currentStock
+            })
+            .Where(good => good.item != null));
     }
-
-    public void LoadFromData(ShopSaveData data)
-    {
-        if (data == null) return;
-
-        nextRestockTime = new DateTime(data.nextRestockTicks, DateTimeKind.Utc);
-
-        foreach (ShopItem shopItem in items)
-        {
-            if (shopItem == null || shopItem.IsEmpty) continue;
-
-            ShopItemSaveData saved = data.items.Find(entry => entry.itemId == shopItem.item.ItemId);
-            shopItem.CurrentStock = saved != null ? saved.currentStock : shopItem.MaxStock;
-        }
-        CheckRestock(DateTime.UtcNow);
-        InformAboutChange();
-    }
-
-
 }

@@ -5,11 +5,7 @@ using System.Collections.Generic;
 public class ShopSaveData
 {
     public string shopId;
-
-    // thời điểm restock tiếp theo
-    public long nextRestockTicks;
-
-    public List<ShopItemSaveData> items = new();
+    public List<ShopItemSaveData> items = new List<ShopItemSaveData>();
 }
 
 [Serializable]

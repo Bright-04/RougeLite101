@@ -14,21 +14,22 @@ public enum PurchaseResult
 /// </summary>
 public static class ShopTransaction
 {
-    public static PurchaseResult TryBuy(ShopInventorySO shop, int index, int amount, PlayerMoney money, InventorySO bag)
+    public static PurchaseResult TryBuy(ShopStock shop, int index, int amount, PlayerMoney money, InventorySO bag)
     {
-        if (amount <= 0 || index < 0 || index >= shop.items.Count || shop.GetItemAt(index).IsEmpty)
+        if (amount <= 0 || index < 0 || index >= shop.Goods.Count)
         {
             return PurchaseResult.Invalid;
         }
 
-        ItemSO item = shop.GetItemAt(index).item;
+        ShopItem good = shop.Goods[index];
+        ItemSO item = good.item;
 
-        if (!shop.CanBuy(index, amount)) return PurchaseResult.OutOfStock;
+        if (good.stock < amount) return PurchaseResult.OutOfStock;
         if (!bag.CanFit(item, amount)) return PurchaseResult.NoRoom;
         if (!money.SpendGold(item.BuyPrice * amount)) return PurchaseResult.NotEnoughGold;
 
         bag.AddItem(item, amount);
-        shop.RemoveStock(index, amount);
+        good.stock -= amount;
         return PurchaseResult.Success;
     }
 

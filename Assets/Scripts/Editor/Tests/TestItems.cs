@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
@@ -33,14 +34,9 @@ public static class TestItems
         return bag;
     }
 
-    public static ShopInventorySO Shop(params ItemSO[] items)
+    public static ShopStock Shop(int stock, params ItemSO[] items)
     {
-        ShopInventorySO shop = ScriptableObject.CreateInstance<ShopInventorySO>();
-        foreach (ItemSO item in items)
-        {
-            shop.items.Add(new ShopItem { item = item });
-        }
-        return shop;
+        return new ShopStock(items.Select(item => new ShopItem { item = item, stock = stock }));
     }
 
     public static void Set(Object target, string property, int value)

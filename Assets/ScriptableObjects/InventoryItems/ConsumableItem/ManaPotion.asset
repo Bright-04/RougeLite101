@@ -14,13 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConsumableItemSO
   <IsStackable>k__BackingField: 1
   <ItemId>k__BackingField: mana_potion
+  formerIds: []
   <MaxStackSize>k__BackingField: 99
   <Name>k__BackingField: Mana Potion
   <Description>k__BackingField: Tastes of cold rain.
   <ItemImage>k__BackingField: {fileID: -597246929, guid: b25d1bfa6231f1d428f133746690c82f, type: 3}
   modifiersData:
   - statModifier: {fileID: 11400000, guid: e05a11d36dda7bd4e97a3134200f7cb4, type: 2}
-    value: 10
+    value: 50
   rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  <BuyPrice>k__BackingField: 50
+  <SellPrice>k__BackingField: 25

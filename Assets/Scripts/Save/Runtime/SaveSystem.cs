@@ -24,10 +24,16 @@ public static class SaveSystem
     }
 
     /// <summary>Updates a shop in the current save. Call <see cref="Write"/> to put it on disk.</summary>
-    public static void StoreShop(ShopInventorySO shop)
+    public static void StoreShop(ShopSaveData shop)
     {
-        Current.shops.RemoveAll(saved => saved.shopId == shop.ShopId);
-        Current.shops.Add(shop.GetSaveData());
+        Current.shops.RemoveAll(saved => saved.shopId == shop.shopId);
+        Current.shops.Add(shop);
+    }
+
+    /// <summary>Every shop gets new goods the next time the player comes to the hub.</summary>
+    public static void ForgetShops()
+    {
+        Current.shops.Clear();
     }
 
     public static ShopSaveData FindShop(string shopId)

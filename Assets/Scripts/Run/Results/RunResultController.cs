@@ -129,6 +129,7 @@ public class RunResultController : MonoBehaviour
         UiWindow.CloseAll();
         RestoreGameplayState();
         RunResultSession.SetResult(resultType, stars, summary);
+        SaveSystem.ForgetShops();
         Debug.Log($"RunResultController: Loading result scene '{runResultSceneName}' with session resultType={resultType}, stars={stars}, hasSummary={!string.IsNullOrEmpty(summary)}.", this);
         SceneManager.LoadScene(runResultSceneName);
         return true;
