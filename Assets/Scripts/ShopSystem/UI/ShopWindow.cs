@@ -180,6 +180,7 @@ public class ShopWindow : MonoBehaviour
     // The player and the shop go into the same save, so gold, items and stock always agree.
     private void FinishTrade()
     {
+        AudioPlayer.Play(Sound.Trade);
         SaveSystem.StoreShop(stock.ToSaveData(shop.ShopId));
         AutoSaveManager.TrySaveActiveSceneState();
         Refresh();

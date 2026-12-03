@@ -470,6 +470,7 @@ GameObject:
   - component: {fileID: 3761990828948325037}
   - component: {fileID: 6542416671578079855}
   - component: {fileID: 3215501980392425047}
+  - component: {fileID: 352331182529167925}
   m_Layer: 5
   m_Name: Move All
   m_TagString: Untagged
@@ -579,6 +580,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &352331182529167925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286248321911061107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18db1c96e782e764f9fe62799531d206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &1304421840515088198
 GameObject:
   m_ObjectHideFlags: 0
@@ -1368,6 +1381,7 @@ GameObject:
   - component: {fileID: 1355524817615228146}
   - component: {fileID: 1051452857273350606}
   - component: {fileID: 7759316525082081759}
+  - component: {fileID: 8140739629054127218}
   m_Layer: 5
   m_Name: Dungeon
   m_TagString: Untagged
@@ -1477,6 +1491,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8140739629054127218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2662240595912337897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18db1c96e782e764f9fe62799531d206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &3185364209085161991
 GameObject:
   m_ObjectHideFlags: 0
@@ -2473,6 +2499,7 @@ GameObject:
   - component: {fileID: 7005484484090653174}
   - component: {fileID: 3107376396227610865}
   - component: {fileID: 5392557757464609344}
+  - component: {fileID: 230769313188382223}
   m_Layer: 5
   m_Name: Use
   m_TagString: Untagged
@@ -2582,6 +2609,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &230769313188382223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4270328623392816417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18db1c96e782e764f9fe62799531d206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &4311523296552334108
 GameObject:
   m_ObjectHideFlags: 0
@@ -2594,6 +2633,7 @@ GameObject:
   - component: {fileID: 2001102812286108240}
   - component: {fileID: 4207919228565843646}
   - component: {fileID: 6846744115498452749}
+  - component: {fileID: 1871116803450670077}
   m_Layer: 5
   m_Name: Home
   m_TagString: Untagged
@@ -2703,6 +2743,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1871116803450670077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4311523296552334108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18db1c96e782e764f9fe62799531d206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &4769699114858688390
 GameObject:
   m_ObjectHideFlags: 0
@@ -2715,6 +2767,7 @@ GameObject:
   - component: {fileID: 5130815913434685212}
   - component: {fileID: 7923244460352047868}
   - component: {fileID: 7098632531687330078}
+  - component: {fileID: 9045767594344993855}
   m_Layer: 5
   m_Name: Drop
   m_TagString: Untagged
@@ -2824,6 +2877,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &9045767594344993855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4769699114858688390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18db1c96e782e764f9fe62799531d206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &4801111452773939117
 GameObject:
   m_ObjectHideFlags: 0
@@ -3349,6 +3414,7 @@ GameObject:
   - component: {fileID: 1279162371500739175}
   - component: {fileID: 7061985788983097411}
   - component: {fileID: 3141501862374663786}
+  - component: {fileID: 2759722289077495103}
   m_Layer: 5
   m_Name: Close
   m_TagString: Untagged
@@ -3457,6 +3523,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2759722289077495103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5360827531885005853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18db1c96e782e764f9fe62799531d206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &5834200521188105434
 GameObject:
   m_ObjectHideFlags: 0
@@ -4808,6 +4886,7 @@ GameObject:
   - component: {fileID: 8427125088476906570}
   - component: {fileID: 2927893406623721058}
   - component: {fileID: 527358098744498513}
+  - component: {fileID: 351029513621480302}
   m_Layer: 5
   m_Name: Move One
   m_TagString: Untagged
@@ -4917,6 +4996,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &351029513621480302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7632279119488841436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18db1c96e782e764f9fe62799531d206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &7730384352753207771
 GameObject:
   m_ObjectHideFlags: 0
