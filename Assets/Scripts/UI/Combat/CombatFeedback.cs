@@ -71,6 +71,7 @@ public class CombatFeedback : MonoBehaviour
             return;
         }
 
+        AudioPlayer.Play(damage.IsCritical ? Sound.CriticalHit : Sound.Hit);
         ShowNumber(damage.Amount, damage.IsCritical ? criticalColor : hitColor, damage.IsCritical ? CriticalScale : 1f, body);
 
         EnemyHealth enemy = target as EnemyHealth;
@@ -86,6 +87,7 @@ public class CombatFeedback : MonoBehaviour
 
     private void OnPlayerHurt(PlayerStats player, float damage)
     {
+        AudioPlayer.Play(Sound.PlayerHurt);
         ShowNumber(Mathf.RoundToInt(damage), playerHurtColor, 1f, player);
         Strike(HitImpact.OnPlayer(damage / player.MaxHealth), player);
     }

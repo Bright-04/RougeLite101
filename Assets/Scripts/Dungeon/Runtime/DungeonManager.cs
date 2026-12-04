@@ -77,6 +77,7 @@ public class DungeonManager : MonoBehaviour
         FloorGrid grid = new FloorGrid(Plan);
         FloorNavigation.Current = new FloorNavigation(grid);
         painter.Paint(Plan, grid, theme.art);
+        AudioPlayer.PlayMusic(theme.music);
         playerLight.Set(theme.art.PlayerLamp);
         floatingSpecks.Set(theme.art.FloatingSpecks);
 

@@ -90,6 +90,7 @@ public class BnnyAI : BossAI
         Animator.SetTrigger(SlashParameter);
         yield return new WaitForSeconds(slashWindUp);
 
+        AudioPlayer.Play(Sound.BossSlash);
         if (HasPlayer && Vector2.Distance(Center, PlayerCenter) <= slashRadius)
         {
             EnemyDamage.Hit(PlayerMovement.Instance.gameObject, slashDamage, true, transform, slashKnockback);

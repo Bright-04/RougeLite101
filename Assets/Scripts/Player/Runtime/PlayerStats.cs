@@ -90,7 +90,12 @@ public class PlayerStats : MonoBehaviour
 
     public void GainExperience(float amount)
     {
+        int level = sheet.Level;
         sheet.GainExperience(amount);
+        if (sheet.Level > level)
+        {
+            AudioPlayer.Play(Sound.LevelUp);
+        }
     }
 
     public void RestoreHealth(float amount)

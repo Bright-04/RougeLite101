@@ -136,6 +136,7 @@ public class PlayerMovement : MonoBehaviour
         dashDirection = walkInput != Vector2.zero ? walkInput.normalized : LastAimDirection;
         dashEnd = Time.time + dashDuration;
         IsDashing = true;
+        AudioPlayer.Play(Sound.Dash);
         knockback.ResetState();
         stats.TriggerInvincibility(dashDuration);
 

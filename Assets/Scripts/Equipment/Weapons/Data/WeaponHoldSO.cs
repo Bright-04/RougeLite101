@@ -15,7 +15,11 @@ public class WeaponHoldSO : ScriptableObject
     [Tooltip("Units the arm is stretched out farther than usual, for example to hold a bow away from the body.")]
     [SerializeField] private float stretch;
 
+    [Tooltip("Heard with every attack.")]
+    [SerializeField] private Sound attackSound;
+
     public float Grip => grip;
     public float RestAngle => restAngle;
     public float Stretch => stretch;
+    public Sound AttackSound => attackSound;
 }

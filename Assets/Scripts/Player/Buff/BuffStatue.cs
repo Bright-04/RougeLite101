@@ -26,5 +26,6 @@ public class BuffStatue : MonoBehaviour, IInteractable
     {
         PlayerStatModifierSO.ApplyAll(buff.modifiersData, receiver);
         used = true;
+        AudioPlayer.Play(Sound.Blessing);
     }
 }

@@ -15,3 +15,4 @@ MonoBehaviour:
   grip: 0.25
   restAngle: 0
   stretch: 0.15
+  attackSound: 3

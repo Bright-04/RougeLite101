@@ -36,6 +36,7 @@ public abstract class Weapon : MonoBehaviour
         }
 
         readyAt = Time.time + Definition.Cooldown;
+        AudioPlayer.Play(Definition.Hold.AttackSound);
         Attack();
     }
 

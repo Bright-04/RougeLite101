@@ -105,6 +105,12 @@ public class DungeonRoom : MonoBehaviour
 
         director.BeginRoom(name, IsBossRoom, PlayerMovement.Instance.GetComponent<PlayerStats>());
         SetLocked(true);
+        Music calmMusic = AudioPlayer.PlayingMusic;
+        if (IsBossRoom)
+        {
+            AudioPlayer.PlayMusic(Music.Boss);
+        }
+
         yield return new WaitForSeconds(profile.initialDelay);
 
         foreach (GameObject prefab in prefabs)
@@ -119,6 +125,7 @@ public class DungeonRoom : MonoBehaviour
         yield return new WaitUntil(() => enemies.TrueForAll(enemy => enemy == null || enemy.IsDead));
 
         SetLocked(false);
+        AudioPlayer.PlayMusic(calmMusic);
         director.EndRoom();
     }
 
@@ -143,6 +150,7 @@ public class DungeonRoom : MonoBehaviour
     private void SetLocked(bool isLocked)
     {
         IsLocked = isLocked;
+        AudioPlayer.Play(isLocked ? Sound.GateClose : Sound.GateOpen);
         foreach (RoomDoor door in doors)
         {
             if (isLocked)

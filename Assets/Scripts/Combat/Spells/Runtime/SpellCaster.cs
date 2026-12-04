@@ -75,6 +75,7 @@ public class SpellCaster : MonoBehaviour
 
         stats.UseMana(spell.manaCost);
         readyAt[slot] = Time.time + spell.cooldown;
+        AudioPlayer.Play(spell.castSound);
         Instantiate(spell.spellPrefab, transform.position, Quaternion.identity)
             .GetComponent<ISpellEffect>()
             .Cast(aim, PlayerDamage.Spell(spell.abilityPowerFactor, stats.Sheet));

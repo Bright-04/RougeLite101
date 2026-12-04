@@ -18,6 +18,7 @@ public class ThemeSO : ScriptableObject
 
     [Header("Floors")]
     public FloorArtSO art;
+    public Music music;
     [Tooltip("Number of fights on the theme's first floor, second floor and so on.")]
     public int[] fightsPerFloor = { 3, 4, 4, 5 };
 

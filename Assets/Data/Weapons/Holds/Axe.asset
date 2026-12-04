@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   grip: 0.2
   restAngle: 40
+  stretch: 0
+  attackSound: 1

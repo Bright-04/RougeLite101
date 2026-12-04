@@ -228,5 +228,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   speed: 6
+  launchSound: 30
   turnsToDirection: 1
   spriteAngle: 43.890873

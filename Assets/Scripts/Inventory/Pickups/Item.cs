@@ -10,9 +10,6 @@ public class Item : MonoBehaviour, IInteractable
     [field: SerializeField]
     public int Quantity { get; set; } = 1;
 
-    //[SerializeField]
-    //private AudioSource audioSource;
-
     [SerializeField]
     private float duration = 0.3f;
 
@@ -37,6 +34,11 @@ public class Item : MonoBehaviour, IInteractable
         var inventoryData = inventoryController.CurrentInventoryData;
 
         int reminder = inventoryData.AddItem(InventoryItem, Quantity);
+
+        if (reminder < Quantity)
+        {
+            AudioPlayer.Play(Sound.PickUp);
+        }
 
         if (reminder == 0)
         {
@@ -87,7 +89,6 @@ public class Item : MonoBehaviour, IInteractable
 
     private IEnumerator AnimateItemPickup()
     {
-        //audioSource.Play();
         Vector3 startScale = transform.localScale;
         Vector3 endScale = Vector3.zero;
         float currentTime = 0;

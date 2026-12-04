@@ -8,6 +8,7 @@ using UnityEngine;
 public class EnemyProjectile : MonoBehaviour
 {
     [SerializeField] private float speed = 6f;
+    [SerializeField] private Sound launchSound;
 
     [Header("Sprite")]
     [SerializeField] private bool turnsToDirection;
@@ -27,6 +28,7 @@ public class EnemyProjectile : MonoBehaviour
     {
         direction = direction.sqrMagnitude > 0f ? direction.normalized : Vector2.right;
         velocity = direction * launchSpeed;
+        AudioPlayer.Play(launchSound);
 
         if (turnsToDirection)
         {

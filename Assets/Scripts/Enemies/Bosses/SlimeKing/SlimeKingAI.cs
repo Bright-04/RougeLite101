@@ -100,6 +100,7 @@ public class SlimeKingAI : BossAI
         PlaceAt(mark.transform.position);
         SetInAir(false);
         Animator.SetTrigger(LandParameter);
+        AudioPlayer.Play(Sound.BossSlam);
         CameraFollow.Shake(LandingShake);
         BodyPicture.Of(this).Squash(LandingSquash);
         if (HasPlayer && mark.Covers(PlayerCenter, PlayerMovement.Instance.Body.bounds.extents.x))

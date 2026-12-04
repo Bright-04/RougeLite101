@@ -8,9 +8,6 @@ public class ConsumableItemSO : ItemSO, IDestroyableItem, IItemAction
 {
     public string ActionName => "Use";
 
-    //[field: SerializeField]
-    //public AudioClip actionSFX { get; private set; }
-
     public bool PerformAction(GameObject character)
     {
         PlayerStatModifierSO.ApplyAll(modifiersData, character);

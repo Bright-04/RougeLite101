@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   themeName: Forest
   art: {fileID: 11400000, guid: eb386567c3860d040ababe91f6544607, type: 2}
+  music: 1
   fightsPerFloor: 03000000040000000400000005000000
   enemyGroups:
   - enemies: {fileID: 11400000, guid: 4ef55bda33e24a54f9874fa6853c7cdd, type: 2}

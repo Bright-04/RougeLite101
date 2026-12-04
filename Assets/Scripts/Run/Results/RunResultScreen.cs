@@ -32,6 +32,7 @@ public class RunResultScreen : MonoBehaviour
         }
 
         bool isWin = RunResultSession.ResultType == RunResultType.Win;
+        AudioPlayer.Play(isWin ? Sound.Win : Sound.Lose);
         titleText.text = isWin ? "Victory" : "Defeat";
         summaryText.text = RunResultSession.Summary;
         starsRoot.SetActive(isWin);

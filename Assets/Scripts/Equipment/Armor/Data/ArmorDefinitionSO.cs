@@ -20,9 +20,6 @@ public class ArmorDefinitionSO : EquipmentDefinitionSO
 
     public ArmorType ArmorType => armorType;  
 
-    //[field: SerializeField]
-    //public AudioClip actionSFX { get; private set; }
-
     public override bool PerformAction(GameObject character)
     {
         ArmorController armorController = character.GetComponent<ArmorController>();

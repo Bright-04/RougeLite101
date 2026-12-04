@@ -252,6 +252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergyBall
   speed: 4
+  launchSound: 31
   turnsToDirection: 0
   spriteAngle: 0
 --- !u!50 &7672344950677090097

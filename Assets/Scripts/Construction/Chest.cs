@@ -36,6 +36,7 @@ public class Chest : MonoBehaviour, IInteractable
         if (!opened)
         {
             opened = true;
+            AudioPlayer.Play(Sound.ChestOpen);
             StartCoroutine(Open(interactor.GetComponent<PlayerStats>()));
         }
     }

@@ -114,6 +114,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
     {
         IsDead = true;
         HideHealthBar();
+        AudioPlayer.Play(Sound.EnemyDeath);
         GiveRewards();
 
         GetComponent<EnemyDeathNotifier>().NotifyDied();
@@ -132,6 +133,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable, IDdaAdaptiveEnemy
         if (PlayerMovement.Instance.TryGetComponent(out PlayerMoney money))
         {
             money.AddGold(goldReward);
+            AudioPlayer.Play(Sound.Gold);
         }
 
         if (PlayerMovement.Instance.TryGetComponent(out PlayerStats stats))

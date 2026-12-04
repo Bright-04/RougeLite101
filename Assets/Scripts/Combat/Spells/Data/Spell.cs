@@ -9,6 +9,7 @@ public class Spell : ScriptableObject
     public float abilityPowerFactor;
     public float cooldown;
     public Sprite icon;
+    public Sound castSound;
     [Tooltip("Needs a component that implements ISpellEffect.")]
     public GameObject spellPrefab;
 }
