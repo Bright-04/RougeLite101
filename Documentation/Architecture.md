@@ -20,6 +20,7 @@ All scripts are in `Assets/Scripts`. A script belongs to the system that owns th
 | `Dungeon` | Floor plans, drawing, room fights, routes, themes | `DungeonManager`, `FloorPlanner`, `FloorPainter`, `DungeonRoom` |
 | `Director` | Adaptive difficulty | `AIDirector`, `RoomRecord`, `DdaScoreCalculator` |
 | `Run` | End of a run, stars, the way back to the hub | `RunResultController`, `RunResultSession`, `HubReturn` |
+| `Audio` | Sounds and music | `AudioPlayer`, `Sound` (every moment that can be heard), `SoundLibrarySO` (which file belongs to it) |
 | `Save` | One save file for everything | `SaveSystem`, `SaveFileStore`, `AutoSaveManager` |
 | `UI` | Showing things. No game rules here | `UiWindow` (pauses the game, Escape closes the top one), `PauseMenu`, `BlessingWindow`, `CombatFeedback`, HUD scripts |
 | `Editor/Tests` | EditMode tests | |
@@ -68,6 +69,14 @@ Enemies also grow from floor to floor. `EnemyGrowthSO` holds the numbers, `Dunge
 ## End of a run
 
 A run is won at the exit of the last floor and lost when the player dies. `RunResultSession` carries the result into `RunResultScene`. Stars follow the health that is left: 1 star always, 2 from 40 %, 3 from 70 %. A loss gives none. The end of a run also clears the saved shops, so the hub has new goods.
+
+## Sound
+
+- `AudioPlayer` creates itself from `Assets/Resources/AudioPlayer` before the first scene and lives until the game closes. Everything calls `AudioPlayer.Play(Sound.X)`; without a player, as in tests, nothing happens.
+- `Assets/Data/SoundLibrary` holds the file and the volume for every sound. To change a sound, change it there.
+- `SceneMusic` sets the music of a scene, the theme that of a floor, and `DungeonRoom` that of a boss fight.
+- The files come from `Documentation/Tools/make_sounds.py`, which calculates them. They have no foreign licence.
+- Every `Button` needs a `ButtonSound`. `AudioTests` finds the ones without.
 
 ## Saves
 
