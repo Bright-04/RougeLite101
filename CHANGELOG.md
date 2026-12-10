@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0.0 the midd
 
 ## 0.32.0
 
-The game has been rebuilt from the ground up. Progress from older versions is not carried over in full.
+Most of the game has been rebuilt. Saves from 0.31.0 and older are not read, so you start a new game.
 
 ### New
 
