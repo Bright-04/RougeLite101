@@ -39,6 +39,7 @@ To run it from the source, open the project with Unity `6000.3.13f1`, open `Asse
 - [Architecture](./Documentation/Architecture.md): who owns what, main flows, rules
 - [Dungeon Floors](./Documentation/Dungeon_Floors.md): how floors are made and changed
 - [Releasing](./Documentation/Releasing.md): how a new version is published
+- [Art sources](./Documentation/Art_Sources.md): where the pictures come from, still incomplete
 - [Changelog](./CHANGELOG.md): what is new in each version
 
 ## License
