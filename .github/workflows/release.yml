@@ -59,6 +59,8 @@ jobs:
         with:
           testMode: editmode
           coverageEnabled: false
+          # Leaves out the tests that come with packages.
+          customParameters: -assemblyNames Assembly-CSharp-Editor
           githubToken: ${{ github.token }}
 
       - name: Build for Windows
