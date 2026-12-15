@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Obsidian Sword
-  <Description>k__BackingField: A tier 5 obsidian sword.
+  <Description>k__BackingField: Never needs sharpening. Never forgives a slip.
   <ItemImage>k__BackingField: {fileID: 6181141486849087659, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Silver Bow
-  <Description>k__BackingField: A tier 4 silver bow.
+  <Description>k__BackingField: Strung with something finer than thread.
   <ItemImage>k__BackingField: {fileID: 5886309156639613036, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

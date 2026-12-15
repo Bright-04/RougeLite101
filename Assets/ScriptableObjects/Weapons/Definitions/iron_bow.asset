@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: iron_bow
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Iron Bow
-  <Description>k__BackingField: A tier 3 iron bow.
+  <Description>k__BackingField: Heavy to draw and honest in flight.
   <ItemImage>k__BackingField: {fileID: -3693930848204076720, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 0

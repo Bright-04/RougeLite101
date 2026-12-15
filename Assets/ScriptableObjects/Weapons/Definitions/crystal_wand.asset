@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Crystal Wand
-  <Description>k__BackingField: A tier 7 crystal wand.
+  <Description>k__BackingField: Splits every thought into two sparks.
   <ItemImage>k__BackingField: {fileID: 2519451034228440175, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 2

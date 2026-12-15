@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: iron_lance
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Iron Lance
-  <Description>k__BackingField: A tier 3 iron spear.
+  <Description>k__BackingField: Meant for riders. You will have to run.
   <ItemImage>k__BackingField: {fileID: 8824793825499218426, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 0

@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Elven Sword
-  <Description>k__BackingField: A tier 11 elven sword.
+  <Description>k__BackingField: Forged under one full moon, over a hundred years.
   <ItemImage>k__BackingField: {fileID: -3765686734057958464, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 3

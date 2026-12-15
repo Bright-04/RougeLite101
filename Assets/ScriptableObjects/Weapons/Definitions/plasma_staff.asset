@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Plasma Staff
-  <Description>k__BackingField: A tier 8 plasma staff.
+  <Description>k__BackingField: Nobody knows who built it, or when.
   <ItemImage>k__BackingField: {fileID: 7364225122225125127, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 2

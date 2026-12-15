@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: wooden_staff
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Wooden Staff
-  <Description>k__BackingField: A tier 1 wooden staff.
+  <Description>k__BackingField: Still has a leaf on it.
   <ItemImage>k__BackingField: {fileID: -5894461416744959388, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 0

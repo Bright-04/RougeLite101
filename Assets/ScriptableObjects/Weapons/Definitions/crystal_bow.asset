@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Crystal Bow
-  <Description>k__BackingField: A tier 7 crystal bow.
+  <Description>k__BackingField: Every arrow leaves a chime behind.
   <ItemImage>k__BackingField: {fileID: -1016354459012206836, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 2

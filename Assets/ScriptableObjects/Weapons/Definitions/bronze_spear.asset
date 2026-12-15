@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: bronze_spear
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Bronze Spear
-  <Description>k__BackingField: A tier 2 bronze spear.
+  <Description>k__BackingField: Keeps trouble at arm's length.
   <ItemImage>k__BackingField: {fileID: -2151156198948558237, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 0

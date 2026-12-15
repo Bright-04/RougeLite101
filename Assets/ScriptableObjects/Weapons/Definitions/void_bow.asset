@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Void Bow
-  <Description>k__BackingField: A tier 12 void bow.
+  <Description>k__BackingField: The arrows arrive from the other side.
   <ItemImage>k__BackingField: {fileID: 9148083760369401735, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 4

@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Void Axe
-  <Description>k__BackingField: A tier 12 void axe.
+  <Description>k__BackingField: Splits wood, bone and distance.
   <ItemImage>k__BackingField: {fileID: 5955489899270848965, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 4

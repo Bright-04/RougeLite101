@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Magma Staff
-  <Description>k__BackingField: A tier 10 magma staff.
+  <Description>k__BackingField: Something inside it is still melting.
   <ItemImage>k__BackingField: {fileID: 6146745670733231223, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 3

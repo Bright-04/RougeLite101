@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Magma Spear
-  <Description>k__BackingField: A tier 10 magma spear.
+  <Description>k__BackingField: Leaves holes with glowing edges.
   <ItemImage>k__BackingField: {fileID: -7880560510917792541, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 3

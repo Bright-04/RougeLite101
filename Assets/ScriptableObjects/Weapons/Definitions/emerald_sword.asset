@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Emerald Sword
-  <Description>k__BackingField: A tier 9 emerald sword.
+  <Description>k__BackingField: It never rusts. It moults.
   <ItemImage>k__BackingField: {fileID: -1947063754545748257, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 2

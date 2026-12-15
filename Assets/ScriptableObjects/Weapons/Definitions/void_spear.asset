@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Void Spear
-  <Description>k__BackingField: A tier 12 void spear.
+  <Description>k__BackingField: The tip is always a little further than it looks.
   <ItemImage>k__BackingField: {fileID: 2320596956770089720, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 4

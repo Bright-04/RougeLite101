@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Golden Spear
-  <Description>k__BackingField: A tier 6 golden spear.
+  <Description>k__BackingField: Carried in parades, sharpened in secret.
   <ItemImage>k__BackingField: {fileID: 4301660057744541204, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

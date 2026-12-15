@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Golden Bow
-  <Description>k__BackingField: A tier 6 golden bow.
+  <Description>k__BackingField: Too pretty to shoot. Shoot it anyway.
   <ItemImage>k__BackingField: {fileID: 2196975100302409650, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

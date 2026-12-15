@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Elven Bow
-  <Description>k__BackingField: A tier 11 elven bow.
+  <Description>k__BackingField: Weighs nothing. Misses nothing.
   <ItemImage>k__BackingField: {fileID: 2017045984787307948, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 3

@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Magma Mace
-  <Description>k__BackingField: A tier 10 magma mace.
+  <Description>k__BackingField: A piece of volcano on a handle.
   <ItemImage>k__BackingField: {fileID: 4539396030733196101, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 3

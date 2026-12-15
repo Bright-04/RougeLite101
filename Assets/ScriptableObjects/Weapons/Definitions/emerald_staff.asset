@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Emerald Staff
-  <Description>k__BackingField: A tier 9 emerald staff.
+  <Description>k__BackingField: Flowers turn towards it.
   <ItemImage>k__BackingField: {fileID: -1738491802560757718, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 2

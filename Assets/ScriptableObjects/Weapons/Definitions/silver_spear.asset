@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Silver Spear
-  <Description>k__BackingField: A tier 4 silver spear.
+  <Description>k__BackingField: Blessed by three priests who disagreed.
   <ItemImage>k__BackingField: {fileID: 7561259404559638113, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

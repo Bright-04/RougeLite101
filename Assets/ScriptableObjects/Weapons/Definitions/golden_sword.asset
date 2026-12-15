@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Golden Sword
-  <Description>k__BackingField: A tier 6 golden sword.
+  <Description>k__BackingField: Shines brightest just before it lands.
   <ItemImage>k__BackingField: {fileID: 8717667839405764611, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

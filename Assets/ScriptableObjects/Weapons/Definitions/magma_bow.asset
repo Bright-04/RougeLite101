@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Magma Bow
-  <Description>k__BackingField: A tier 10 magma bow.
+  <Description>k__BackingField: The arrows are lit before they fly.
   <ItemImage>k__BackingField: {fileID: -6714362139826379740, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 3

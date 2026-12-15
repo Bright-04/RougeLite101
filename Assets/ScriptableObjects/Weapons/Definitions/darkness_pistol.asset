@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Darkness Pistol
-  <Description>k__BackingField: A tier 13 darkness pistol.
+  <Description>k__BackingField: The flash is black.
   <ItemImage>k__BackingField: {fileID: -4270342437081465858, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 4

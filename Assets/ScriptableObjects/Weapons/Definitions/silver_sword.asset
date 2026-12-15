@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Silver Sword
-  <Description>k__BackingField: A tier 4 silver sword.
+  <Description>k__BackingField: Monsters remember this metal.
   <ItemImage>k__BackingField: {fileID: 8039459880111835733, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

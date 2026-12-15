@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: bronze_sword
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Bronze Sword
-  <Description>k__BackingField: A tier 2 bronze sword.
+  <Description>k__BackingField: Dented, but the edge still holds.
   <ItemImage>k__BackingField: {fileID: 52785962236547184, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 0

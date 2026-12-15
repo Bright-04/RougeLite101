@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Obsidian Staff
-  <Description>k__BackingField: A tier 5 obsidian staff.
+  <Description>k__BackingField: Your reflection in it blinks too late.
   <ItemImage>k__BackingField: {fileID: -4847216346179971792, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Emerald Pistol
-  <Description>k__BackingField: A tier 9 emerald pistol.
+  <Description>k__BackingField: Small, green and very bad manners.
   <ItemImage>k__BackingField: {fileID: 8584349899807532520, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 2

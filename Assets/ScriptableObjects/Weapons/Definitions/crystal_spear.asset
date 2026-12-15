@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Crystal Spear
-  <Description>k__BackingField: A tier 7 crystal spear.
+  <Description>k__BackingField: Light goes in and comes out sharper.
   <ItemImage>k__BackingField: {fileID: 3380351715199485867, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 2

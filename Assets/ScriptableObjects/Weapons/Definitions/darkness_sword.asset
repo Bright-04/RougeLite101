@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Darkness Sword
-  <Description>k__BackingField: A tier 13 darkness sword.
+  <Description>k__BackingField: It casts no shadow. It keeps them.
   <ItemImage>k__BackingField: {fileID: 5200008473879628154, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 4

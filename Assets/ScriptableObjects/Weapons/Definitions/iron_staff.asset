@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: iron_staff
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Iron Staff
-  <Description>k__BackingField: A tier 3 iron staff.
+  <Description>k__BackingField: Plain metal with a quiet hum inside.
   <ItemImage>k__BackingField: {fileID: -2955211545275086457, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 0

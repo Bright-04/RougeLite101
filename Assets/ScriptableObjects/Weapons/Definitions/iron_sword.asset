@@ -18,7 +18,7 @@ MonoBehaviour:
   - sword_basic
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Iron Sword
-  <Description>k__BackingField: A tier 3 iron sword.
+  <Description>k__BackingField: No name, no legend, no nonsense.
   <ItemImage>k__BackingField: {fileID: 1180039066068472714, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 0

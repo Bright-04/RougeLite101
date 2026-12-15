@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Emerald Spear
-  <Description>k__BackingField: A tier 9 emerald spear.
+  <Description>k__BackingField: Cut from the heart of an old forest.
   <ItemImage>k__BackingField: {fileID: -2235392175106199049, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 2

@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinitionSO
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: axe_heavy
+  formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Heavy Axe
-  <Description>k__BackingField: A slow axe with heavy impact.
+  <Description>k__BackingField: Slow to lift, hard to stop.
   <ItemImage>k__BackingField: {fileID: 5955489899270848965, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 0

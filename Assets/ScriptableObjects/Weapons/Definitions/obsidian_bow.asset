@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Obsidian Bow
-  <Description>k__BackingField: A tier 5 obsidian bow.
+  <Description>k__BackingField: Black glass that bends and should not.
   <ItemImage>k__BackingField: {fileID: -8650259950766372697, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 1

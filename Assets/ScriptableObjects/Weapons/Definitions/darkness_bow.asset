@@ -17,7 +17,7 @@ MonoBehaviour:
   formerIds: []
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Darkness Bow
-  <Description>k__BackingField: A tier 13 darkness bow.
+  <Description>k__BackingField: You hear the arrow after it has landed.
   <ItemImage>k__BackingField: {fileID: -3180680126344169746, guid: 2bee79544a0a1bf418b0c7cab8c84384, type: 3}
   modifiersData: []
   rarity: 4

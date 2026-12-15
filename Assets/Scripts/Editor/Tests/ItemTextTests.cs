@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -29,5 +31,16 @@ public class ItemTextTests
     {
         WeaponDefinitionSO sword = AssetDatabase.LoadAssetAtPath<WeaponDefinitionSO>("Assets/ScriptableObjects/Weapons/Definitions/wooden_sword.asset");
         StringAssert.Contains($"{sword.Damage} Damage", sword.DescribeWithModifiers());
+    }
+
+    [Test]
+    public void EveryWeapon_HasItsOwnText()
+    {
+        List<string> texts = AssetDatabase.FindAssets("t:WeaponDefinitionSO")
+            .Select(guid => AssetDatabase.LoadAssetAtPath<WeaponDefinitionSO>(AssetDatabase.GUIDToAssetPath(guid)).Description)
+            .ToList();
+
+        CollectionAssert.AllItemsAreUnique(texts);
+        Assert.IsEmpty(texts.Where(text => text.Contains(" tier ")));
     }
 }
