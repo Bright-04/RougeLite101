@@ -35,12 +35,12 @@ public class SaveFileStoreTests
         bag.SetItemAt(3, potion, 7);
 
         GameSaveData data = CreateSave(3200);
-        data.safeInventory = new SafeInventorySaveData(bag);
-        data.dungeonInventory = new DungeonInventorySaveData(TestItems.Bag(5));
+        data.safeInventory = new InventorySaveData(bag);
+        data.dungeonInventory = new InventorySaveData(TestItems.Bag(5));
         data.equipment.helmetArmorId = "helmet";
         data.hasHubPosition = true;
         playerObject.transform.position = new Vector3(1f, 2f, 0f);
-        data.hubPosition = new GameHomePositionData(playerObject);
+        data.hubPosition = new GameHomePositionData(playerObject.transform.position);
         data.shops.Add(new ShopSaveData { shopId = "shop" });
         data.shops[0].items.Add(new ShopItemSaveData { itemId = "potion", currentStock = 4 });
 

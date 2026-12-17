@@ -182,7 +182,7 @@ public class ShopWindow : MonoBehaviour
     {
         AudioPlayer.Play(Sound.Trade);
         SaveSystem.StoreShop(stock.ToSaveData(shop.ShopId));
-        AutoSaveManager.TrySaveActiveSceneState();
+        AutoSaveManager.SaveNow();
         Refresh();
     }
 }

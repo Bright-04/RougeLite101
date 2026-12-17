@@ -1,68 +1,41 @@
 using UnityEngine;
 
+/// <summary>The portal at the end of a floor. It leads to the next floor, or ends the run on the last one.</summary>
 [RequireComponent(typeof(Collider2D))]
 public class ExitDoor : MonoBehaviour
 {
-    private Collider2D _col;
-    private bool _consumed;
-    private DungeonManager _mgr;
+    private DungeonManager manager;
+    private bool isUsed;
 
-    void Awake()
+    private void Awake()
     {
-        _col = GetComponent<Collider2D>();
-        _col.isTrigger = true;
-        _col.enabled = true;
+        Collider2D trigger = GetComponent<Collider2D>();
+        trigger.isTrigger = true;
+        trigger.enabled = true;
     }
 
-    public void Init(DungeonManager mgr)
+    public void Init(DungeonManager owner)
     {
-        _mgr = mgr;
-        _consumed = false;
+        manager = owner;
+        isUsed = false;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (_consumed) return;
-        if (!other.CompareTag("Player")) return;
-        if (RunResultController.Instance != null && RunResultController.Instance.IsRunFinished) return;
-
-        _consumed = true;
-
-        Debug.Log("Player entered exit door.");
-
-        if (_mgr != null)
+        RunResultController result = RunResultController.Instance;
+        if (isUsed || result.IsRunFinished || !other.CompareTag("Player"))
         {
-            bool shouldCompleteRun = RunResultRules.ShouldCompleteRunFromExitPortal(_mgr.currentFloor, _mgr.maxFloor);
-            Debug.Log($"ExitDoor: Entered on floor {_mgr.currentFloor}/{_mgr.maxFloor}. shouldCompleteRun={shouldCompleteRun}");
-
-            if (shouldCompleteRun)
-            {
-                RunResultController runResultController = RunResultController.Instance != null
-                    ? RunResultController.Instance
-                    : FindAnyObjectByType<RunResultController>(FindObjectsInactive.Include);
-
-                if (runResultController == null)
-                {
-                    Debug.LogError("ExitDoor: RunResultController reference is missing for final portal completion.", this);
-                    _consumed = false;
-                    return;
-                }
-
-                if (!runResultController.TryCompleteRunFromExitPortal())
-                {
-                    Debug.LogError("ExitDoor: Final portal could not complete the run result handoff.", this);
-                    _consumed = false;
-                }
-
-                return;
-            }
-
-            _mgr.LoadNextFloor();
+            return;
         }
-        else
+
+        isUsed = true;
+        if (!RunResultRules.ShouldCompleteRunFromExitPortal(manager.currentFloor, manager.maxFloor))
         {
-            Debug.LogWarning("ExitDoor: DungeonManager reference is missing.");
-            _consumed = false;
+            manager.LoadNextFloor();
+        }
+        else if (!result.TryCompleteRunFromExitPortal())
+        {
+            isUsed = false;
         }
     }
 }

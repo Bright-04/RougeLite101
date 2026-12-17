@@ -55,7 +55,7 @@ public class PauseMenu : MonoBehaviour
         UiWindow.CloseAll();
         if (IsInHub)
         {
-            AutoSaveManager.TrySaveActiveSceneState();
+            AutoSaveManager.SaveNow();
             GameManager.Instance.DestroyEverything();
             SceneManager.LoadScene(MainMenuScene);
         }

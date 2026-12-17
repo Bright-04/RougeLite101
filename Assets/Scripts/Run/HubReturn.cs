@@ -11,7 +11,7 @@ public static class HubReturn
 
     public static void Go()
     {
-        AutoSaveManager.TrySaveActiveSceneState();
+        AutoSaveManager.SaveNow();
 
         PlayerStats player = Object.FindAnyObjectByType<PlayerStats>();
         if (player != null)

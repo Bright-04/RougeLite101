@@ -1,22 +1,19 @@
 using System;
 using UnityEngine;
 
-/// <summary>
-/// Class chứa data cần save - PHẢI có [Serializable]
-/// </summary>
+/// <summary>Where the player stood in the hub.</summary>
 [Serializable]
 public class GameHomePositionData
 {
-    //position in GameHome
     public float[] position;
 
-    public GameHomePositionData(GameObject player)
-    {    
-        //position
-        position = new float[3];
-        position[0] = player.transform.position.x;
-        position[1] = player.transform.position.y;
-        position[2] = player.transform.position.z;
+    public GameHomePositionData(Vector3 position)
+    {
+        this.position = new[] { position.x, position.y, position.z };
+    }
 
+    public Vector3 ToVector()
+    {
+        return new Vector3(position[0], position[1], position[2]);
     }
 }

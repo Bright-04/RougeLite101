@@ -15,8 +15,8 @@ public class GameSaveData
     public bool hasPlayer;
     public PlayerStatsData stats;
     public PlayerMoneySaveData money;
-    public SafeInventorySaveData safeInventory;
-    public DungeonInventorySaveData dungeonInventory;
+    public InventorySaveData safeInventory;
+    public InventorySaveData dungeonInventory;
     public EquipmentSaveData equipment;
 
     public bool hasHubPosition;

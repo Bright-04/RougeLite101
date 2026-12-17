@@ -1,43 +1,21 @@
 using System;
 using System.Collections.Generic;
 
+/// <summary>What lies in the slots of one bag.</summary>
 [Serializable]
-public class SafeInventorySaveData
+public class InventorySaveData
 {
     public List<InventoryItemSaveData> items = new List<InventoryItemSaveData>();
 
-    public SafeInventorySaveData(InventorySO inventory)
+    public InventorySaveData(InventorySO bag)
     {
-        foreach (var pair in inventory.GetCurrentInventoryState())
+        foreach (KeyValuePair<int, InventoryItem> slot in bag.GetCurrentInventoryState())
         {
-            InventoryItem item = pair.Value;
-
             items.Add(new InventoryItemSaveData
             {
-                slotIndex = pair.Key,
-                itemId = item.item.ItemId,
-                quantity = item.quantity
-            });
-        }
-    }
-}
-
-[Serializable]
-public class DungeonInventorySaveData
-{
-    public List<InventoryItemSaveData> items = new List<InventoryItemSaveData>();
-
-    public DungeonInventorySaveData(InventorySO inventory)
-    {
-        foreach (var pair in inventory.GetCurrentInventoryState())
-        {
-            InventoryItem item = pair.Value;
-
-            items.Add(new InventoryItemSaveData
-            {
-                slotIndex = pair.Key,
-                itemId = item.item.ItemId,
-                quantity = item.quantity
+                slotIndex = slot.Key,
+                itemId = slot.Value.item.ItemId,
+                quantity = slot.Value.quantity
             });
         }
     }

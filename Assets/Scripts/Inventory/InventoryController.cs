@@ -115,51 +115,25 @@ public class InventoryController : MonoBehaviour
         }
     }
 
-    public void LoadSafeInventory(SafeInventorySaveData inventoryData)
+    public void Load(InventorySaveData safeBag, InventorySaveData dungeonBag)
     {
-        if (inventoryData == null)
-        {
-            Debug.LogWarning("InventoryController: LoadSafeInventory called with null data.", this);
-            return;
-        }
-
-        safeInventoryData.Clear();
-
-        foreach (var savedItem in inventoryData.items)
-        {
-            ItemSO item = itemDatabase.GetItem(savedItem.itemId);
-
-            if (item == null)
-            {
-                Debug.LogWarning($"LoadSafeInventory Missing item: {savedItem.itemId}");
-                continue;
-            }
-
-            safeInventoryData.SetItemAt(savedItem.slotIndex, item, savedItem.quantity);
-        }
+        Fill(safeInventoryData, safeBag);
+        Fill(dungeonInventoryData, dungeonBag);
     }
 
-    public void LoadDungeonInventory(DungeonInventorySaveData inventoryData)
+    private void Fill(InventorySO bag, InventorySaveData saved)
     {
-        if (inventoryData == null)
+        bag.Clear();
+        foreach (InventoryItemSaveData slot in saved.items)
         {
-            Debug.LogWarning("InventoryController: LoadDungeonInventory called with null data.", this);
-            return;
-        }
-
-        dungeonInventoryData.Clear();
-
-        foreach (var savedItem in inventoryData.items)
-        {
-            ItemSO item = itemDatabase.GetItem(savedItem.itemId);
-
+            ItemSO item = itemDatabase.GetItem(slot.itemId);
             if (item == null)
             {
-                Debug.LogWarning($"LoadDungeonInventory Missing item: {savedItem.itemId}");
+                Debug.LogWarning($"The saved item '{slot.itemId}' does not exist any more.", this);
                 continue;
             }
 
-            dungeonInventoryData.SetItemAt(savedItem.slotIndex, item, savedItem.quantity);
+            bag.SetItemAt(slot.slotIndex, item, slot.quantity);
         }
     }
 }
