@@ -127,13 +127,10 @@ public class InventoryController : MonoBehaviour
         foreach (InventoryItemSaveData slot in saved.items)
         {
             ItemSO item = itemDatabase.GetItem(slot.itemId);
-            if (item == null)
+            if (item != null)
             {
-                Debug.LogWarning($"The saved item '{slot.itemId}' does not exist any more.", this);
-                continue;
+                bag.SetItemAt(slot.slotIndex, item, slot.quantity);
             }
-
-            bag.SetItemAt(slot.slotIndex, item, slot.quantity);
         }
     }
 }

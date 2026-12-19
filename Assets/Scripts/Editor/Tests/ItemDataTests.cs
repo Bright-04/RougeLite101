@@ -34,7 +34,6 @@ public class ItemDataTests
         ItemDatabase database = LoadAll<ItemDatabase>().Single();
         database.Initialize();
         Assert.AreEqual(expected, database.GetItem(savedId).ItemId);
-        Assert.AreEqual(expected, LoadAll<WeaponRegistry>().Single().GetById(savedId).ItemId);
     }
 
     [Test]
@@ -43,20 +42,6 @@ public class ItemDataTests
         ItemDatabase database = LoadAll<ItemDatabase>().Single();
         database.Initialize();
         AssertNoneMissing(LoadAll<ItemSO>().Where(item => database.GetItem(item.ItemId) != item));
-    }
-
-    [Test]
-    public void EveryArmor_IsInTheArmorRegistry()
-    {
-        HashSet<Object> registered = ReferencedBy(LoadAll<ArmorRegistry>().Single());
-        AssertNoneMissing(LoadAll<ArmorDefinitionSO>().Where(armor => !registered.Contains(armor)));
-    }
-
-    [Test]
-    public void EveryWeapon_IsInTheWeaponRegistry()
-    {
-        HashSet<Object> registered = ReferencedBy(LoadAll<WeaponRegistry>().Single());
-        AssertNoneMissing(LoadAll<WeaponDefinitionSO>().Where(weapon => !registered.Contains(weapon)));
     }
 
     [Test]
@@ -92,19 +77,5 @@ public class ItemDataTests
             .Select(AssetDatabase.LoadAssetAtPath<T>)
             .Where(asset => asset != null)
             .ToList();
-    }
-
-    private static HashSet<Object> ReferencedBy(Object asset)
-    {
-        HashSet<Object> result = new HashSet<Object>();
-        SerializedProperty property = new SerializedObject(asset).GetIterator();
-        while (property.NextVisible(true))
-        {
-            if (property.propertyType == SerializedPropertyType.ObjectReference && property.objectReferenceValue != null)
-            {
-                result.Add(property.objectReferenceValue);
-            }
-        }
-        return result;
     }
 }

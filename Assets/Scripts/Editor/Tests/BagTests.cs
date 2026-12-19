@@ -11,7 +11,7 @@ public class BagTests
     public void SetUp()
     {
         playerObject = new GameObject("TestPlayer");
-        playerObject.AddComponent<PlayerStats>();
+        TestPlayer.AddTo(playerObject);
         inventory = playerObject.AddComponent<InventoryController>();
         armor = playerObject.AddComponent<ArmorController>();
         TestItems.SetPrivate(armor, "inventoryController", inventory);
@@ -45,7 +45,7 @@ public class BagTests
         bag.SetItemAt(0, TestItems.Helmet("filler"), 1);
 
         Assert.IsFalse(armor.Unequip(ArmorType.Helmet));
-        Assert.AreSame(worn, armor.Helmet);
+        Assert.AreSame(worn, armor.Get(ArmorType.Helmet));
     }
 
     [Test]
@@ -56,7 +56,7 @@ public class BagTests
         armor.Equip(worn);
 
         Assert.IsTrue(armor.Unequip(ArmorType.Helmet));
-        Assert.IsNull(armor.Helmet);
+        Assert.IsNull(armor.Get(ArmorType.Helmet));
         Assert.AreSame(worn, bag.GetItemAt(0).item);
     }
 
@@ -71,7 +71,7 @@ public class BagTests
 
         inventory.Use(bag, 0);
 
-        Assert.AreSame(replacement, armor.Helmet);
+        Assert.AreSame(replacement, armor.Get(ArmorType.Helmet));
         Assert.AreSame(worn, bag.GetItemAt(0).item);
     }
 
@@ -87,6 +87,34 @@ public class BagTests
 
         Assert.AreSame(weapon, bag.GetItemAt(0).item);
         Assert.AreEqual(1, bag.GetItemAt(0).quantity);
+    }
+
+    [Test]
+    public void Armor_GivesItsBonusOnceAndTakesItBack()
+    {
+        UseBag(2);
+        PlayerStats stats = playerObject.GetComponent<PlayerStats>();
+        float bare = stats.MaxHealth;
+        ArmorDefinitionSO light = HelmetWithHealth(10f);
+        ArmorDefinitionSO heavy = HelmetWithHealth(30f);
+
+        light.PerformAction(playerObject);
+        Assert.AreEqual(bare + 10f, stats.MaxHealth);
+
+        heavy.PerformAction(playerObject);
+        Assert.AreEqual(bare + 30f, stats.MaxHealth);
+
+        armor.Unequip(ArmorType.Helmet);
+        Assert.AreEqual(bare, stats.MaxHealth);
+    }
+
+    private static ArmorDefinitionSO HelmetWithHealth(float amount)
+    {
+        ArmorDefinitionSO helmet = TestItems.Helmet($"health {amount}");
+        StatBonusModifierSO bonus = ScriptableObject.CreateInstance<StatBonusModifierSO>();
+        TestItems.SetPrivate(bonus, "stat", StatType.MaxHealth);
+        helmet.modifiersData.Add(new ModifierData { statModifier = bonus, value = amount });
+        return helmet;
     }
 
     private InventorySO UseBag(int size)

@@ -155,7 +155,7 @@ public class SaveFileStoreTests
             hasPlayer = true,
             stats = new PlayerStatsData(stats),
             money = new PlayerMoneySaveData(money),
-            equipment = new EquipmentSaveData(null, GetOrAdd<ArmorController>())
+            equipment = new EquipmentSaveData(GetOrAdd<EquipmentManager>(), GetOrAdd<ArmorController>())
         };
     }
 

@@ -109,7 +109,7 @@ public class AutoSaveManager : MonoBehaviour
     private void Load(GameSaveData save)
     {
         stats.LoadFromData(save.stats);
-        armor.LoadArmour(save.equipment);
+        armor.Load(save.equipment);
         equipment.LoadWeapons(save.equipment);
         stats.RefillHealthAndMana();
 

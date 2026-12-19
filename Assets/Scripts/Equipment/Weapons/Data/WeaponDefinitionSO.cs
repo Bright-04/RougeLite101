@@ -49,9 +49,6 @@ public class WeaponDefinitionSO : EquipmentDefinitionSO
     [Tooltip("How far a projectile flies.")]
     [SerializeField] private float range = 1f;
 
-    /// <summary>The authored text id that saves and registries use.</summary>
-    public string WeaponId => EquipmentId;
-
     public GameObject WeaponPrefab => weaponPrefab;
     public WeaponHoldSO Hold => hold;
     public float SpriteAngle => spriteAngle;

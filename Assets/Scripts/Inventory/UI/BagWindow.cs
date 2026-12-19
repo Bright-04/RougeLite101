@@ -269,10 +269,10 @@ public class BagWindow : MonoBehaviour
         {
             case Gear.MainWeapon: return equipment.GetWeaponDefinition(EquipmentManager.WeaponSlot.Main);
             case Gear.SubWeapon: return equipment.GetWeaponDefinition(EquipmentManager.WeaponSlot.Sub);
-            case Gear.Helmet: return armor.Helmet;
-            case Gear.Chestplate: return armor.Chestplate;
-            case Gear.Leggings: return armor.Leggings;
-            default: return armor.Boots;
+            case Gear.Helmet: return armor.Get(ArmorType.Helmet);
+            case Gear.Chestplate: return armor.Get(ArmorType.Chestplate);
+            case Gear.Leggings: return armor.Get(ArmorType.Leggings);
+            default: return armor.Get(ArmorType.Boots);
         }
     }
 

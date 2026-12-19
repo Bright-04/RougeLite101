@@ -8,32 +8,17 @@ public enum ArmorType
     Boots
 }
 
+/// <summary>A piece of armor.</summary>
 [CreateAssetMenu(fileName = "NewArmor", menuName = "Equipment/Armor Definition")]
-/// <summary>
-/// Armor definition data uses the inherited EquipmentId as its stable authored identity.
-/// Keep that string-based ID aligned with save/load and registry lookups.
-/// </summary>
 public class ArmorDefinitionSO : EquipmentDefinitionSO
 {
     [Header("Armor")]
-    [SerializeField] private ArmorType armorType; 
+    [SerializeField] private ArmorType armorType;
 
-    public ArmorType ArmorType => armorType;  
+    public ArmorType ArmorType => armorType;
 
     public override bool PerformAction(GameObject character)
     {
-        ArmorController armorController = character.GetComponent<ArmorController>();
-        if (armorController == null)
-        {
-            return false;
-        }
-
-        if (!armorController.Equip(this))
-        {
-            return false;
-        }
-
-        PlayerStatModifierSO.ApplyAll(modifiersData, character);
-        return true;
+        return character.TryGetComponent(out ArmorController controller) && controller.Equip(this);
     }
 }

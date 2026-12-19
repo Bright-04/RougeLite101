@@ -105919,10 +105919,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1339241568981859123, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
-      propertyPath: weaponRegistry
-      value: 
-      objectReference: {fileID: 11400000, guid: 33e69cf0b17abfb418c7456f649d3b95, type: 2}
     - target: {fileID: 1918963932709273604, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
       propertyPath: m_Name
       value: Player
@@ -105932,20 +105928,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4224413695501365352, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
-      propertyPath: promptText
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4224413695501365352, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
-      propertyPath: promptPanel
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4224413695501365352, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
       propertyPath: interactableLayer.m_Bits
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7707758155450303520, guid: 94a0d711e21967f4b9a7e7a8abe82748, type: 3}
-      propertyPath: inventoryUI
-      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

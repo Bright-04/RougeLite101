@@ -1,171 +1,101 @@
 using System;
 using UnityEngine;
 
+/// <summary>The four pieces of armor the player wears, and the bonuses they give.</summary>
 public class ArmorController : MonoBehaviour
 {
-    public ArmorDefinitionSO Helmet { get; private set; }
-    public ArmorDefinitionSO Chestplate { get; private set; }
-    public ArmorDefinitionSO Leggings { get; private set; }
-    public ArmorDefinitionSO Boots { get; private set; }
+    [SerializeField] private ItemDatabase itemDatabase;
 
-    [SerializeField] private InventoryController inventoryController;
-    [SerializeField] private ArmorRegistry registry;
-    public event Action OnArmourChanged;
+    private readonly ArmorDefinitionSO[] worn = new ArmorDefinitionSO[Enum.GetValues(typeof(ArmorType)).Length];
 
-    private void Start()
+    private InventoryController inventoryController;
+
+    private void Awake()
     {
-
-        if (inventoryController == null)
-        {
-            inventoryController = GetComponent<InventoryController>();
-        }
-
-        if (inventoryController == null)
-        {
-            Debug.LogError("InventoryController not found on " + gameObject.name);
-
-        }
+        inventoryController = GetComponent<InventoryController>();
     }
 
-    /// <returns>False when the piece being replaced has no room in the bag. Nothing changes then.</returns>
-    public bool Equip(ArmorDefinitionSO armour)
+    /// <returns>The piece that is worn there, or null.</returns>
+    public ArmorDefinitionSO Get(ArmorType type)
     {
-        ArmorDefinitionSO replaced = GetArmor(armour.ArmorType);
-        if (!TryReturnToBag(replaced))
+        return worn[(int)type];
+    }
+
+    /// <summary>Puts the armor on. A piece that is replaced goes into the bag.</summary>
+    /// <returns>False when the piece being replaced has no room in the bag. Nothing changes then.</returns>
+    public bool Equip(ArmorDefinitionSO armor)
+    {
+        ArmorDefinitionSO replaced = Get(armor.ArmorType);
+        if (replaced != null && !TryReturnToBag(replaced))
         {
             return false;
         }
 
-        SetArmor(armour.ArmorType, armour);
-        OnArmourChanged?.Invoke();
+        PutOn(armor);
         return true;
     }
 
     /// <returns>False when the slot is empty or the bag has no room. The armor stays on then.</returns>
     public bool Unequip(ArmorType type)
     {
-        ArmorDefinitionSO removed = GetArmor(type);
+        ArmorDefinitionSO removed = Get(type);
         if (removed == null || !TryReturnToBag(removed))
         {
             return false;
         }
 
-        SetArmor(type, null);
-        OnArmourChanged?.Invoke();
+        TakeOff(type);
         return true;
+    }
+
+    public void Load(EquipmentSaveData save)
+    {
+        foreach (ArmorType type in Enum.GetValues(typeof(ArmorType)))
+        {
+            TakeOff(type);
+        }
+
+        foreach (string id in new[] { save.helmetArmorId, save.chestplateArmorId, save.leggingsArmorId, save.bootsArmorId })
+        {
+            if (itemDatabase.GetItem(id) is ArmorDefinitionSO armor)
+            {
+                PutOn(armor);
+            }
+        }
+    }
+
+    /// <summary>Adds the bonuses of all worn armor again after all bonuses were cleared.</summary>
+    public void ReapplyArmorBuffs()
+    {
+        foreach (ArmorDefinitionSO armor in worn)
+        {
+            if (armor != null)
+            {
+                PlayerStatModifierSO.ApplyAll(armor.modifiersData, gameObject);
+            }
+        }
     }
 
     private bool TryReturnToBag(ArmorDefinitionSO armor)
     {
-        if (armor == null)
-        {
-            return true;
-        }
-
-        InventorySO bag = inventoryController != null ? inventoryController.CurrentInventoryData : null;
-        if (bag == null || !bag.CanFit(armor, 1))
-        {
-            return false;
-        }
-
-        PlayerStatModifierSO.RemoveAll(armor.modifiersData, gameObject);
-        bag.AddItem(armor, 1);
-        return true;
+        InventorySO bag = inventoryController.CurrentInventoryData;
+        return bag != null && bag.AddItem(armor, 1) == 0;
     }
 
-    private ArmorDefinitionSO GetArmor(ArmorType type)
+    private void PutOn(ArmorDefinitionSO armor)
     {
-        switch (type)
-        {
-            case ArmorType.Helmet: return Helmet;
-            case ArmorType.Chestplate: return Chestplate;
-            case ArmorType.Leggings: return Leggings;
-            default: return Boots;
-        }
-    }
-
-    private void SetArmor(ArmorType type, ArmorDefinitionSO armor)
-    {
-        switch (type)
-        {
-            case ArmorType.Helmet: Helmet = armor; break;
-            case ArmorType.Chestplate: Chestplate = armor; break;
-            case ArmorType.Leggings: Leggings = armor; break;
-            case ArmorType.Boots: Boots = armor; break;
-        }
-    }
-
-    public void LoadArmour(EquipmentSaveData data)
-    {
-        ClearLoadedArmor();
-
-        ApplyLoadedArmor(registry.GetById(data.helmetArmorId));
-        ApplyLoadedArmor(registry.GetById(data.chestplateArmorId));
-        ApplyLoadedArmor(registry.GetById(data.leggingsArmorId));
-        ApplyLoadedArmor(registry.GetById(data.bootsArmorId));
-
-        OnArmourChanged?.Invoke();
-    }
-
-    private void ApplyLoadedArmor(ArmorDefinitionSO armor)
-    {
-        if (armor == null) return;
-
-        switch (armor.ArmorType)
-        {
-            case ArmorType.Helmet:
-                Helmet = armor;
-                break;
-
-            case ArmorType.Chestplate:
-                Chestplate = armor;
-                break;
-
-            case ArmorType.Leggings:
-                Leggings = armor;
-                break;
-
-            case ArmorType.Boots:
-                Boots = armor;
-                break;
-        }
-
+        TakeOff(armor.ArmorType);
+        worn[(int)armor.ArmorType] = armor;
         PlayerStatModifierSO.ApplyAll(armor.modifiersData, gameObject);
     }
 
-    private void ClearLoadedArmor()
+    private void TakeOff(ArmorType type)
     {
-        RemoveArmorStats(Helmet);
-        RemoveArmorStats(Chestplate);
-        RemoveArmorStats(Leggings);
-        RemoveArmorStats(Boots);
-
-        Helmet = null;
-        Chestplate = null;
-        Leggings = null;
-        Boots = null;
-    }
-
-    private void RemoveArmorStats(ArmorDefinitionSO armor)
-    {
-        if (armor == null) return;
-
-        PlayerStatModifierSO.RemoveAll(armor.modifiersData, gameObject);
-    }
-
-    public void ReapplyArmorBuffs()
-    {
-        ReapplyArmor(Helmet);
-        ReapplyArmor(Chestplate);
-        ReapplyArmor(Leggings);
-        ReapplyArmor(Boots);
-    }
-
-    private void ReapplyArmor(ArmorDefinitionSO armor)
-    {
-        if (armor == null)
-            return;
-
-        PlayerStatModifierSO.ApplyAll(armor.modifiersData, gameObject);
+        ArmorDefinitionSO armor = Get(type);
+        if (armor != null)
+        {
+            PlayerStatModifierSO.RemoveAll(armor.modifiersData, gameObject);
+            worn[(int)type] = null;
+        }
     }
 }

@@ -85,7 +85,7 @@ A run is won at the exit of the last floor and lost when the player dies. `RunRe
 - `AutoSaveManager` loads the player at the start and saves every minute, when the game closes and through `AutoSaveManager.SaveNow()`.
 - Saves store the text `ItemId` of an item, and `ItemDatabase` finds the item by it. `ItemSO.ID` changes with every start and must never be saved.
 - An item that replaces another one lists the old id in `formerIds`, so old saves still find it.
-- The menu `Tools/Validate/Architecture Identity` finds empty and duplicate ids.
+- `ItemDatabase` is the only list of items and holds weapons and armor too. `ItemDataTests` finds items that are missing there and ids that are empty or used twice.
 
 ## Rules
 

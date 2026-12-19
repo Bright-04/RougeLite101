@@ -12,7 +12,7 @@ public class EquipmentManager : MonoBehaviour
     }
 
     [SerializeField] private WeaponHolder holder;
-    [SerializeField] private WeaponRegistry weaponRegistry;
+    [SerializeField] private ItemDatabase itemDatabase;
     [SerializeField] private WeaponDefinitionSO startingMainWeapon;
     [SerializeField] private WeaponDefinitionSO startingSubWeapon;
 
@@ -29,7 +29,6 @@ public class EquipmentManager : MonoBehaviour
 
     private void Awake()
     {
-        weaponRegistry.Initialize();
         inventoryController = GetComponent<InventoryController>();
     }
 
@@ -89,16 +88,6 @@ public class EquipmentManager : MonoBehaviour
     {
         Weapon weapon = weapons[(int)slot];
         return weapon != null ? weapon.Definition : null;
-    }
-
-    public string GetMainWeaponId()
-    {
-        return IdOf(WeaponSlot.Main);
-    }
-
-    public string GetSubWeaponId()
-    {
-        return IdOf(WeaponSlot.Sub);
     }
 
     public void EquipStartingWeapons()
@@ -185,8 +174,7 @@ public class EquipmentManager : MonoBehaviour
     {
         ClearSlot(slot);
 
-        WeaponDefinitionSO definition = weaponRegistry.GetById(weaponId);
-        if (definition != null)
+        if (itemDatabase.GetItem(weaponId) is WeaponDefinitionSO definition)
         {
             PutIntoSlot(slot, definition);
         }
@@ -238,12 +226,6 @@ public class EquipmentManager : MonoBehaviour
     {
         InventorySO bag = inventoryController != null ? inventoryController.CurrentInventoryData : null;
         return bag != null && bag.AddItem(definition, 1) == 0;
-    }
-
-    private string IdOf(WeaponSlot slot)
-    {
-        WeaponDefinitionSO definition = GetWeaponDefinition(slot);
-        return definition != null ? definition.WeaponId : string.Empty;
     }
 
     private static WeaponSlot OtherThan(WeaponSlot slot)
