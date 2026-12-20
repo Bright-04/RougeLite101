@@ -172,8 +172,8 @@ public class PlayerStats : MonoBehaviour
 
         hasLoadedSave = true;
         Revive();
-        sheet.ClearBonuses();
         sheet.SetProgress(Mathf.RoundToInt(data.level), data.currentExp);
+        RebuildBonuses();
         RefillHealthAndMana();
     }
 

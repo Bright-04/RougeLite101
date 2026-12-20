@@ -108,6 +108,22 @@ public class BagTests
         Assert.AreEqual(bare, stats.MaxHealth);
     }
 
+    [Test]
+    public void LoadingStats_KeepsTheBonusOfWornArmor()
+    {
+        UseBag(1);
+        PlayerStats stats = playerObject.GetComponent<PlayerStats>();
+        TestItems.SetPrivate(stats, "armorController", armor);
+        float bare = stats.MaxHealth;
+        HelmetWithHealth(10f).PerformAction(playerObject);
+
+        stats.LoadFromData(new PlayerStatsData(stats));
+        Assert.AreEqual(bare + 10f, stats.MaxHealth);
+
+        armor.Unequip(ArmorType.Helmet);
+        Assert.AreEqual(bare, stats.MaxHealth);
+    }
+
     private static ArmorDefinitionSO HelmetWithHealth(float amount)
     {
         ArmorDefinitionSO helmet = TestItems.Helmet($"health {amount}");
