@@ -56,14 +56,10 @@ public class Item : MonoBehaviour, IInteractable
 
         if (inventoryController == null) return "";
 
-        if(inventoryController.CurrentInventoryData.IsInventoryFull() == false)
-        {
-            return $"[F] Pick up {InventoryItem.Name}";
-        }
-        return "Inventory Full";
-        
+        return inventoryController.CurrentInventoryData.CanFit(InventoryItem, 1)
+            ? $"[F] Pick up {InventoryItem.Name}"
+            : "Inventory Full";
     }
-
 
     private void NormalizeSpriteSize()
     {
