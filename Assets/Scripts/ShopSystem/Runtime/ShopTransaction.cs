@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 public enum PurchaseResult
 {
     Success,
@@ -33,18 +31,15 @@ public static class ShopTransaction
         return PurchaseResult.Success;
     }
 
-    /// <param name="listIndex">Position among the filled slots, which is what the shop shows.</param>
-    public static bool TrySell(InventorySO bag, int listIndex, int amount, PlayerMoney money)
+    public static bool TrySell(InventorySO bag, int slotIndex, int amount, PlayerMoney money)
     {
-        List<(int slotIndex, InventoryItem item)> filledSlots = bag.GetNonEmptyItemsWithIndex();
-        if (amount <= 0 || listIndex < 0 || listIndex >= filledSlots.Count)
+        InventoryItem entry = bag.GetItemAt(slotIndex);
+        if (amount <= 0 || entry.IsEmpty)
         {
             return false;
         }
 
-        (int slotIndex, InventoryItem entry) = filledSlots[listIndex];
         int soldAmount = System.Math.Min(amount, entry.quantity);
-
         bag.RemoveItem(slotIndex, soldAmount);
         money.AddGold(entry.item.SellPrice * soldAmount);
         return true;

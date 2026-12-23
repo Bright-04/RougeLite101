@@ -205,10 +205,7 @@ public class BagWindow : MonoBehaviour
     private void MoveSelected(int amount)
     {
         InventorySO other = bag == inventory.SafeInventory ? inventory.DungeonInventory : inventory.SafeInventory;
-        int index = bagSlots.IndexOf(selected);
-        int before = bag.GetItemAt(index).quantity;
-        bag.TransferItemTo(other, index, amount);
-        bool isDone = bag.GetItemAt(index).quantity < before;
+        bool isDone = bag.TransferItemTo(other, bagSlots.IndexOf(selected), amount);
         Refresh();
         if (!isDone)
         {

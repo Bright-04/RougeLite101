@@ -12,7 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63ae9fe194fbf2547a82618dc55873c6, type: 3}
   m_Name: DungeonInventory
   m_EditorClassIdentifier: Assembly-CSharp::InventorySO
-  inventoryItems:
-  - quantity: 2
-    item: {fileID: 11400000, guid: 0e8e731ca1b945e45a37e3ec00694de9, type: 2}
   <Size>k__BackingField: 30

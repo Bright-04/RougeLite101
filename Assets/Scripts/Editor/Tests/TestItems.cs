@@ -30,7 +30,6 @@ public static class TestItems
     {
         InventorySO bag = ScriptableObject.CreateInstance<InventorySO>();
         Set(bag, "<Size>k__BackingField", size);
-        bag.Initialize();
         return bag;
     }
 

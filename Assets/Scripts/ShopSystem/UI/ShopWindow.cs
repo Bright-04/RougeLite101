@@ -25,6 +25,7 @@ public class ShopWindow : MonoBehaviour
     [SerializeField] private TMP_Text tradeText;
 
     private readonly List<ItemSlotUI> slots = new List<ItemSlotUI>();
+    private List<int> filledSlots = new List<int>();
 
     private ShopInventorySO shop;
     private ShopStock stock;
@@ -74,7 +75,7 @@ public class ShopWindow : MonoBehaviour
 
     private void Refresh()
     {
-        List<InventoryItem> filledSlots = bag.GetNonEmptyItems();
+        filledSlots = bag.GetFilledSlots();
         int count = isSelling ? filledSlots.Count : stock.Goods.Count;
 
         while (slots.Count < count)
@@ -92,7 +93,8 @@ public class ShopWindow : MonoBehaviour
             }
             else if (isSelling)
             {
-                slots[i].Show(filledSlots[i].item, filledSlots[i].quantity.ToString());
+                InventoryItem entry = bag.GetItemAt(filledSlots[i]);
+                slots[i].Show(entry.item, entry.quantity.ToString());
             }
             else
             {
@@ -129,7 +131,7 @@ public class ShopWindow : MonoBehaviour
     private void SetAmount(int newAmount)
     {
         int available = isSelling
-            ? bag.GetNonEmptyItems()[selectedIndex].quantity
+            ? bag.GetItemAt(filledSlots[selectedIndex]).quantity
             : stock.Goods[selectedIndex].stock;
         amount = Mathf.Clamp(newAmount, 1, Mathf.Max(1, available));
 
@@ -146,11 +148,11 @@ public class ShopWindow : MonoBehaviour
     {
         if (isSelling)
         {
-            int filledSlots = bag.GetNonEmptyItems().Count;
-            if (ShopTransaction.TrySell(bag, selectedIndex, amount, money))
+            int slotIndex = filledSlots[selectedIndex];
+            if (ShopTransaction.TrySell(bag, slotIndex, amount, money))
             {
                 // The next item moves up when a stack is gone. A second click must not sell that one.
-                if (bag.GetNonEmptyItems().Count < filledSlots)
+                if (bag.GetItemAt(slotIndex).IsEmpty)
                 {
                     selectedIndex = -1;
                 }

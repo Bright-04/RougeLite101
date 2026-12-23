@@ -74,27 +74,26 @@ public class ShopTests
     }
 
     [Test]
-    public void Sell_UsesPositionInTheList_NotTheSlot()
+    public void Sell_TakesFromTheChosenSlot()
     {
         InventorySO bag = TestItems.Bag(5);
         bag.SetItemAt(1, potion, 4);
         bag.SetItemAt(4, elixir, 2);
 
-        Assert.IsTrue(ShopTransaction.TrySell(bag, 1, 1, money));
+        Assert.IsTrue(ShopTransaction.TrySell(bag, 4, 1, money));
         Assert.AreEqual(1150, money.Gold);
         Assert.AreEqual(1, bag.GetItemAt(4).quantity);
         Assert.AreEqual(4, bag.GetItemAt(1).quantity);
     }
 
     [Test]
-    public void Sell_PastTheEnd_ReturnsFalse()
+    public void Sell_NothingOrFromAnEmptySlot_ReturnsFalse()
     {
         InventorySO bag = TestItems.Bag(5);
         bag.SetItemAt(1, potion, 4);
 
-        Assert.IsFalse(ShopTransaction.TrySell(bag, 1, 1, money));
-        Assert.IsFalse(ShopTransaction.TrySell(bag, -1, 1, money));
-        Assert.IsFalse(ShopTransaction.TrySell(bag, 0, 0, money));
+        Assert.IsFalse(ShopTransaction.TrySell(bag, 0, 1, money));
+        Assert.IsFalse(ShopTransaction.TrySell(bag, 1, 0, money));
         Assert.AreEqual(1000, money.Gold);
     }
 

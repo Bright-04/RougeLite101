@@ -102,7 +102,6 @@ public class InventoryController : MonoBehaviour
 
     public void ResetForNewGame()
     {
-        // The bag assets can contain leftover items from development.
         dungeonInventoryData.Clear();
         safeInventoryData.Clear();
 
@@ -110,7 +109,7 @@ public class InventoryController : MonoBehaviour
         {
             if (!item.IsEmpty)
             {
-                safeInventoryData.AddItem(item);
+                safeInventoryData.AddItem(item.item, item.quantity);
             }
         }
     }

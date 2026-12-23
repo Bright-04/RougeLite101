@@ -1,370 +1,116 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+/// <summary>A bag with a fixed number of slots. What lies in it belongs to the save, not to this asset.</summary>
 [CreateAssetMenu(fileName = "NewInventory", menuName = "Inventory/InventorySO")]
 public class InventorySO : ScriptableObject
 {
-    [SerializeField]
-    private List<InventoryItem> inventoryItems;
-
     [field: SerializeField]
     public int Size { get; private set; } = 30;
 
-    public bool IsInitialized => inventoryItems != null && inventoryItems.Count == Size;
+    [NonSerialized] private InventoryItem[] slots;
 
-    public event Action<Dictionary<int, InventoryItem>> OnInventoryUpdated;
+    private InventoryItem[] Slots => slots ??= new InventoryItem[Size];
 
-    public void Initialize()
+    public InventoryItem GetItemAt(int index)
     {
-        inventoryItems = new List<InventoryItem>();
-        for (int i = 0; i < Size; i++)
-        {
-            inventoryItems.Add(InventoryItem.GetEmptyItem());
-        }
+        return Slots[index];
     }
 
-    public int AddItem(ItemSO item, int quantity)
+    /// <returns>The numbers of the slots that hold something.</returns>
+    public List<int> GetFilledSlots()
     {
-        EnsureInitialized();
-
-        if (item.IsStackable == false)
-        {
-            while (quantity > 0 && IsInventoryFull() == false)
-            {
-                quantity -= AddItemToFirstFreeSlot(item, 1);
-            }
-            InformAboutChange();
-            return quantity;
-        }
-        quantity = AddStackableItem(item, quantity);
-        InformAboutChange();
-        return quantity;
+        return Enumerable.Range(0, Size).Where(index => !Slots[index].IsEmpty).ToList();
     }
-
-
-    private int AddStackableItem(ItemSO item, int quantity)
-    {
-        EnsureInitialized();
-
-        for (int i = 0; i < inventoryItems.Count; i++)
-        {
-            if (inventoryItems[i].IsEmpty)
-            {
-                continue;
-            }
-               
-            if (inventoryItems[i].item.ID == item.ID)
-            {
-                int amountPossibleToTake = inventoryItems[i].item.MaxStackSize - inventoryItems[i].quantity;
-
-                if (quantity > amountPossibleToTake)
-                {
-                    inventoryItems[i] = inventoryItems[i].ChangeQuantity(inventoryItems[i].item.MaxStackSize);
-                    quantity -= amountPossibleToTake;
-                }
-                else
-                {
-                    inventoryItems[i] = inventoryItems[i].ChangeQuantity(inventoryItems[i].quantity + quantity);
-                    InformAboutChange();
-                    return 0;
-                }
-            }
-        }
-        while (quantity > 0 && IsInventoryFull() == false)
-        {
-            int newQuantity = Mathf.Clamp(quantity, 0, item.MaxStackSize);
-            quantity -= newQuantity;
-            AddItemToFirstFreeSlot(item, newQuantity);
-        }
-        return quantity;
-    }
-
-    private int AddItemToFirstFreeSlot(ItemSO item, int quantity)
-    {
-        InventoryItem newItem = new InventoryItem
-        {
-            quantity = quantity,
-            item = item
-        };
-
-        for(int i = 0; i < inventoryItems.Count; i++)
-        {
-            if (inventoryItems[i].IsEmpty)
-            {
-                inventoryItems[i] = newItem;
-                return quantity;
-            }
-        }
-        return 0;
-    }
-
-    public bool IsInventoryFull()
-            => inventoryItems.Where(item => item.IsEmpty).Any() == false;
 
     /// <summary>True when the whole quantity would fit, counting free slots and room left in stacks.</summary>
     public bool CanFit(ItemSO item, int quantity)
     {
-        EnsureInitialized();
+        return Enumerable.Range(0, Size).Sum(index => RoomFor(item, index)) >= quantity;
+    }
 
-        int slotCapacity = item.IsStackable ? item.MaxStackSize : 1;
-        int remaining = quantity;
-
-        foreach (InventoryItem slot in inventoryItems)
+    /// <summary>Fills up stacks of the item first, then free slots.</summary>
+    /// <returns>The quantity that did not fit.</returns>
+    public int AddItem(ItemSO item, int quantity)
+    {
+        IEnumerable<int> stacksFirst = Enumerable.Range(0, Size).OrderBy(index => Slots[index].IsEmpty);
+        foreach (int index in stacksFirst.ToArray())
         {
-            if (slot.IsEmpty)
+            int added = Mathf.Min(quantity, RoomFor(item, index));
+            if (added > 0)
             {
-                remaining -= slotCapacity;
-            }
-            else if (item.IsStackable && slot.item.ID == item.ID)
-            {
-                remaining -= item.MaxStackSize - slot.quantity;
-            }
-
-            if (remaining <= 0)
-            {
-                return true;
+                SetItemAt(index, item, Slots[index].quantity + added);
+                quantity -= added;
             }
         }
 
-        return remaining <= 0;
+        return quantity;
     }
 
-    public Dictionary<int, InventoryItem> GetCurrentInventoryState()
+    /// <summary>Replaces what lies in the slot. A slot that the bag does not have is ignored.</summary>
+    public void SetItemAt(int index, ItemSO item, int quantity)
     {
-        EnsureInitialized();
-
-        Dictionary<int, InventoryItem> returnValue = new Dictionary<int, InventoryItem>();
-
-        for (int i = 0; i < inventoryItems.Count; i++)
+        if (index >= 0 && index < Size)
         {
-            if (inventoryItems[i].IsEmpty)
-                continue;
-            returnValue[i] = inventoryItems[i];
+            Slots[index] = quantity > 0 ? new InventoryItem { item = item, quantity = quantity } : default;
         }
-        return returnValue;
     }
 
-    public InventoryItem GetItemAt(int itemIndex)
+    public void RemoveItem(int index, int quantity)
     {
-        EnsureInitialized();
-        return inventoryItems[itemIndex];
+        SetItemAt(index, Slots[index].item, Slots[index].quantity - quantity);
     }
 
-    public void AddItem(InventoryItem item)
+    public void SwapItems(int first, int second)
     {
-        AddItem(item.item, item.quantity);
-    }
-
-    public void SwapItems(int itemIndex_1, int itemIndex_2)
-    {
-        EnsureInitialized();
-        if (itemIndex_1 == itemIndex_2)
-        {
-            return;
-        }
-
-        if (!IsValidIndex(itemIndex_1) || !IsValidIndex(itemIndex_2))
-        {
-            Debug.LogWarning(
-                $"InventorySO: Ignoring invalid swap indices {itemIndex_1} and {itemIndex_2}. Inventory size: {inventoryItems.Count}.",
-                this);
-            return;
-        }
-
-        InventoryItem item1 = inventoryItems[itemIndex_1];
-        inventoryItems[itemIndex_1] = inventoryItems[itemIndex_2];
-        inventoryItems[itemIndex_2] = item1;
-        InformAboutChange();
-    }
-
-    private bool IsValidIndex(int index)
-        => index >= 0 && index < inventoryItems.Count;
-
-    private void InformAboutChange()
-    {
-        OnInventoryUpdated?.Invoke(GetCurrentInventoryState());
-    }
-
-    public void RemoveItem(int itemIndex, int amount)
-    {
-        EnsureInitialized();
-
-        if (inventoryItems.Count > itemIndex)
-        {
-            if (inventoryItems[itemIndex].IsEmpty)
-            {
-                return;
-            }
-                
-            int reminder = inventoryItems[itemIndex].quantity - amount;
-            if (reminder <= 0)
-            {
-                inventoryItems[itemIndex] = InventoryItem.GetEmptyItem();
-            }
-            else
-            {
-                inventoryItems[itemIndex] = inventoryItems[itemIndex].ChangeQuantity(reminder);
-            }
-                
-
-            InformAboutChange();
-        }
+        (Slots[first], Slots[second]) = (Slots[second], Slots[first]);
     }
 
     public void Clear()
     {
-        EnsureInitialized();
-
-        for (int i = 0; i < inventoryItems.Count; i++)
-        {
-            inventoryItems[i] = InventoryItem.GetEmptyItem();
-        }
-
-        InformAboutChange();
+        slots = null;
     }
 
-    public void TransferAllTo(InventorySO targetInventory)
+    /// <returns>False if the slot is empty or the other bag has no room for any of it.</returns>
+    public bool TransferItemTo(InventorySO target, int index, int quantity)
     {
-        if (targetInventory == null || targetInventory == this)
+        InventoryItem entry = Slots[index];
+        if (entry.IsEmpty)
         {
-            return;
+            return false;
         }
 
-        EnsureInitialized();
-        targetInventory.EnsureInitialized();
-
-        for (int i = 0; i < inventoryItems.Count; i++)
-        {
-            InventoryItem item = inventoryItems[i];
-            if (item.IsEmpty)
-            {
-                continue;
-            }
-
-            int remainder = targetInventory.AddItem(item.item, item.quantity);
-            int transferredAmount = item.quantity - remainder;
-            if (transferredAmount <= 0)
-            {
-                continue;
-            }
-
-            inventoryItems[i] = remainder > 0
-                ? item.ChangeQuantity(remainder)
-                : InventoryItem.GetEmptyItem();
-        }
-
-        InformAboutChange();
+        int wanted = Mathf.Min(quantity, entry.quantity);
+        int moved = wanted - target.AddItem(entry.item, wanted);
+        RemoveItem(index, moved);
+        return moved > 0;
     }
 
-    public void TransferItemTo(InventorySO targetInventory, int sourceIndex, int amount)
+    /// <summary>What does not fit stays in this bag.</summary>
+    public void TransferAllTo(InventorySO target)
     {
-        if (targetInventory == null || targetInventory == this || amount <= 0)
+        foreach (int index in GetFilledSlots())
         {
-            return;
+            TransferItemTo(target, index, Slots[index].quantity);
         }
-
-        EnsureInitialized();
-        targetInventory.EnsureInitialized();
-
-        if (sourceIndex < 0 || sourceIndex >= inventoryItems.Count)
-        {
-            return;
-        }
-
-        InventoryItem sourceItem = inventoryItems[sourceIndex];
-        if (sourceItem.IsEmpty)
-        {
-            return;
-        }
-
-        int clampedAmount = Mathf.Min(amount, sourceItem.quantity);
-        int remainder = targetInventory.AddItem(sourceItem.item, clampedAmount);
-        int transferredAmount = clampedAmount - remainder;
-        if (transferredAmount <= 0)
-        {
-            return;
-        }
-
-        int remainingQuantity = sourceItem.quantity - transferredAmount;
-        inventoryItems[sourceIndex] = remainingQuantity > 0
-            ? sourceItem.ChangeQuantity(remainingQuantity)
-            : InventoryItem.GetEmptyItem();
-
-        InformAboutChange();
     }
 
-    private void EnsureInitialized()
+    private int RoomFor(ItemSO item, int index)
     {
-        if (!IsInitialized)
-        {
-            Initialize();
-        }
+        InventoryItem slot = Slots[index];
+        int capacity = item.IsStackable ? item.MaxStackSize : 1;
+        return slot.IsEmpty || slot.item == item ? Mathf.Max(0, capacity - slot.quantity) : 0;
     }
-
-    public void SetItemAt(int slotIndex, ItemSO item, int quantity)
-    {
-        EnsureInitialized();
-
-        if (slotIndex < 0 || slotIndex >= inventoryItems.Count) return;
-
-        inventoryItems[slotIndex] = new InventoryItem
-        {
-            item = item,
-            quantity = quantity
-        };
-        InformAboutChange();
-    }
-
-    //for shop
-    public List<InventoryItem> GetNonEmptyItems()
-    {
-        EnsureInitialized();
-        return inventoryItems.Where(x => !x.IsEmpty).ToList();
-    }
-
-    public List<(int slotIndex, InventoryItem item)> GetNonEmptyItemsWithIndex()
-    {
-        EnsureInitialized();
-
-        List<(int, InventoryItem)> result = new();
-
-        for (int i = 0; i < inventoryItems.Count; i++)
-        {
-            if (!inventoryItems[i].IsEmpty)
-            {
-                result.Add((i, inventoryItems[i]));
-            }
-        }
-
-        return result;
-    }
-
 }
 
+/// <summary>What lies in one slot of a bag.</summary>
 [Serializable]
 public struct InventoryItem
 {
     public int quantity;
     public ItemSO item;
+
     public bool IsEmpty => item == null;
-
-    public InventoryItem ChangeQuantity(int newQuantity)
-    {
-        return new InventoryItem
-        {
-            item = this.item,
-            quantity = newQuantity,
-        };
-    }
-
-    public static InventoryItem GetEmptyItem()
-        => new InventoryItem
-        {
-            item = null,
-            quantity = 0,
-        };
 }
- 

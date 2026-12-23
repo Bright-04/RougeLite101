@@ -9,14 +9,10 @@ public class InventorySaveData
 
     public InventorySaveData(InventorySO bag)
     {
-        foreach (KeyValuePair<int, InventoryItem> slot in bag.GetCurrentInventoryState())
+        foreach (int index in bag.GetFilledSlots())
         {
-            items.Add(new InventoryItemSaveData
-            {
-                slotIndex = slot.Key,
-                itemId = slot.Value.item.ItemId,
-                quantity = slot.Value.quantity
-            });
+            InventoryItem slot = bag.GetItemAt(index);
+            items.Add(new InventoryItemSaveData { slotIndex = index, itemId = slot.item.ItemId, quantity = slot.quantity });
         }
     }
 }
