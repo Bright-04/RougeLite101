@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -46,6 +47,33 @@ public class EnemyFallTests
         float body = BodyPicture.Of(bat.transform).transform.position.y;
 
         Assert.AreEqual(body - shadow, height, 0.3f);
+    }
+
+    [Test]
+    public void Bat_KilledWhileAiming_LosesTheWarningColor()
+    {
+        var bat = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Bat.prefab"));
+        try
+        {
+            SpriteRenderer picture = BodyPicture.Of(bat.transform).Renderer;
+            Color normal = picture.color;
+            Call(bat.GetComponent<EnemyMover>(), "Awake");
+            Call(bat.GetComponent<BatAI>(), "Awake");
+
+            picture.color = Color.red;
+            Call(bat.GetComponent<BatAI>(), "OnDisable");
+
+            Assert.AreEqual(normal, picture.color);
+        }
+        finally
+        {
+            Object.DestroyImmediate(bat);
+        }
+    }
+
+    private static void Call(MonoBehaviour script, string method)
+    {
+        script.GetType().GetMethod(method, BindingFlags.NonPublic | BindingFlags.Instance).Invoke(script, null);
     }
 
     [Test]

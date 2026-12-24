@@ -1,16 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-public enum BatAIState
-{
-    Idle,
-    Repositioning,
-    Aiming,
-    Firing,
-    Recovering,
-    Dead
-}
-
 /// <summary>Circles until it notices the player, then keeps its distance and spits fire.</summary>
 [RequireComponent(typeof(EnemyMover))]
 public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
@@ -39,7 +29,6 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     [SerializeField] private float roamRadius = 2f;
     [SerializeField] private float roamSpeed = 1.5f;
 
-    private BatAIState state;
     private EnemyMover mover;
     private Transform playerTransform;
     private SpriteRenderer spriteRenderer;
@@ -58,7 +47,7 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
     {
         mover = GetComponent<EnemyMover>();
         spriteRenderer = BodyPicture.Of(this).Renderer;
-        state = BatAIState.Idle;
+        originalColor = spriteRenderer.color;
     }
 
     private void Start()
@@ -68,18 +57,13 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         roamCenter = transform.position;
         roamAngle = Random.Range(0f, 360f);
 
-        if (spriteRenderer != null)
-        {
-            originalColor = spriteRenderer.color;
-        }
-
         originalScale = transform.localScale;
         StartCoroutine(AIBehaviour());
     }
 
     private IEnumerator AIBehaviour()
     {
-        while (state != BatAIState.Dead)
+        while (true)
         {
             if (playerTransform == null)
             {
@@ -93,7 +77,6 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
             if (distance > DetectionRange)
             {
-                state = BatAIState.Idle;
                 RestoreVisuals();
                 HandleIdleRoaming();
                 yield return new WaitForSeconds(ThinkInterval);
@@ -102,7 +85,6 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
             if (ShouldReposition(distance) || !HasClearShot())
             {
-                state = BatAIState.Repositioning;
                 RestoreVisuals();
                 Reposition(distance);
                 yield return new WaitForSeconds(ThinkInterval);
@@ -115,7 +97,6 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
                 continue;
             }
 
-            state = BatAIState.Recovering;
             RestoreVisuals();
             mover.Stop();
             yield return new WaitForSeconds(ThinkInterval);
@@ -188,7 +169,6 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private IEnumerator AimAndFire()
     {
-        state = BatAIState.Aiming;
         mover.Stop();
 
         float timer = aimWindupTime / pace;
@@ -200,11 +180,9 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
             yield return new WaitForSeconds(ThinkInterval);
         }
 
-        state = BatAIState.Firing;
         FireProjectile();
         RestoreVisuals();
 
-        state = BatAIState.Recovering;
         nextShootTime = Time.time + (shootCooldown + postShotRecoveryTime) / pace;
         yield return new WaitForSeconds(postShotRecoveryTime / pace);
     }
@@ -233,10 +211,9 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private void TryFindPlayer()
     {
-        GameObject playerObj = GameObject.FindWithTag("Player");
-        if (playerObj != null)
+        if (PlayerMovement.Instance != null)
         {
-            playerTransform = playerObj.transform;
+            playerTransform = PlayerMovement.Instance.transform;
         }
     }
 
@@ -254,19 +231,13 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
 
     private void ShowAimingVisual()
     {
-        if (spriteRenderer != null)
-        {
-            float flashValue = Mathf.PingPong(Time.time * prepareFlashSpeed, 1f);
-            spriteRenderer.color = Color.Lerp(originalColor, prepareColor, flashValue);
-        }
+        float flashValue = Mathf.PingPong(Time.time * prepareFlashSpeed, 1f);
+        spriteRenderer.color = Color.Lerp(originalColor, prepareColor, flashValue);
     }
 
     private void RestoreVisuals()
     {
-        if (spriteRenderer != null && spriteRenderer.color != originalColor)
-        {
-            spriteRenderer.color = originalColor;
-        }
+        spriteRenderer.color = originalColor;
     }
 
     public void InitializeDda(DdaRuntimeModifiers modifiers)
@@ -277,9 +248,10 @@ public class BatAI : MonoBehaviour, IEnemyBehaviour, IDdaAdaptiveEnemy
         }
     }
 
+    // Also runs on death, which stops the routine in the middle of whatever it does.
     private void OnDisable()
     {
-        state = BatAIState.Dead;
+        RestoreVisuals();
         mover.Stop();
     }
 
