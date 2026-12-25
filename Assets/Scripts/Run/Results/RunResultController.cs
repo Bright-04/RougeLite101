@@ -42,14 +42,6 @@ public class RunResultController : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
-    {
-        if (Instance == this)
-        {
-            Instance = null;
-        }
-    }
-
     public bool ShowLose(PlayerStats playerStats)
     {
         if (!RunResultRules.CanShowLose(IsRunFinished))
@@ -85,13 +77,11 @@ public class RunResultController : MonoBehaviour
 
         if (!RunResultRules.CanShowWin(IsRunFinished, playerStats))
         {
-            Debug.Log("RunResultController: Ignoring exit portal completion because the player is dead or missing.", this);
             return false;
         }
 
         int stars = starRatingCalculator.CalculateStars(playerStats);
         string summary = RunResultRules.BuildSummaryText(RunResultType.Win, stars, playerStats, GetCurrentFloor());
-        Debug.Log($"RunResultController: Completing run from exit portal on floor {dungeonManager.currentFloor}/{dungeonManager.maxFloor} with {stars} stars.", this);
         return TransitionToRunResultScene(RunResultType.Win, stars, summary, playerStats);
     }
 
@@ -130,7 +120,6 @@ public class RunResultController : MonoBehaviour
         RestoreGameplayState();
         RunResultSession.SetResult(resultType, stars, summary);
         SaveSystem.ForgetShops();
-        Debug.Log($"RunResultController: Loading result scene '{runResultSceneName}' with session resultType={resultType}, stars={stars}, hasSummary={!string.IsNullOrEmpty(summary)}.", this);
         SceneManager.LoadScene(runResultSceneName);
         return true;
     }
