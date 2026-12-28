@@ -14,6 +14,6 @@ public class DungeonEnter : MonoBehaviour, IInteractable
 
     public string GetInteractionText(GameObject interactor)
     {
-        return "[F] Enter Dungeon";
+        return $"{ActiveInput.InteractKey} Enter Dungeon";
     }
 }

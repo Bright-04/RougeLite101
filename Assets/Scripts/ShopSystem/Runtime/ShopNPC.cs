@@ -28,6 +28,6 @@ public class ShopNPC : MonoBehaviour, IInteractable
 
     public string GetInteractionText(GameObject interactor)
     {
-        return $"[F] Open {shopData.ShopName}";
+        return $"{ActiveInput.InteractKey} Open {shopData.ShopName}";
     }
 }

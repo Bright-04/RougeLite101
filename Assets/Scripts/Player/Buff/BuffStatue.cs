@@ -19,7 +19,7 @@ public class BuffStatue : MonoBehaviour, IInteractable
 
     public string GetInteractionText(GameObject interactor)
     {
-        return used || buff == null ? "" : $"[F] Blessing of {buff.buffName}";
+        return used || buff == null ? "" : $"{ActiveInput.InteractKey} Blessing of {buff.buffName}";
     }
 
     private void Give(GameObject receiver)

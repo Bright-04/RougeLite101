@@ -57,7 +57,7 @@ public class Item : MonoBehaviour, IInteractable
         if (inventoryController == null) return "";
 
         return inventoryController.CurrentInventoryData.CanFit(InventoryItem, 1)
-            ? $"[F] Pick up {InventoryItem.Name}"
+            ? $"{ActiveInput.InteractKey} Pick up {InventoryItem.Name}"
             : "Inventory Full";
     }
 

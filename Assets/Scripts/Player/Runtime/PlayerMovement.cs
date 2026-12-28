@@ -15,7 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private const float MinAimDistance = 0.01f;
     private const float DashStretch = 0.2f;
 
-    [Tooltip("The aim goes from here to the mouse. These are the shoulders, where the weapon holder is.")]
+    [Tooltip("The aim starts here. These are the shoulders, where the weapon holder is.")]
     [SerializeField] private Transform aimPivot;
 
     [Header("Dash")]
@@ -132,7 +132,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void StartDash()
     {
-        // Without a walking direction the dash goes to the mouse.
+        // Without a walking direction the dash goes where the player aims.
         dashDirection = walkInput != Vector2.zero ? walkInput.normalized : LastAimDirection;
         dashEnd = Time.time + dashDuration;
         IsDashing = true;
@@ -152,14 +152,29 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
     }
 
+    /// <summary>Where a spell should land: at the mouse, or at the enemy that the stick points to.</summary>
+    public Vector2 GetSpellTarget()
+    {
+        return ActiveInput.IsGamepad ? StickAim.FindTarget(aimPivot.position, LastAimDirection) : GetMousePoint();
+    }
+
+    // Without the right stick the character looks where it walks.
+    private Vector2 GetStickAim()
+    {
+        Vector2 stick = InputManager.Instance.Controls.Combat.Aim.ReadValue<Vector2>();
+        return stick != Vector2.zero ? stick : walkInput;
+    }
+
+    private Vector2 GetMousePoint()
+    {
+        return Mouse.current != null && Camera.main != null
+            ? (Vector2)Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue())
+            : (Vector2)aimPivot.position + LastAimDirection;
+    }
+
     private void UpdateAim()
     {
-        if (Mouse.current == null || Camera.main == null)
-        {
-            return;
-        }
-
-        Vector2 aim = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - aimPivot.position;
+        Vector2 aim = ActiveInput.IsGamepad ? GetStickAim() : GetMousePoint() - (Vector2)aimPivot.position;
         if (aim.magnitude < MinAimDistance)
         {
             return;

@@ -2,14 +2,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>Casts the player's spells with the keys 1, 2 and 3.</summary>
+/// <summary>Casts the player's spells with the keys 1, 2 and 3, or X, Y and LB.</summary>
 public class SpellCaster : MonoBehaviour
 {
     [Tooltip("In the order of their keys.")]
     [SerializeField] private Spell[] spellSlots;
 
     private PlayerStats stats;
-    private PlayerControls controls;
+    private InputAction[] castActions;
     private float[] readyAt;
 
     public IReadOnlyList<Spell> Spells => spellSlots;
@@ -22,21 +22,19 @@ public class SpellCaster : MonoBehaviour
 
     private void Start()
     {
-        if (InputManager.Instance == null)
-        {
-            Debug.LogError("InputManager.Instance is null! Make sure InputManager prefab exists in the scene.");
-            return;
-        }
-
-        controls = InputManager.Instance.Controls;
-        controls.Combat.SpellCasting.performed += OnSpellCastingPerformed;
+        PlayerControls.CombatActions combat = InputManager.Instance.Controls.Combat;
+        castActions = new[] { combat.Spell1, combat.Spell2, combat.Spell3 };
     }
 
-    private void OnDestroy()
+    // The actions are switched off while a window is open and after death.
+    private void Update()
     {
-        if (controls != null)
+        for (int slot = 0; slot < spellSlots.Length; slot++)
         {
-            controls.Combat.SpellCasting.performed -= OnSpellCastingPerformed;
+            if (castActions[slot].WasPressedThisFrame())
+            {
+                TryCast(slot, PlayerMovement.Instance.GetSpellTarget());
+            }
         }
     }
 
@@ -44,24 +42,6 @@ public class SpellCaster : MonoBehaviour
     public float GetCooldownRemaining(int slot)
     {
         return Mathf.Max(0f, readyAt[slot] - Time.time);
-    }
-
-    private void OnSpellCastingPerformed(InputAction.CallbackContext context)
-    {
-        if (InputManager.Instance.IsUIActive())
-        {
-            return;
-        }
-
-        Vector2 aim = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        for (int slot = 0; slot < spellSlots.Length; slot++)
-        {
-            if (Keyboard.current[Key.Digit1 + slot].wasPressedThisFrame)
-            {
-                TryCast(slot, aim);
-                return;
-            }
-        }
     }
 
     /// <returns>False if the slot is empty, the spell is not ready or there is not enough mana.</returns>

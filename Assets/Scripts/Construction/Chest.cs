@@ -43,7 +43,7 @@ public class Chest : MonoBehaviour, IInteractable
 
     public string GetInteractionText(GameObject interactor)
     {
-        return opened ? "" : "[F] Open Chest";
+        return opened ? "" : $"{ActiveInput.InteractKey} Open Chest";
     }
 
     /// <param name="roll">From 0 to 1. The higher, the rarer.</param>
