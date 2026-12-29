@@ -72,6 +72,7 @@ public class BagWindow : MonoBehaviour
         {
             slot.Clicked += Select;
             slot.RightClicked += UseOrTakeOff;
+            slot.Submitted += GoToActions;
         }
 
         window.Closed += HideDragIcon;
@@ -118,6 +119,7 @@ public class BagWindow : MonoBehaviour
             ItemSlotUI slot = Instantiate(slotPrefab, grid);
             slot.Clicked += Select;
             slot.RightClicked += UseOrTakeOff;
+            slot.Submitted += GoToActions;
             slot.Dragged += MoveDragIcon;
             slot.DragEnded += EndDrag;
             slot.Dropped += Swap;
@@ -164,6 +166,11 @@ public class BagWindow : MonoBehaviour
         }
 
         ShowDetails();
+    }
+
+    private void GoToActions(ItemSlotUI slot)
+    {
+        GamepadFocus.GoToAction(slot.gameObject, useButton, moveOneButton, dropButton);
     }
 
     private void ShowDetails()

@@ -5,7 +5,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>One slot with an item in it, for the bag, the worn equipment and the shop.</summary>
-public class ItemSlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+public class ItemSlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler,
+    ISelectHandler, ISubmitHandler
 {
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text amountText;
@@ -15,6 +16,8 @@ public class ItemSlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler
 
     public event Action<ItemSlotUI> Clicked;
     public event Action<ItemSlotUI> RightClicked;
+    /// <summary>The gamepad wants to do something with the item.</summary>
+    public event Action<ItemSlotUI> Submitted;
     public event Action<ItemSlotUI, Vector2> Dragged;
     public event Action<ItemSlotUI> DragEnded;
     public event Action<ItemSlotUI, ItemSlotUI> Dropped;
@@ -48,6 +51,23 @@ public class ItemSlotUI : MonoBehaviour, IPointerClickHandler, IBeginDragHandler
         else if (!eventData.dragging)
         {
             Clicked?.Invoke(this);
+        }
+    }
+
+    // Walking over the slots with the gamepad shows what is in them, like a click.
+    public void OnSelect(BaseEventData eventData)
+    {
+        if (ActiveInput.IsGamepad)
+        {
+            Clicked?.Invoke(this);
+        }
+    }
+
+    public void OnSubmit(BaseEventData eventData)
+    {
+        if (Item != null)
+        {
+            Submitted?.Invoke(this);
         }
     }
 

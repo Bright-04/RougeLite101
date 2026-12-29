@@ -13,7 +13,11 @@ public class TabGroup : MonoBehaviour
         for (int i = 0; i < tabs.Length; i++)
         {
             int index = i;
-            tabs[i].onClick.AddListener(() => Show(index));
+            tabs[i].onClick.AddListener(() =>
+            {
+                Show(index);
+                GamepadFocus.GoInto(pages[index]);
+            });
         }
     }
 

@@ -14,6 +14,7 @@ public class MainMenu : MonoBehaviour
         playButton.onClick.AddListener(Play);
         optionsButton.onClick.AddListener(optionsWindow.Open);
         quitButton.onClick.AddListener(Application.Quit);
+        GamepadFocus.UseScreen(playButton);
     }
 
     private static void Play()

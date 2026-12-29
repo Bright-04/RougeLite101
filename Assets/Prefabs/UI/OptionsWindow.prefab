@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 458771768819698328}
   - component: {fileID: 3042126121144717410}
   - component: {fileID: 3883184344079656632}
+  - component: {fileID: 331372029992752865}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -274,6 +275,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &331372029992752865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 158257089572910463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: W A S D
+  gamepad: Left stick
 --- !u!1 &642933511285257065
 GameObject:
   m_ObjectHideFlags: 0
@@ -1074,6 +1089,7 @@ GameObject:
   - component: {fileID: 180201793655097294}
   - component: {fileID: 8655316697829412458}
   - component: {fileID: 5442212304652025032}
+  - component: {fileID: 6537918641789645607}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -1200,6 +1216,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6537918641789645607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067095540557965701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: Space
+  gamepad: B
 --- !u!1 &2529973592197551214
 GameObject:
   m_ObjectHideFlags: 0
@@ -2602,10 +2632,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 1391144844817125076}
+    m_SelectOnDown: {fileID: 6710619333828196797}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -3322,6 +3352,7 @@ GameObject:
   - component: {fileID: 6989340595317954464}
   - component: {fileID: 117165098967929509}
   - component: {fileID: 8208277964737014043}
+  - component: {fileID: 525292863851280970}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -3448,6 +3479,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &525292863851280970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5019338101213324316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: F
+  gamepad: A
 --- !u!1 &5180677106452771401
 GameObject:
   m_ObjectHideFlags: 0
@@ -3744,6 +3789,7 @@ GameObject:
   - component: {fileID: 5032800562667255090}
   - component: {fileID: 4314537559256391415}
   - component: {fileID: 8689796351743992569}
+  - component: {fileID: 8309134029231915459}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -3870,6 +3916,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8309134029231915459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5837001987168475303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: Esc
+  gamepad: Menu
 --- !u!1 &5979463233268644193
 GameObject:
   m_ObjectHideFlags: 0
@@ -3881,6 +3941,7 @@ GameObject:
   - component: {fileID: 8278727575940715944}
   - component: {fileID: 3228906479873798879}
   - component: {fileID: 7840139375496355101}
+  - component: {fileID: 3735989456921367377}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -4007,6 +4068,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3735989456921367377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5979463233268644193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: E
+  gamepad: View
 --- !u!1 &6090665874237862203
 GameObject:
   m_ObjectHideFlags: 0
@@ -4622,9 +4697,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 0
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
+    m_SelectOnUp: {fileID: 2135169749821447620}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
@@ -4746,6 +4821,7 @@ GameObject:
   - component: {fileID: 7094319847748377514}
   - component: {fileID: 456505073714986046}
   - component: {fileID: 7382992321434859977}
+  - component: {fileID: 5240377324679972929}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -4872,6 +4948,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5240377324679972929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6765930220331990584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: Left click
+  gamepad: RT
 --- !u!1 &6847167722765073162
 GameObject:
   m_ObjectHideFlags: 0
@@ -5190,6 +5280,7 @@ GameObject:
   - component: {fileID: 149640874851373551}
   - component: {fileID: 9208459477788844050}
   - component: {fileID: 6462382116693436152}
+  - component: {fileID: 9107998629482354463}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -5316,6 +5407,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &9107998629482354463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7085576386763429462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: Q
+  gamepad: RB
 --- !u!1 &7134912685561720232
 GameObject:
   m_ObjectHideFlags: 0
@@ -5464,6 +5569,7 @@ GameObject:
   - component: {fileID: 9002944256202061273}
   - component: {fileID: 8791268323189191088}
   - component: {fileID: 4849880477509351124}
+  - component: {fileID: 5317725385520144296}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -5590,6 +5696,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5317725385520144296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7141935731588600500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: 1 2 3
+  gamepad: X Y LB
 --- !u!1 &7333585025434476155
 GameObject:
   m_ObjectHideFlags: 0
@@ -5771,10 +5891,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
   m_Navigation:
-    m_Mode: 0
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 6710619333828196797}
+    m_SelectOnDown: {fileID: 2151941999428086402}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -5899,10 +6019,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 6350580671833203404}
+    m_SelectOnDown: {fileID: 2135169749821447620}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -6330,6 +6450,7 @@ GameObject:
   - component: {fileID: 6564199756548795693}
   - component: {fileID: 2074755436548528981}
   - component: {fileID: 2956713013720545371}
+  - component: {fileID: 2757136326457756425}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -6456,6 +6577,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2757136326457756425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8435609177249700589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e9b0f26ff0d7548958af30f9464237, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyHint
+  keyboard: Tab
+  gamepad: D-pad up
 --- !u!1 &8466453120427025279
 GameObject:
   m_ObjectHideFlags: 0

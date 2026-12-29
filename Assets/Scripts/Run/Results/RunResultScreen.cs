@@ -17,6 +17,7 @@ public class RunResultScreen : MonoBehaviour
     private void Start()
     {
         hubButton.onClick.AddListener(ReturnToHub);
+        GamepadFocus.UseScreen(hubButton);
 
         if (!RunResultSession.HasResult)
         {

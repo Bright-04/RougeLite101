@@ -82,6 +82,7 @@ public class ShopWindow : MonoBehaviour
         {
             ItemSlotUI slot = Instantiate(slotPrefab, grid);
             slot.Clicked += clicked => Select(slots.IndexOf(clicked));
+            slot.Submitted += chosen => GamepadFocus.GoToAction(chosen.gameObject, tradeButton);
             slots.Add(slot);
         }
 
