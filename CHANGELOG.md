@@ -15,6 +15,7 @@ Most of the game has been rebuilt. Saves from 0.31.0 and older are not read, so 
 - Three spells: Fireball, Lightning and Frost Nova. Spells and staffs grow with ability power.
 - The shop sells potions and new equipment after every run.
 - Sound effects and music, with a volume slider for each.
+- The whole game can be played with a gamepad. Hints on the screen show the buttons of the device in use.
 - Hit-stop, camera shake, recoil, damage numbers and enemy health bars.
 - Drawn deaths, shadows and hit flashes for the enemies, torches and light in the dungeon.
 - New windows for bag, shop, stats, pause, options and results.

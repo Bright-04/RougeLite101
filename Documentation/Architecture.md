@@ -8,7 +8,7 @@ All scripts are in `Assets/Scripts`. A script belongs to the system that owns th
 
 | Folder | Owns | Main classes |
 |---|---|---|
-| `Core` | Start-up, input, camera, pause | `GameManager`, `InputManager`, `GamePause` |
+| `Core` | Start-up, input, camera, pause | `GameManager`, `InputManager`, `ActiveInput` (gamepad or keyboard), `GamePause` |
 | `Player` | The player's body, stats, money and buffs | `PlayerMovement`, `PlayerStats`, `StatSheet` |
 | `Combat` | Damage from the player, shots, spells, hit feedback | `PlayerDamage`, `PlayerProjectile`, `SpellCaster`, `Knockback`, `Flash` |
 | `Equipment` | Weapons, armor and what the player wears | `EquipmentManager` (slots), `WeaponHolder` (puts the weapon into the hand), `MeleeWeapon`, `ProjectileWeapon`, `WeaponHoldSO` (how one kind of weapon is held) |
@@ -77,6 +77,13 @@ A run is won at the exit of the last floor and lost when the player dies. `RunRe
 - `SceneMusic` sets the music of a scene, the theme that of a floor, and `DungeonRoom` that of a boss fight.
 - The files come from `Documentation/Tools/make_sounds.py`, which calculates them. They have no foreign licence.
 - Every `Button` needs a `ButtonSound`. `AudioTests` finds the ones without.
+
+## Gamepad
+
+- `ActiveInput` knows which device the player used last. `KeyHint` texts and the prompts follow it.
+- `GamepadFocus` keeps one button in focus while a menu is open and draws the frame around it. A scene that is a menu itself calls `GamepadFocus.UseScreen`.
+- `StickAim` picks the place for spells, because a stick gives only a direction.
+- Every action in `Player Controls.inputactions` needs a gamepad button. `GamepadTests` finds the ones without.
 
 ## Saves
 

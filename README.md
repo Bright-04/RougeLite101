@@ -16,17 +16,20 @@ It started as the graduation thesis project *Top-Down Roguelite Game Featuring A
 
 ## Controls
 
-| Input | Action |
-|---|---|
-| `W` `A` `S` `D` | Move |
-| `Space` | Dash |
-| Left mouse button | Attack |
-| `1` `2` `3` | Cast a spell |
-| `F` | Interact |
-| `Q` | Swap weapon |
-| `E` | Inventory |
-| `Tab` | Stats |
-| `Esc` | Pause |
+| Keyboard and mouse | Gamepad | Action |
+|---|---|---|
+| `W` `A` `S` `D` | Left stick | Move |
+| Mouse | Right stick | Aim |
+| `Space` | `B` | Dash |
+| Left mouse button | `RT` | Attack |
+| `1` `2` `3` | `X` `Y` `LB` | Cast a spell |
+| `F` | `A` | Interact |
+| `Q` | `RB` | Swap weapon |
+| `E` | View | Inventory |
+| `Tab` | D-pad up | Stats |
+| `Esc` | Menu | Pause |
+
+In windows the gamepad moves with the left stick or the D-pad, `A` chooses and `B` goes back.
 
 ## Run it
 
