@@ -88,7 +88,7 @@ A run is won at the exit of the last floor and lost when the player dies. `RunRe
 ## Saves
 
 - `SaveSystem` holds one `GameSaveData` in memory. `SaveFileStore` writes it to `GameSaves/save-v2.json` through a temporary file and keeps `save-v2.backup.json`.
-- A file that cannot be read is renamed to `.damaged-<time>`, never deleted.
+- A damaged file is renamed to `.damaged-<time>`, never deleted. A file that cannot be opened, because another program holds it, is not touched, and nothing is saved until the next start.
 - `AutoSaveManager` loads the player at the start and saves every minute, when the game closes and through `AutoSaveManager.SaveNow()`.
 - Saves store the text `ItemId` of an item, and `ItemDatabase` finds the item by it. Never save `GetInstanceID`, which changes with every start.
 - An item that replaces another one lists the old id in `formerIds`, so old saves still find it.

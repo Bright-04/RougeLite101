@@ -141,6 +141,7 @@ public class SaveFileStoreTests
 
         LogAssert.Expect(LogType.Error, new Regex("could not be saved"));
         Assert.IsFalse(store.Save(CreateSave(0)));
+        Assert.AreEqual(0, Directory.GetFiles(folder, "*.damaged-*").Length);
         Assert.AreEqual(200, new SaveFileStore(folder).Load().money.goldData);
     }
 

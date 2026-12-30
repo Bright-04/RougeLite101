@@ -5,7 +5,7 @@ using UnityEngine;
 
 /// <summary>
 /// Reads and writes the save file. The previous save is kept as a backup,
-/// and a file that cannot be read is renamed, never deleted.
+/// and a damaged file is renamed, never deleted. A file that cannot be opened is not touched.
 /// </summary>
 public sealed class SaveFileStore
 {
@@ -92,7 +92,10 @@ public sealed class SaveFileStore
         }
         catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
         {
-            // Another program may be holding the file. It can still contain good progress.
+            // Another program may be holding the file. It can still contain good progress, so it stays where it is.
+            hasUntouchableSave = true;
+            Debug.LogError($"SaveFileStore: '{path}' could not be read, because it could not be opened. {exception.Message}");
+            return null;
         }
 
         SetAside(path);
