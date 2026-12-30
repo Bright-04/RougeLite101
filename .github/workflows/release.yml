@@ -56,9 +56,12 @@ jobs:
 
       - name: Run the tests
         uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
+        env:
+          # The input coverageEnabled fails: https://github.com/game-ci/unity-test-runner/issues/347
+          GAME_CI_COVERAGE_ENABLED: 'false'
         with:
+          cliVersion: v0.1.86
           testMode: editmode
-          coverageEnabled: false
           # Leaves out the tests that come with packages.
           customParameters: -assemblyNames Assembly-CSharp-Editor
           githubToken: ${{ github.token }}
@@ -66,6 +69,7 @@ jobs:
       - name: Build for Windows
         uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
         with:
+          cliVersion: v0.1.86
           targetPlatform: StandaloneWindows64
           buildName: RougeLite101
           versioning: Custom
