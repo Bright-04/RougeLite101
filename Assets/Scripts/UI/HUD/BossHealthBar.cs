@@ -1,74 +1,49 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>The boss's name and health at the top of the screen. Hidden while there is no boss.</summary>
 public class BossHealthBar : MonoBehaviour
 {
+    [SerializeField] private GameObject content;
+    [SerializeField] private Image healthBar;
+    [SerializeField] private TMP_Text nameText;
 
     public static BossHealthBar Instance { get; private set; }
-    [Header("UI References")]
-    [SerializeField] private Slider bossHealthSlider;   
-    [SerializeField] private TMP_Text hpText;
-    [SerializeField] private TMP_Text bossNameText;
 
-    private float currentHealth;
-    private float maxHealth;
     private void Awake()
     {
-        // Singleton pattern
-        if (Instance != null && Instance != this)
+        // The HUD of a newly loaded scene is removed again, so it must not take over from the one that stays.
+        if (Instance == null)
         {
-            Destroy(gameObject);
-            return;
-        }
-        Instance = this;
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        // Ẩn thanh máu ban đầu
-        gameObject.SetActive(false);
-
-    }
-
-    
-    public void ShowHealthBar()
-    {
-        gameObject.SetActive(true);
-    }
-
-    public void HideHealthBar()
-    {
-        gameObject.SetActive(false);
-    }
-
-    public void Initialize(float health, string bossName)
-    {
-        maxHealth = health;
-        currentHealth = health;
-        bossNameText.text = bossName;
-
-        bossHealthSlider.maxValue = health;
-        bossHealthSlider.value = health;
-
-        UpdateHealthUI(0);
-        ShowHealthBar();
-    }
-
-    public void UpdateHealthUI(float damage)
-    {
-        currentHealth -= damage;
-        if (bossHealthSlider != null)
-        {
-            bossHealthSlider.maxValue = maxHealth;
-            bossHealthSlider.value = currentHealth;
-        }
-        
-        if (hpText != null)
-        {
-            hpText.text = $"{Mathf.FloorToInt(currentHealth)} / {maxHealth}";
+            Instance = this;
         }
 
-        
+        Hide();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    public void Show(string bossName)
+    {
+        nameText.text = bossName;
+        healthBar.fillAmount = 1f;
+        content.SetActive(true);
+    }
+
+    public void SetHealth(float current, float max)
+    {
+        healthBar.fillAmount = Mathf.Clamp01(current / max);
+    }
+
+    public void Hide()
+    {
+        content.SetActive(false);
     }
 }

@@ -10,9 +10,6 @@ public class Item : MonoBehaviour, IInteractable
     [field: SerializeField]
     public int Quantity { get; set; } = 1;
 
-    //[SerializeField]
-    //private AudioSource audioSource;
-
     [SerializeField]
     private float duration = 0.3f;
 
@@ -38,6 +35,11 @@ public class Item : MonoBehaviour, IInteractable
 
         int reminder = inventoryData.AddItem(InventoryItem, Quantity);
 
+        if (reminder < Quantity)
+        {
+            AudioPlayer.Play(Sound.PickUp);
+        }
+
         if (reminder == 0)
         {
             DestroyItem();
@@ -54,14 +56,10 @@ public class Item : MonoBehaviour, IInteractable
 
         if (inventoryController == null) return "";
 
-        if(inventoryController.CurrentInventoryData.IsInventoryFull() == false)
-        {
-            return $"[F] Pick up {InventoryItem.Name}";
-        }
-        return "Inventory Full";
-        
+        return inventoryController.CurrentInventoryData.CanFit(InventoryItem, 1)
+            ? $"{ActiveInput.InteractKey} Pick up {InventoryItem.Name}"
+            : "Inventory Full";
     }
-
 
     private void NormalizeSpriteSize()
     {
@@ -87,7 +85,6 @@ public class Item : MonoBehaviour, IInteractable
 
     private IEnumerator AnimateItemPickup()
     {
-        //audioSource.Play();
         Vector3 startScale = transform.localScale;
         Vector3 endScale = Vector3.zero;
         float currentTime = 0;

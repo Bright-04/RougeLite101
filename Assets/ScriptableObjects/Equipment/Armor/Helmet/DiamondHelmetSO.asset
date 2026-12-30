@@ -15,18 +15,16 @@ MonoBehaviour:
   <IsStackable>k__BackingField: 0
   <ItemId>k__BackingField: Diamond_Helmet
   <MaxStackSize>k__BackingField: 1
-  <Name>k__BackingField: Diamond Helmet
-  <Description>k__BackingField: Diamond Helmet
-  <ItemImage>k__BackingField: {fileID: 1548787181596698053, guid: 5a47c337dac262c4396477a30a066557, type: 3}
+  <Name>k__BackingField: Diamond helmet
+  <Description>k__BackingField: Diamond helmet
+  <ItemImage>k__BackingField: {fileID: 1549483897, guid: e4a7e8f0ec6293240ad859eb79668e87, type: 3}
   modifiersData:
   - statModifier: {fileID: 11400000, guid: f1fa5a31f0a30e1418c6e63144e9b296, type: 2}
-    value: 69
-  - statModifier: {fileID: 11400000, guid: 889ee5822107d38479bb48f31d70060a, type: 2}
-    value: 69
+    value: 15
+  - statModifier: {fileID: 11400000, guid: 34326e805d7f3cf4d80794fb1ee272ed, type: 2}
+    value: 3
   rarity: 3
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
-  series: 
+  <BuyPrice>k__BackingField: 1500
+  <SellPrice>k__BackingField: 750
   equipmentClass: 
-  tags: []
   armorType: 0

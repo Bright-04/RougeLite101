@@ -149,12 +149,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 4893390792209540543}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9cb2e1b2fdf08d4e8b30629937972d2, type: 3}
+  m_Script: {fileID: 11500000, guid: edc8bb069d30439ca2ee656f4253b055, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Arrow
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
   speed: 15
-  damage: 0
   lifetime: 5
+  spriteAngle: 0
 --- !u!50 &2559240813813940567
 Rigidbody2D:
   serializedVersion: 5

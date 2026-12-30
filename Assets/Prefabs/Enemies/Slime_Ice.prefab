@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1362148221972494220}
   - component: {fileID: 825872031674786935}
-  m_Layer: 0
+  - component: {fileID: 3393781054120694500}
+  m_Layer: 6
   m_Name: BodyRenderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -91,6 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &3393781054120694500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286483769157485673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e638d0ff2937a04ea82ba83f181e1ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BodyPicture
+  feetHeight: -0.08
 --- !u!1 &1581292675892894347
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +115,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1219036070664253321}
   - component: {fileID: 7112822450160803082}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShadowRenderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -192,7 +206,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3273616937579488452}
   - component: {fileID: 6467039654854626298}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: VfxRenderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -285,7 +299,6 @@ GameObject:
   - component: {fileID: 90976465647874389}
   - component: {fileID: 7949263364076032696}
   - component: {fileID: 8577296036074276768}
-  - component: {fileID: 432645761466417645}
   - component: {fileID: 3393583084489281617}
   - component: {fileID: 6108476653847564283}
   - component: {fileID: 7152698074996517281}
@@ -294,6 +307,7 @@ GameObject:
   - component: {fileID: 4069024195398904200}
   - component: {fileID: 6840862188802715105}
   - component: {fileID: 7558126010511084530}
+  - component: {fileID: 5375841575911105315}
   m_Layer: 6
   m_Name: Slime_Ice
   m_TagString: Untagged
@@ -329,7 +343,7 @@ Animator:
   m_GameObject: {fileID: 6305600521460819044}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c70727a763c1bab42be805559c1f0198, type: 2}
+  m_Controller: {fileID: 22100000, guid: a7cfdb7f11565e245b78d4b5db4e3c17, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -405,29 +419,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &432645761466417645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6305600521460819044}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 649e51cd9670e864eb9efbc1114ad7dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 2
-  arrivalDistance: 0.08
-  obstacleDetectionDistance: 0.8
-  avoidanceForce: 3
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  rayCount: 7
-  enableDebugLogs: 0
-  showDebugRays: 0
-  navigationProbeRadius: 0.16
 --- !u!114 &3393583084489281617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -441,104 +432,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   behaviorProfile:
-    preset: 1
     detectionRange: 5.5
     loseInterestRange: 8.5
-    aggroMemoryDuration: 3.5
-    lostSightGraceTime: 0.8
     requireLineOfSight: 1
+    reactionDelayMin: 0.35
+    reactionDelayMax: 0.8
     chaseSpeedMultiplier: 0.9
     wanderSpeedMultiplier: 0.62
     wanderRadius: 2.5
-    attackRange: 1.2
-    attackExitRange: 1.55
-    meleeHoldExitBuffer: 0.25
-    meleeHoldSpeedMultiplier: 0.55
-    attackDamage: 5
-    attackCooldown: 1.35
-    attackHitRadius: 0.7
-    attackHitOffset: {x: 0, y: 0.45}
-    attackKnockbackForce: 10
-    reactionDelayMin: 0.35
-    reactionDelayMax: 0.8
-    recoverDuration: 0.65
-    hurtDuration: 0.3
-    minThinkInterval: 0.35
-    maxThinkInterval: 0.7
-    pathRefreshIntervalMin: 0.25
-    pathRefreshIntervalMax: 0.45
-    facingLockDuration: 0.22
-    moveIntentLockDuration: 0.28
-    walkablePointAttempts: 8
-    attackWindupDuration: 0.35
-    attackCommitDuration: 0.2
     idleDurationMin: 1
     idleDurationMax: 3
     wanderDurationMin: 1.5
     wanderDurationMax: 4
-    spawnSnapRadius: 1.5
-    targetSnapRadius: 1.2
+    attackRange: 0.25
+    attackExitRange: 0.6
+    attackDamage: 5
+    attackKnockbackForce: 10
+    attackHitRadius: 0.7
+    attackHitOffset: {x: 0, y: 0.45}
+    attackWindupDuration: 0.35
+    attackCommitDuration: 0.2
+    recoverDuration: 0.65
+    attackCooldown: 1.35
+    hurtDuration: 0.3
+    meleeHoldSpeedMultiplier: 0.55
+    meleeHoldExitBuffer: 0.25
+    minThinkInterval: 0.35
+    maxThinkInterval: 0.7
+    facingLockDuration: 0.22
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
-  enableDebugLogs: 0
-  debugStateTransitions: 1
-  debugPerception: 0
-  debugAttack: 0
-  debugChaseZones: 0
-  drawGizmos: 1
-  preset: 1
-  detectionRange: 5.5
-  loseInterestRange: 8.5
-  aggroMemoryDuration: 3.5
-  requireLineOfSight: 1
-  lostSightGraceTime: 0.8
-  minThinkInterval: 0.35
-  maxThinkInterval: 0.7
-  pathRefreshIntervalMin: 0.25
-  pathRefreshIntervalMax: 0.45
-  facingLockDuration: 0.22
-  moveIntentLockDuration: 0.28
-  wanderRadius: 2.5
-  walkablePointAttempts: 8
-  idleDurationMin: 1
-  idleDurationMax: 3
-  wanderDurationMin: 1.5
-  wanderDurationMax: 4
-  wanderSpeedMultiplier: 0.62
-  minAggroReactionDelay: 0.35
-  maxAggroReactionDelay: 0.8
-  chaseSpeedMultiplier: 0.9
-  attackRange: 1.2
-  attackExitRange: 1.55
-  meleeHoldExitBuffer: 0.25
-  meleeHoldSpeedMultiplier: 0.55
-  attackDamage: 5
-  attackHitRadius: 0.7
-  attackHitOffset: {x: 0, y: 0.45}
-  attackKnockbackForce: 10
-  attackWindupDuration: 0.35
-  attackCommitDuration: 0.2
-  attackRecoverDuration: 0.65
-  attackCooldown: 1.35
-  hurtStunDuration: 0.3
-  spawnSnapRadius: 1.5
-  targetSnapRadius: 1.2
-  blockedDuration: 0.35
-  blockedMoveThreshold: 0.025
-  minCombatMoveBeforeStuck: 0.6
-  stuckDuration: 0.5
-  stuckCooldown: 1.5
-  stuckResolveRadius: 0.9
-  stuckSpeedMultiplier: 0.68
-  repositionDurationMin: 0.55
-  repositionDurationMax: 1.1
-  repositionDistanceMin: 0.75
-  repositionDistanceMax: 1.65
-  repositionSpeedMultiplier: 0.72
-  crowdingRange: 0.7
-  chaseRepositionChance: 0.18
-  hurtRepositionChance: 0.7
 --- !u!114 &6108476653847564283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -560,13 +484,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 6305600521460819044}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab82ebfec86171747b6f9d0482109ee5, type: 3}
+  m_Script: {fileID: 11500000, guid: 0dff1063438cc874ea96cb3b1de1e6d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  expReward: 3
+  maxHealth: 34
+  hitKnockbackForce: 15
+  headHeight: 1.375
   goldReward: 25
-  startingHealth: 34
-  healthBar: {fileID: 0}
+  expReward: 3
 --- !u!114 &5777189423867992261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -579,12 +504,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9061b560f6459a14c80a454285f66cfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  whiteFlashMat: {fileID: 2100000, guid: 288a9ba680f315742be43afa2a09190a, type: 2}
-  defaultMat: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  restoreDefaultMatTime: 0.2
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
-  forceColorFlash: 0
-  targetRenderer: {fileID: 825872031674786935}
+  flashMaterial: {fileID: 2100000, guid: 288a9ba680f315742be43afa2a09190a, type: 2}
+  duration: 0.1
 --- !u!114 &7572886892731458722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -626,8 +547,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathKnockbackForce: 20
-  fadeOutDuration: 0.5
-  deathDelay: 0.35
+  fadeOutDuration: 0.4
+  deathDelay: 0.6
   disableAnimatorOnDeath: 0
   fadeRenderers:
   - {fileID: 825872031674786935}
@@ -645,4 +566,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e1d72d42b484244b9a5d1cf24f5340b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeForestAnimatorDriver
-  movementThreshold: 0.05
+--- !u!114 &5375841575911105315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6305600521460819044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4337e2df59c75b74382b47c65d07ee88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMover
+  moveSpeed: 2
+  bodyRadius: 0
+  hoverHeight: 0
+  hoverSpeed: 2

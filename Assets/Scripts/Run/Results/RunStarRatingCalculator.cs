@@ -14,8 +14,8 @@ public class RunStarRatingCalculator
             return 1;
         }
 
-        float maxHp = Mathf.Max(1f, playerStats.GetMaxHP());
-        float remainingHpRatio = Mathf.Clamp01(playerStats.GetCurrentHP() / maxHp);
+        float maxHp = Mathf.Max(1f, playerStats.MaxHealth);
+        float remainingHpRatio = Mathf.Clamp01(playerStats.CurrentHealth / maxHp);
         int stars = remainingHpRatio >= oneStarMinHpRatio ? 1 : 0;
 
         if (remainingHpRatio >= twoStarMinHpRatio)

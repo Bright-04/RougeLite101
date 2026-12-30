@@ -4,7 +4,7 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 6844377412527272323
-    second: NIGGA_0
+    second: Portal_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NIGGA_0
+      name: Portal_0
       rect:
         serializedVersion: 2
         x: 33
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      NIGGA_0: 6844377412527272323
+      Portal_0: 6844377412527272323
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

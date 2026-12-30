@@ -1,0 +1,30 @@
+using UnityEngine;
+
+/// <summary>The rules for how hard enemies hit. Every enemy attack uses them.</summary>
+public static class EnemyDamage
+{
+    /// <summary>
+    /// Hurts the player if the target is the player. Damage follows the adaptive difficulty.
+    /// Knockback only happens when the hit really hurts.
+    /// </summary>
+    /// <returns>True if the target is the player, even if the player could not be hurt.</returns>
+    public static bool Hit(GameObject target, float damage, bool isBoss, Transform source, float knockbackForce)
+    {
+        if (!target.TryGetComponent(out PlayerStats player))
+        {
+            return false;
+        }
+
+        if (!player.TakeDamage(AIDirector.Current.Modifiers.ScaleDamage(damage, isBoss)))
+        {
+            return true;
+        }
+
+        if (knockbackForce > 0f && target.TryGetComponent(out Knockback knockback))
+        {
+            knockback.GetKnockedBack(source, knockbackForce);
+        }
+
+        return true;
+    }
+}

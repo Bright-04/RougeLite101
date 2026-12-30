@@ -1,15 +1,17 @@
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine;
 
+/// <summary>Drops one item from its loot table. Better chests and luck make rare items more likely.</summary>
 public class Chest : MonoBehaviour, IInteractable
 {
+    // Percent for each rarity from Common to Legendary.
+    private static readonly float[] Tier1Chances = { 50f, 30f, 15f, 4.5f, 0.5f };
+    private static readonly float[] Tier2Chances = { 40f, 30f, 20f, 9f, 1f };
+    private static readonly float[] Tier3Chances = { 20f, 30f, 30f, 17f, 3f };
+
     [Header("Chest Settings")]
     [SerializeField] private GameObject pickableItemPrefab;
-    [SerializeField] private ItemSO[] possibleItems;
-
-    [Header("Chest Tier")]
+    [SerializeField] private LootTableSO loot;
     [SerializeField] private ChestTier chestTier = ChestTier.Tier1;
 
     [Header("Animation")]
@@ -18,152 +20,81 @@ public class Chest : MonoBehaviour, IInteractable
     [SerializeField] private float dropDelay = 0.4f;
 
     private bool opened;
-    private GameObject player;
 
+    public LootTableSO Loot => loot;
 
-    private void Start()
-    {       
+    private void Awake()
+    {
         if (animator == null)
         {
             animator = GetComponent<Animator>();
         }
-
-        Debug.Log("Chest animator = " + animator);
     }
 
     public void Interact(GameObject interactor)
     {
-        if (opened) return;
-
-        player = interactor;
-
-        StartCoroutine(OpenChestRoutine());
+        if (!opened)
+        {
+            opened = true;
+            AudioPlayer.Play(Sound.ChestOpen);
+            StartCoroutine(Open(interactor.GetComponent<PlayerStats>()));
+        }
     }
 
     public string GetInteractionText(GameObject interactor)
     {
-        if (opened) return "";
-
-        return "[F] Open Chest";
+        return opened ? "" : $"{ActiveInput.InteractKey} Open Chest";
     }
 
-    private void OpenChest()
+    /// <param name="roll">From 0 to 1. The higher, the rarer.</param>
+    public static Rarity RarityFor(ChestTier tier, float roll)
     {
-        if (pickableItemPrefab == null || possibleItems == null || possibleItems.Length == 0)
-            return;
-
-
-        ItemSO chosenItem = GetRandomItemByRarity(player);
-
-        GameObject obj = Instantiate(
-            pickableItemPrefab,
-            transform.position,
-            Quaternion.identity
-        );
-
-        Item item = obj.GetComponent<Item>();
-
-        if (item != null)
+        float[] chances = ChancesOf(tier);
+        float percent = roll * 100f;
+        for (int rarity = 0; rarity < chances.Length - 1; rarity++)
         {
-            item.InventoryItem = chosenItem;
-            item.Quantity = 1;
-        }
-
-        Debug.Log($"Chest dropped item: {chosenItem.Name} | Rarity: {chosenItem.Rarity}");
-    }
-
-    private ItemSO GetRandomItemByRarity(GameObject player)
-    {
-        PlayerStats playerStats = player.GetComponent<PlayerStats>();
-
-        int rollCount = 1;
-
-        if (playerStats != null)
-        {
-            rollCount += Mathf.FloorToInt(playerStats.GetLuck());
-        }
-
-        Rarity bestRarity = Rarity.Common;
-
-        for (int i = 0; i < rollCount; i++)
-        {
-            Rarity rolledRarity = RollRarity();
-
-            if (rolledRarity > bestRarity)
+            percent -= chances[rarity];
+            if (percent < 0f)
             {
-                bestRarity = rolledRarity;
-            }
-
-            if (bestRarity >= Rarity.Epic)
-            {
-                break;
+                return (Rarity)rarity;
             }
         }
 
-        List<ItemSO> candidates = new List<ItemSO>();
-
-        foreach (ItemSO item in possibleItems)
-        {
-            if (item != null && item.Rarity == bestRarity)
-            {
-                candidates.Add(item);
-            }
-        }
-
-        if (candidates.Count == 0)
-        {
-            Debug.LogWarning("No item found for rarity: " + bestRarity);
-            return possibleItems[Random.Range(0, possibleItems.Length)];
-        }
-
-        return candidates[Random.Range(0, candidates.Count)];
+        return Rarity.Legendary;
     }
 
-    private Rarity RollRarity()
+    private static float[] ChancesOf(ChestTier tier)
     {
-        float roll = Random.Range(0f, 100f);
-
-        switch (chestTier)
+        switch (tier)
         {
-            case ChestTier.Tier1:
-                // Legendary 0.5%, Epic 4.5%, Rare 15%, Uncommon 30%, Common 50%
-                if (roll < 0.5f) return Rarity.Legendary;
-                if (roll < 5f) return Rarity.Epic;
-                if (roll < 20f) return Rarity.Rare;
-                if (roll < 50f) return Rarity.Uncommon;
-                return Rarity.Common;
-
-            case ChestTier.Tier2:
-                // Legendary 1%, Epic 9%, Rare 20%, Uncommon 30%, Common 40%
-                if (roll < 1f) return Rarity.Legendary;
-                if (roll < 10f) return Rarity.Epic;
-                if (roll < 30f) return Rarity.Rare;
-                if (roll < 60f) return Rarity.Uncommon;
-                return Rarity.Common;
-
-            case ChestTier.Tier3:
-                // Legendary 3%, Epic 17%, Rare 30%, Uncommon 30%, Common 20%
-                if (roll < 3f) return Rarity.Legendary;
-                if (roll < 20f) return Rarity.Epic;
-                if (roll < 50f) return Rarity.Rare;
-                if (roll < 80f) return Rarity.Uncommon;
-                return Rarity.Common;
+            case ChestTier.Tier3: return Tier3Chances;
+            case ChestTier.Tier2: return Tier2Chances;
+            default: return Tier1Chances;
         }
-
-        return Rarity.Common;
     }
 
-    private IEnumerator OpenChestRoutine()
+    private IEnumerator Open(PlayerStats player)
     {
-        opened = true;
-
         if (animator != null)
         {
             animator.SetTrigger(openTriggerName);
         }
 
         yield return new WaitForSeconds(dropDelay);
+        Drop(player != null ? player.Get(StatType.Luck) : 0f);
+    }
 
-        OpenChest();
+    private void Drop(float luck)
+    {
+        // Every point of luck gives another try. The best one counts.
+        float roll = Random.value;
+        for (int i = 0; i < Mathf.FloorToInt(luck); i++)
+        {
+            roll = Mathf.Max(roll, Random.value);
+        }
+
+        Item item = Instantiate(pickableItemPrefab, transform.position, Quaternion.identity).GetComponent<Item>();
+        item.InventoryItem = loot.Pick(RarityFor(chestTier, roll), Random.value, Random.value);
+        item.Quantity = 1;
     }
 }

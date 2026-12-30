@@ -1,25 +1,15 @@
 using UnityEngine;
-using RougeLite.Combat.Damage;
 
-public class LightningSpell : MonoBehaviour
+/// <summary>A lightning strike where the player points.</summary>
+public class LightningSpell : MonoBehaviour, ISpellEffect
 {
     [SerializeField] private float lifetime = 0.5f;
-    [SerializeField] private float damage = 30f;
     [SerializeField] private float radius = 1f;
 
-    private void Start()
+    public void Cast(Vector2 aim, HitDamage damage)
     {
-        // Immediately damage anything in the area
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius);
-        foreach (var hit in hits)
-        {
-            if (hit.TryGetComponent<IDamageable>(out var damageable))
-            {
-                damageable.TakeDamage((int)damage);
-                DdaTelemetryService.Instance?.RecordDamageDealt(damage, nameof(LightningSpell));
-            }
-        }
-
+        transform.position = aim;
+        SpellArea.Strike(aim, radius, damage);
         Destroy(gameObject, lifetime);
     }
 

@@ -1,134 +1,144 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
-using RougeLite.Director;
 
-public enum IntensityBand
+/// <summary>
+/// The adaptive difficulty of one run. It watches the fight in each room, rates it when the room is cleared,
+/// and chooses how hard the next rooms are.
+/// </summary>
+public sealed class AIDirector
 {
-    Low,
-    Mid,
-    High
-}
+    private const float AssistEnterScore = 30f;
+    private const float AssistExitScore = 45f;
+    private const float ChallengeEnterScore = 65f;
+    private const float ChallengeExitScore = 55f;
+    private const float AssistHealthRatio = 0.25f;
+    private const float AssistDamageRatio = 0.5f;
+    private const float ScoreWithoutRoom = 50f;
 
-public class AIDirector : MonoBehaviour
-{
-    public static AIDirector Instance { get; private set; }
+    private readonly List<DdaDecision> decisions = new List<DdaDecision>();
 
-    [Header("Intensity Scores")]
-    [SerializeField] private float currentIntensity = 0f;
-    [SerializeField] private IntensityBand currentBand = IntensityBand.Low;
+    private PlayerStats player;
+    private float roomStartTime;
+    private float lastScore = ScoreWithoutRoom;
+    private EnemyStrength floor = EnemyStrength.Normal;
 
-    [Header("Hysteresis Thresholds")]
-    [SerializeField] private float lowToMidThreshold = 35f;
-    [SerializeField] private float midToLowThreshold = 25f;
-    [SerializeField] private float midToHighThreshold = 75f;
-    [SerializeField] private float highToMidThreshold = 65f;
+    /// <summary>The director of the current run. Outside a run it is the one of the last run.</summary>
+    public static AIDirector Current { get; private set; } = new AIDirector();
 
-    [Header("Decay settings")]
-    [SerializeField] private float intensityDecayRate = 2f; // Intensity decays over time if nothing happens
+    public DdaDifficultyProfile Profile { get; private set; } = DdaDifficultyProfile.Balanced("No room cleared yet.");
 
-    private RuntimeCombatData combatData;
+    /// <summary>The difficulty and the strength of the current floor together.</summary>
+    public DdaRuntimeModifiers Modifiers => Profile.Modifiers.OnFloor(floor);
 
-    private void Awake()
+    /// <summary>The fight that is going on, or null between fights.</summary>
+    public RoomRecord Room { get; private set; }
+
+    public IReadOnlyList<DdaDecision> Decisions => decisions;
+
+    /// <summary>Forgets the last run.</summary>
+    public static void StartRun()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        Current = new AIDirector();
     }
 
-    private void Start()
+    /// <summary>From now on enemies have the strength of this floor.</summary>
+    public void BeginFloor(EnemyStrength strength)
     {
-        combatData = new RuntimeCombatData();
+        floor = strength;
     }
 
-    private void Update()
+    public void BeginRoom(string roomName, bool isBossRoom, PlayerStats fighter)
     {
-        // 1. Decay intensity naturally
-        if (currentIntensity > 0)
-        {
-            currentIntensity -= intensityDecayRate * Time.deltaTime;
-            currentIntensity = Mathf.Max(0, currentIntensity);
-        }
-
-        // 2. Evaluate Band Shifts
-        EvaluateBands();
+        player = fighter;
+        roomStartTime = Time.time;
+        Room = new RoomRecord { RoomName = roomName, IsBossRoom = isBossRoom };
     }
 
-    /// <summary>
-    /// Call this from damage source triggers or player health scripts
-    /// </summary>
-    public void AddIntensity(float amount)
+    public void EndRoom()
     {
-        currentIntensity += amount;
-        currentIntensity = Mathf.Clamp(currentIntensity, 0f, 100f);
+        UpdateRoom();
+        Judge(Room);
+        Room = null;
     }
 
-    private void EvaluateBands()
-    {
-        switch (currentBand)
-        {
-            case IntensityBand.Low:
-                if (currentIntensity >= lowToMidThreshold)
-                {
-                    ChangeBand(IntensityBand.Mid);
-                }
-                break;
-
-            case IntensityBand.Mid:
-                if (currentIntensity <= midToLowThreshold)
-                {
-                    ChangeBand(IntensityBand.Low);
-                }
-                else if (currentIntensity >= midToHighThreshold)
-                {
-                    ChangeBand(IntensityBand.High);
-                }
-                break;
-
-            case IntensityBand.High:
-                if (currentIntensity <= highToMidThreshold)
-                {
-                    ChangeBand(IntensityBand.Mid);
-                }
-                break;
-        }
-    }
-
-    private void ChangeBand(IntensityBand newBand)
-    {
-        if (currentBand == newBand) return;
-
-        currentBand = newBand;
-        Debug.Log($"<color=orange>[AI Director]</color> Intensity Band shifted to: {currentBand}");
-        
-        // You would fire an event here for the spawner system to change behavior
-    }
-
-    // --- Hooks for Runtime Combat Data Updates ---
-    
     public void RecordDamageTaken(float damage)
     {
-        combatData.damageTakenInLastXSeconds += damage;
-        AddIntensity(damage * 1.5f); // taking damage causes huge intensity spikes
+        if (Room != null)
+        {
+            Room.DamageTaken += damage;
+            Room.HitsTaken++;
+        }
     }
 
-    public void RecordDamageDealt(float damage)
+    public void RecordKill()
     {
-        combatData.damageDealtInLastXSeconds += damage;
-        AddIntensity(damage * 0.5f); // dealing damage increases intensity slightly (action)
+        if (Room != null)
+        {
+            Room.Kills++;
+        }
     }
 
-    public void RecordEnemyKill()
+    /// <summary>The score of the fight so far, or of the last one.</summary>
+    public float CurrentScore()
     {
-        combatData.enemiesKilledRecently += 1;
-        AddIntensity(5f); // flat intensity bump per kill
+        if (Room == null)
+        {
+            return lastScore;
+        }
+
+        UpdateRoom();
+        return DdaScoreCalculator.Calculate(Room);
     }
 
-    // Basic GUI for debugging
-    private void OnGUI()
+    /// <summary>Chooses the difficulty of the next rooms from how this one went.</summary>
+    public void Judge(RoomRecord room)
     {
-        GUIStyle style = new GUIStyle();
-        style.fontSize = 20;
-        style.normal.textColor = Color.white;
-        
-        GUI.Label(new Rect(10, 10, 300, 30), $"AI Intensity: {currentIntensity:F1}", style);
-        GUI.Label(new Rect(10, 40, 300, 30), $"Band: {currentBand}", style);
+        DdaProfileType previous = Profile.Type;
+        lastScore = DdaScoreCalculator.Calculate(room);
+        Profile = ChooseProfile(room, lastScore, previous);
+        decisions.Add(new DdaDecision(DateTime.Now, previous, Profile.Type, Profile.Reason));
+    }
+
+    /// <summary>Makes a new enemy fit the current difficulty and floor.</summary>
+    public void Adapt(GameObject enemy)
+    {
+        foreach (IDdaAdaptiveEnemy part in enemy.GetComponentsInChildren<IDdaAdaptiveEnemy>(true))
+        {
+            part.InitializeDda(Modifiers);
+        }
+    }
+
+    private void UpdateRoom()
+    {
+        Room.Seconds = Time.time - roomStartTime;
+        Room.PlayerHealth = player.CurrentHealth;
+        Room.PlayerMaxHealth = player.MaxHealth;
+    }
+
+    // Leaving a level needs a clearer result than staying in it, so the difficulty does not flip after every room.
+    private static DdaDifficultyProfile ChooseProfile(RoomRecord room, float score, DdaProfileType previous)
+    {
+        float healthRatio = Mathf.Clamp01(room.PlayerHealth / room.PlayerMaxHealth);
+        float damageRatio = Mathf.Clamp01(room.DamageTaken / room.PlayerMaxHealth);
+        string details = FormattableString.Invariant(
+            $"score={score:0.#}, health={healthRatio * 100f:0}%, damage taken={damageRatio * 100f:0}%, hits={room.HitsTaken}.");
+
+        if (healthRatio <= AssistHealthRatio || damageRatio >= AssistDamageRatio)
+        {
+            return DdaDifficultyProfile.Assist($"Player is in danger: {details}");
+        }
+
+        if (score <= AssistEnterScore || (previous == DdaProfileType.Assist && score < AssistExitScore))
+        {
+            return DdaDifficultyProfile.Assist($"Low score: {details}");
+        }
+
+        if (score >= ChallengeEnterScore || (previous == DdaProfileType.Challenge && score >= ChallengeExitScore))
+        {
+            return DdaDifficultyProfile.Challenge($"High score: {details}");
+        }
+
+        return DdaDifficultyProfile.Balanced($"Normal score: {details}");
     }
 }

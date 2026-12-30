@@ -46,12 +46,16 @@ public class InputManager : MonoBehaviour
     public void EnableUIMap()
     {
         uiActive = true;
+        StopGameplay();
+        Controls.UI.Enable();
+    }
 
+    /// <summary>Turns off walking, fighting and opening of menus until DisableUIMap or the next scene.</summary>
+    public void StopGameplay()
+    {
         Controls.Movement.Disable();
         Controls.Combat.Disable();
         Controls.NavigateUI.Disable();
-
-        Controls.UI.Enable();
     }
 
     public void DisableUIMap()

@@ -1,255 +1,124 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>Loads the player when the game starts, and saves every minute, on quitting and on request.</summary>
 public class AutoSaveManager : MonoBehaviour
 {
-    [Header("Auto Save Settings")]
+    private const string HubScene = "GameHome";
+
     [SerializeField] private float autoSaveInterval = 60f;
-    [SerializeField] private bool enableAutoSave = true;
 
-    [Header("References")]
-    [SerializeField] private PlayerStats playerStats;
-    [SerializeField] private PlayerMoney playerMoney;
-    [SerializeField] private InventoryController inventoryController;
-    [SerializeField] private EquipmentManager equipmentManager;
-    [SerializeField] private ArmorController armorController;
+    private PlayerStats stats;
+    private PlayerMoney money;
+    private InventoryController inventory;
+    private EquipmentManager equipment;
+    private ArmorController armor;
 
-    private float autoSaveTimer = 0f;
+    private float secondsSinceSave;
+    private bool isLoaded;
+
+    private static bool IsInHub => SceneManager.GetActiveScene().name == HubScene;
 
     private void Start()
     {
-        // Tìm PlayerStats nếu chưa được gán
-        if (playerStats == null)
+        stats = FindAnyObjectByType<PlayerStats>();
+        money = stats.GetComponentInChildren<PlayerMoney>(true);
+        inventory = stats.GetComponentInChildren<InventoryController>(true);
+        equipment = stats.GetComponentInChildren<EquipmentManager>(true);
+        armor = stats.GetComponentInChildren<ArmorController>(true);
+
+        if (SaveSystem.Current.hasPlayer)
         {
-            playerStats = FindAnyObjectByType<PlayerStats>();
-            if (playerStats == null)
-            {
-                Debug.LogError("AutoSaveManager: PlayerStats not found! Please assign it in the inspector.");
-            }
+            Load(SaveSystem.Current);
+        }
+        else
+        {
+            StartNewGame();
         }
 
-        if (playerMoney == null)
-        {
-            playerMoney = FindAnyObjectByType<PlayerMoney>();
-            if (playerMoney == null)
-            {
-                Debug.LogError("AutoSaveManager: PlayerMoney not found! Please assign it in the inspector.");
-            }
-        }
-
-        if (inventoryController == null)
-        {
-            inventoryController = FindAnyObjectByType<InventoryController>();
-            if (inventoryController == null)
-            {
-                Debug.LogWarning("AutoSaveManager: InventoryController not found. Weapon loadout will not be saved.");
-            }
-        }
-
-        if (equipmentManager == null)
-        {
-            equipmentManager = FindAnyObjectByType<EquipmentManager>();
-            if (equipmentManager == null)
-            {
-                Debug.LogWarning("AutoSaveManager: EquipmentManager not found. Weapon loadout will not be saved.");
-            }
-        }
-
-        if (armorController == null)
-        {
-            armorController = FindAnyObjectByType<ArmorController>();
-            if (armorController == null)
-            {
-                Debug.LogWarning("AutoSaveManager: ArmorController not found. Weapon loadout will not be saved.");
-            }
-        }
-        LoadGame();
+        isLoaded = true;
     }
 
     private void Update()
     {
-        if (enableAutoSave)
+        secondsSinceSave += Time.deltaTime;
+        if (secondsSinceSave >= autoSaveInterval)
         {
-            autoSaveTimer += Time.deltaTime;
-
-            if (autoSaveTimer >= autoSaveInterval)
-            {
-                SaveGame();
-                autoSaveTimer = 0f;
-            }
+            Save();
         }
     }
 
     private void OnApplicationQuit()
     {
-        Debug.Log("Game đang tắt... Đang save...");
-        SaveGame();
+        Save();
     }
 
-    private void OnApplicationPause(bool pauseStatus)
+    private void OnApplicationPause(bool isPaused)
     {
-        if (pauseStatus)
+        if (isPaused)
         {
-            Debug.Log("Game bị pause... Đang save...");
-            SaveGame();
+            Save();
         }
     }
 
-    public void SaveGame()
+    /// <summary>Saves the running game. Does nothing in the main menu, where there is no player.</summary>
+    public static void SaveNow()
     {
-        //save stats
-        if (playerStats != null)
+        AutoSaveManager manager = FindAnyObjectByType<AutoSaveManager>();
+        if (manager != null)
         {
-            SaveSystem.SavePlayerStats(playerStats);
-            
+            manager.Save();
         }
-        else
-        {
-            Debug.LogError("PlayerStats không tìm thấy!");
-        }
-
-        //save money
-        if (playerMoney != null)
-        {
-            SaveSystem.SavePlayerMoney(playerMoney);
-
-        }
-        else
-        {
-            Debug.LogError("PlayerMoney không tìm thấy!");
-        }
-
-        //save inventory
-        if (inventoryController != null)
-        {
-            SaveSystem.SavePlayerSafeInventory(inventoryController.SafeInventory);
-            SaveSystem.SavePlayerDungeonInventory(inventoryController.DungeonInventory);
-        }
-        else
-        {
-            Debug.LogError("InventoryController không tìm thấy!");
-        }
-
-        //save equipment
-        SaveSystem.SavePlayerEquipment(equipmentManager, armorController);
-
-        //save player position
-        Scene activeScene = SceneManager.GetActiveScene();
-        if (activeScene.name == "GameHome")
-        {
-            var player = GameObject.FindGameObjectWithTag("Player");
-            if (player)
-            {
-                SaveSystem.SavePlayerPositionInGameHome(player);
-            }              
-        }
-
-        Debug.Log($"Game saved at {System.DateTime.Now:HH:mm:ss}");
     }
 
-    public void LoadGame()
+    private void Save()
     {
-        PlayerStatsData playerStatsData = SaveSystem.LoadPlayerStats();
-        PlayerMoneySaveData playerMoneySaveData = SaveSystem.LoadPlayerMoney();
-        SafeInventorySaveData safeInventorySaveData = SaveSystem.LoadPlayerSafeInventory();
-        DungeonInventorySaveData dungeonInventorySaveData = SaveSystem.LoadPlayerDungeonInventory();
-        EquipmentSaveData equipmentSaveData = SaveSystem.LoadPlayerEquipment();
-
-        if (playerStatsData != null)
+        // Saving before the save has been loaded would overwrite it with default values.
+        if (!isLoaded)
         {
-            //player stats
-            if (playerStats != null)
-            {
-                playerStats.LoadFromData(playerStatsData);
-                Debug.Log("player stats loaded successfully!");
-
-                //EQUIPMENT
-                if (equipmentSaveData != null)
-                {
-                    armorController.LoadArmour(equipmentSaveData);
-                    equipmentManager.LoadWeapons(equipmentSaveData);
-                    playerStats.RefreshAfterEquipmentLoad();
-                }
-            }
-            else
-            {
-                Debug.LogError("PlayerStats không tìm thấy!");
-            }           
-
+            return;
         }
 
-        if (playerMoneySaveData != null)
+        secondsSinceSave = 0f;
+
+        GameSaveData save = SaveSystem.Current;
+        save.hasPlayer = true;
+        save.stats = new PlayerStatsData(stats);
+        save.money = new PlayerMoneySaveData(money);
+        save.safeInventory = new InventorySaveData(inventory.SafeInventory);
+        save.dungeonInventory = new InventorySaveData(inventory.DungeonInventory);
+        save.equipment = new EquipmentSaveData(equipment, armor);
+
+        if (IsInHub)
         {
-            //player money
-            if (playerMoney != null)
-            {
-                playerMoney.LoadFromData(playerMoneySaveData);
-                Debug.Log("PlayerMoney loaded successfully!");
-            }
-            else
-            {
-                Debug.LogError("PlayerMoney không tìm thấy!");
-            }
+            save.hasHubPosition = true;
+            save.hubPosition = new GameHomePositionData(stats.transform.position);
         }
 
-        if(safeInventorySaveData != null)
-        {
-            //player inventory
-            if (inventoryController != null)
-            {
-                inventoryController.LoadSafeInventory(safeInventorySaveData);
-                Debug.Log("player safe inventory loaded successfully!");               
-            }
-            else
-            {
-                Debug.LogError("InventoryController không tìm thấy!");
-            }
-        }
-
-        if (dungeonInventorySaveData != null)
-        {
-            //player inventory
-            if (inventoryController != null)
-            {             
-                inventoryController.LoadDungeonInventory(dungeonInventorySaveData);
-                Debug.Log("player dungeon inventory loaded successfully!");
-            }
-            else
-            {
-                Debug.LogError("InventoryController không tìm thấy!");
-            }
-        }
-
-        //GameHome position
-        GameHomePositionData positionData = SaveSystem.LoadPlayerPositionInGameHome();
-        if (positionData != null)
-        {
-            Scene activeScene = SceneManager.GetActiveScene();
-            var player = GameObject.FindGameObjectWithTag("Player");
-            if (player && activeScene.name == "GameHome")
-            {
-                Vector3 position;
-                position.x = positionData.position[0];
-                position.y = positionData.position[1];
-                position.z = positionData.position[2];
-                player.transform.position = position;
-            }
-
-        }        
+        SaveSystem.Write();
     }
 
-    public void ManualSave()
+    private void StartNewGame()
     {
-        SaveGame();
-        autoSaveTimer = 0f;
+        inventory.ResetForNewGame();
+        money.ResetForNewGame();
+        equipment.EquipStartingWeapons();
+        stats.RestoreForHub();
     }
 
-    public static void TrySaveActiveSceneState()
+    private void Load(GameSaveData save)
     {
-        AutoSaveManager saveManager = FindAnyObjectByType<AutoSaveManager>();
-        if (saveManager != null)
+        stats.LoadFromData(save.stats);
+        armor.Load(save.equipment);
+        equipment.LoadWeapons(save.equipment);
+        stats.RefillHealthAndMana();
+
+        money.LoadFromData(save.money);
+        inventory.Load(save.safeInventory, save.dungeonInventory);
+
+        if (save.hasHubPosition && IsInHub)
         {
-            saveManager.ManualSave();
+            stats.transform.position = save.hubPosition.ToVector();
         }
     }
 }

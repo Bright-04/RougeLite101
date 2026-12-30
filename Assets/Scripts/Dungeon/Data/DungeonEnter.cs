@@ -1,20 +1,19 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>The way from the hub into a run.</summary>
 public class DungeonEnter : MonoBehaviour, IInteractable
 {
-    [SerializeField] string changeSceneName;
-
+    [SerializeField] private string changeSceneName;
 
     public void Interact(GameObject interactor)
     {
-        AutoSaveManager.TrySaveActiveSceneState();
-        Debug.Log("Change to " + changeSceneName);
+        AutoSaveManager.SaveNow();
         SceneManager.LoadScene(changeSceneName);
     }
 
     public string GetInteractionText(GameObject interactor)
     {
-        return $"[F] Enter Dungeon";
+        return $"{ActiveInput.InteractKey} Enter Dungeon";
     }
 }

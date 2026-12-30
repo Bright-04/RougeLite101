@@ -16,15 +16,15 @@ MonoBehaviour:
   <ItemId>k__BackingField: Chainmail_helmet
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Chainmail helmet
-  <Description>k__BackingField: Chainmail Helmet
-  <ItemImage>k__BackingField: {fileID: 3675355709060145139, guid: 5a47c337dac262c4396477a30a066557, type: 3}
+  <Description>k__BackingField: Chainmail helmet
+  <ItemImage>k__BackingField: {fileID: -1089616401, guid: e4a7e8f0ec6293240ad859eb79668e87, type: 3}
   modifiersData:
   - statModifier: {fileID: 11400000, guid: f1fa5a31f0a30e1418c6e63144e9b296, type: 2}
     value: 10
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
-  series: 
+  - statModifier: {fileID: 11400000, guid: 34326e805d7f3cf4d80794fb1ee272ed, type: 2}
+    value: 1
+  rarity: 1
+  <BuyPrice>k__BackingField: 250
+  <SellPrice>k__BackingField: 125
   equipmentClass: 
-  tags: []
   armorType: 0

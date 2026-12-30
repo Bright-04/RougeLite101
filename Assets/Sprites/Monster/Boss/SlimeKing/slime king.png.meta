@@ -129,7 +129,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 50
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -194,12 +194,12 @@ TextureImporter:
       name: slime king_0
       rect:
         serializedVersion: 2
-        x: 143
-        y: 174
-        width: 354
-        height: 214
+        x: 0
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -216,12 +216,12 @@ TextureImporter:
       name: slime king_1
       rect:
         serializedVersion: 2
-        x: 813
-        y: 176
-        width: 294
-        height: 222
+        x: 320
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -238,12 +238,12 @@ TextureImporter:
       name: slime king_2
       rect:
         serializedVersion: 2
-        x: 1455
-        y: 177
-        width: 290
-        height: 225
+        x: 640
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -260,12 +260,12 @@ TextureImporter:
       name: slime king_3
       rect:
         serializedVersion: 2
-        x: 2093
-        y: 178
-        width: 294
-        height: 228
+        x: 960
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -282,12 +282,12 @@ TextureImporter:
       name: slime king_4
       rect:
         serializedVersion: 2
-        x: 2734
-        y: 180
-        width: 292
-        height: 235
+        x: 1280
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -304,12 +304,12 @@ TextureImporter:
       name: slime king_5
       rect:
         serializedVersion: 2
-        x: 3373
-        y: 183
-        width: 294
-        height: 242
+        x: 1600
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -326,12 +326,12 @@ TextureImporter:
       name: slime king_6
       rect:
         serializedVersion: 2
-        x: 4013
-        y: 195
-        width: 294
-        height: 257
+        x: 1920
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -348,12 +348,12 @@ TextureImporter:
       name: slime king_7
       rect:
         serializedVersion: 2
-        x: 4653
-        y: 199
-        width: 294
-        height: 255
+        x: 2240
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -370,12 +370,12 @@ TextureImporter:
       name: slime king_8
       rect:
         serializedVersion: 2
-        x: 5293
-        y: 222
-        width: 294
-        height: 226
+        x: 2560
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -392,12 +392,12 @@ TextureImporter:
       name: slime king_9
       rect:
         serializedVersion: 2
-        x: 5934
-        y: 220
-        width: 292
-        height: 220
+        x: 2880
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -414,12 +414,12 @@ TextureImporter:
       name: slime king_10
       rect:
         serializedVersion: 2
-        x: 6575
-        y: 215
-        width: 290
-        height: 217
+        x: 3200
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -436,12 +436,12 @@ TextureImporter:
       name: slime king_11
       rect:
         serializedVersion: 2
-        x: 7215
-        y: 211
-        width: 290
-        height: 208
+        x: 3520
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -458,12 +458,12 @@ TextureImporter:
       name: slime king_12
       rect:
         serializedVersion: 2
-        x: 7855
-        y: 207
-        width: 290
-        height: 210
+        x: 0
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -480,12 +480,12 @@ TextureImporter:
       name: slime king_13
       rect:
         serializedVersion: 2
-        x: 8495
-        y: 202
-        width: 290
-        height: 214
+        x: 320
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -502,12 +502,12 @@ TextureImporter:
       name: slime king_14
       rect:
         serializedVersion: 2
-        x: 9135
-        y: 200
-        width: 290
-        height: 215
+        x: 640
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -524,12 +524,12 @@ TextureImporter:
       name: slime king_15
       rect:
         serializedVersion: 2
-        x: 9775
-        y: 195
-        width: 290
-        height: 218
+        x: 960
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -546,12 +546,12 @@ TextureImporter:
       name: slime king_16
       rect:
         serializedVersion: 2
-        x: 10415
-        y: 189
-        width: 290
-        height: 215
+        x: 1280
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -568,12 +568,12 @@ TextureImporter:
       name: slime king_17
       rect:
         serializedVersion: 2
-        x: 11055
-        y: 185
-        width: 290
-        height: 212
+        x: 1600
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -590,12 +590,12 @@ TextureImporter:
       name: slime king_18
       rect:
         serializedVersion: 2
-        x: 11695
-        y: 179
-        width: 290
-        height: 192
+        x: 1920
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -612,12 +612,12 @@ TextureImporter:
       name: slime king_19
       rect:
         serializedVersion: 2
-        x: 12335
-        y: 177
-        width: 290
-        height: 188
+        x: 2240
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -634,12 +634,12 @@ TextureImporter:
       name: slime king_20
       rect:
         serializedVersion: 2
-        x: 12975
-        y: 175
-        width: 290
-        height: 151
+        x: 2560
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -656,12 +656,12 @@ TextureImporter:
       name: slime king_21
       rect:
         serializedVersion: 2
-        x: 13615
-        y: 175
-        width: 290
-        height: 134
+        x: 2880
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -678,12 +678,12 @@ TextureImporter:
       name: slime king_22
       rect:
         serializedVersion: 2
-        x: 14253
-        y: 173
-        width: 294
-        height: 162
+        x: 3200
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -700,12 +700,12 @@ TextureImporter:
       name: slime king_23
       rect:
         serializedVersion: 2
-        x: 14892
-        y: 173
-        width: 296
-        height: 187
+        x: 3520
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -722,12 +722,12 @@ TextureImporter:
       name: slime king_24
       rect:
         serializedVersion: 2
-        x: 15531
-        y: 174
-        width: 298
-        height: 195
+        x: 0
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -744,12 +744,12 @@ TextureImporter:
       name: slime king_25
       rect:
         serializedVersion: 2
-        x: 16170
-        y: 174
-        width: 300
-        height: 204
+        x: 320
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -766,12 +766,12 @@ TextureImporter:
       name: slime king_26
       rect:
         serializedVersion: 2
-        x: 16783
-        y: 174
-        width: 354
-        height: 214
+        x: 640
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -788,7 +788,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: d53e87b8926a6f84c92ef091da0cb4f0
     internalID: 0
     vertices: []
     indices: 

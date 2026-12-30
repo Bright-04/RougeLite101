@@ -1,130 +1,67 @@
-﻿using UnityEngine;
+using TMPro;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
+/// <summary>Resume, options, and the way out: from a run to the hub, from the hub to the main menu.</summary>
 public class PauseMenu : MonoBehaviour
 {
-    [Header("UI References")]
-    public GameObject pauseCanvas;
+    private const string HubScene = "GameHome";
+    private const string MainMenuScene = "MainMenu";
 
-    [Header("Debug")]
-    [SerializeField] private bool logPauseState = false;
-   
-    private PlayerControls playerControls;
-    private bool isPaused;
+    [SerializeField] private UiWindow window;
+    [SerializeField] private UiWindow optionsWindow;
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button optionsButton;
+    [SerializeField] private Button quitButton;
+    [SerializeField] private TMP_Text quitText;
+
+    private InputAction openAction;
+
+    private static bool IsInHub => SceneManager.GetActiveScene().name == HubScene;
 
     private void Start()
     {
-        // Ẩn pause menu ban đầu
-        if (pauseCanvas != null)
-        {
-            pauseCanvas.SetActive(false);
-            isPaused = false;
-        }
-        // Đợi đến Start để đảm bảo InputManager đã Awake
-        if (InputManager.Instance == null)
-        {
-            Debug.LogError("InputManager.Instance is null! Make sure InputManager prefab exists in the scene.");
-            return;
-        }
+        resumeButton.onClick.AddListener(window.Close);
+        optionsButton.onClick.AddListener(optionsWindow.Open);
+        quitButton.onClick.AddListener(Quit);
 
-        playerControls = InputManager.Instance.Controls;
-
-        // Subscribe ESC key
-        playerControls.NavigateUI.OpenPauseMenu.performed += OnOpenPausePerformed;
+        openAction = InputManager.Instance.Controls.NavigateUI.OpenPauseMenu;
+        openAction.performed += OnOpenPressed;
     }
 
     private void OnDestroy()
     {
-        if (playerControls != null)
-            playerControls.NavigateUI.OpenPauseMenu.performed -= OnOpenPausePerformed;
+        if (openAction != null)
+        {
+            openAction.performed -= OnOpenPressed;
+        }
     }
 
-
-    private void OnOpenPausePerformed(InputAction.CallbackContext ctx)
+    private void OnOpenPressed(InputAction.CallbackContext context)
     {
-        Pause();
-    }
-
-    public void Pause()
-    {
-        if (RunResultController.Instance != null &&
-            (RunResultController.Instance.IsResultActive || RunResultController.Instance.IsRunFinished))
+        if (RunResultController.Instance != null && RunResultController.Instance.IsRunFinished)
         {
             return;
         }
 
-        if (isPaused && !InputManager.Instance.IsUIActive()) return;
-
-        isPaused = true;
-        pauseCanvas.SetActive(true);
-
-        // Disable gameplay inputs
-        InputManager.Instance.EnableUIMap();
-        
-        if (logPauseState)
-        {
-            Debug.Log("Game PAUSED");
-        }
-    }
-
-    
-    public void Resume()
-    {
-        if (!isPaused && InputManager.Instance.IsUIActive()) return;
-
-        isPaused = false;
-        pauseCanvas.SetActive(false);
-
-        // Enable gameplay inputs
-        InputManager.Instance.DisableUIMap();
-
-        if (logPauseState)
-        {
-            Debug.Log("Game RESUMED");
-        }
-    }
-
-    public void HideForSystemOverlay()
-    {
-        if (pauseCanvas == null)
-        {
-            return;
-        }
-
-        isPaused = false;
-        pauseCanvas.SetActive(false);
+        quitText.text = IsInHub ? "Main menu" : "Leave run";
+        window.Open();
     }
 
     public void Quit()
     {
-        Scene activeScene = SceneManager.GetActiveScene();
-        Resume();
-        AutoSaveManager.TrySaveActiveSceneState();
-        if (activeScene.name == "GameHome")
+        UiWindow.CloseAll();
+        if (IsInHub)
         {
-            GameManager.Instance.CleanupBeforeQuit();
-            SceneManager.LoadScene("MainMenu");
-        }
-        else if(activeScene.name == "Dungeon")
-        {
-            var player = GameObject.FindGameObjectWithTag("Player");
-            if (player)
-            {
-                player.transform.position = new Vector3(0f, 9f, 0f);
-                PlayerStats playerStats = player.GetComponent<PlayerStats>();
-                playerStats.RebuildAllBuffs();
-                SceneManager.LoadScene("GameHome");
-            }
+            AutoSaveManager.SaveNow();
+            GameManager.Instance.DestroyEverything();
+            SceneManager.LoadScene(MainMenuScene);
         }
         else
         {
-            var player = GameObject.FindGameObjectWithTag("Player");
-            if (player)
-            {
-                player.transform.position = new Vector3(0f, 9f, 0f);
-                SceneManager.LoadScene("GameHome");
-            }
+            HubReturn.Go();
         }
     }
 }

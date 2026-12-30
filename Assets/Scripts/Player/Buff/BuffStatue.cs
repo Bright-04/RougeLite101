@@ -1,42 +1,31 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
+/// <summary>Offers its blessing to the player once. The player may leave it.</summary>
 public class BuffStatue : MonoBehaviour, IInteractable
 {
     [SerializeField] private BuffSO buff;
 
-    private bool used = false;
+    private bool used;
 
     public void Interact(GameObject interactor)
     {
-        Debug.Log("Tương tác được");
-
         if (used || buff == null)
         {
-            Debug.Log("Không cộng chỉ số được");
             return;
         }
 
-        foreach (BuffModifierData modifier in buff.modifiersData)
-        {
-            if (modifier.StatModifier != null)
-            {
-                modifier.StatModifier.AffectCharacter(
-                    interactor,
-                    modifier.value
-                );
-            }
-        }
-
-        used = true;
-
-        Debug.Log("Đã nhận buff");
+        FindAnyObjectByType<BlessingWindow>().Offer(buff, () => Give(interactor));
     }
 
     public string GetInteractionText(GameObject interactor)
     {
-        if (used) return "";
+        return used || buff == null ? "" : $"{ActiveInput.InteractKey} Blessing of {buff.buffName}";
+    }
 
-        return $"[F] Receive {buff.buffName} Blessing";
+    private void Give(GameObject receiver)
+    {
+        PlayerStatModifierSO.ApplyAll(buff.modifiersData, receiver);
+        used = true;
+        AudioPlayer.Play(Sound.Blessing);
     }
 }

@@ -1,24 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
-using System;
 
-public class WeaponSlotUI : MonoBehaviour, IPointerClickHandler
+/// <summary>One weapon slot of the HUD.</summary>
+public class WeaponSlotUI : MonoBehaviour
 {
-    public EquipmentManager.WeaponSlot SlotType;
-
     [SerializeField] private Image icon;
+    [Tooltip("The bright frame around the weapon in use.")]
+    [SerializeField] private GameObject activeFrame;
 
-    public Image Icon => icon;
-
-    public event Action<WeaponSlotUI> OnRightClick;
-
-    public void OnPointerClick(PointerEventData eventData)
+    public void Show(WeaponDefinitionSO weapon, bool isActive)
     {
-        Debug.Log($"Clicked {name} - {eventData.button}");
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            OnRightClick?.Invoke(this);
-        }
+        icon.enabled = weapon != null;
+        icon.sprite = weapon != null ? weapon.ItemImage : null;
+        activeFrame.SetActive(isActive && weapon != null);
     }
 }

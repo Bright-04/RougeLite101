@@ -1,205 +1,49 @@
 using UnityEngine;
 
+/// <summary>A weapon in the player's hand. It decides when and how it attacks; the holder moves its picture.</summary>
+[RequireComponent(typeof(SpriteRenderer))]
 public abstract class Weapon : MonoBehaviour
 {
-    private const string RuntimePresetVisualName = "PresetRigSprite";
+    private float readyAt;
 
-    public float cooldown = 0.5f;
-    protected float nextUseTime = 0f;
-    protected WeaponDefinitionSO weaponDefinition;
+    public WeaponDefinitionSO Definition { get; private set; }
+    public SpriteRenderer Picture { get; private set; }
 
-    private bool capturedInitialTransform;
-    private Vector3 initialLocalPosition;
-    private Quaternion initialLocalRotation;
-    private Vector3 initialLocalScale;
-    private SpriteRenderer runtimePresetRenderer;
+    /// <summary>Degrees the tip is raised above the aim right now.</summary>
+    public virtual float Raise => Definition.Hold.RestAngle;
 
-    protected Vector3 InitialLocalPosition => initialLocalPosition;
-    protected Quaternion InitialLocalRotation => initialLocalRotation;
-    protected Vector3 InitialLocalScale => initialLocalScale;
-    public SpriteRenderer DisplayedSpriteRenderer => runtimePresetRenderer != null && runtimePresetRenderer.enabled
-        ? runtimePresetRenderer
-        : GetPrimaryRuntimeRenderer();
+    /// <summary>How far the weapon is pushed forward right now.</summary>
+    public virtual float Push => 0f;
 
-    public virtual void Initialize(WeaponDefinitionSO definition)
+    /// <summary>The direction of an attack that has begun. Moving the mouse no longer turns it.</summary>
+    public virtual Vector2? LockedAim => null;
+
+    protected WeaponHolder Holder { get; private set; }
+
+    public void Init(WeaponDefinitionSO definition, WeaponHolder holder)
     {
-        CaptureInitialTransform();
-        weaponDefinition = definition;
-        if (definition != null)
-        {
-            cooldown = definition.Cooldown;
-            ApplyDefinitionSprite(definition);
-            ApplyDefinitionTransform(definition);
-        }
+        Definition = definition;
+        Holder = holder;
+        Picture = GetComponent<SpriteRenderer>();
+        Picture.sprite = definition.ItemImage;
     }
 
-    private void ApplyDefinitionSprite(WeaponDefinitionSO definition)
+    public void Use()
     {
-        if (definition.ItemImage == null)
+        if (Time.time < readyAt)
         {
             return;
         }
 
-        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-        if (spriteRenderer == null)
-        {
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
-        }
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.sprite = definition.ItemImage;
-        }
+        readyAt = Time.time + Definition.Cooldown;
+        AudioPlayer.Play(Definition.Hold.AttackSound);
+        Attack();
     }
 
-    private void ApplyDefinitionTransform(WeaponDefinitionSO definition)
+    protected abstract void Attack();
+
+    protected HitDamage RollDamage()
     {
-        transform.localPosition = Vector3.zero;
-        transform.localRotation = Quaternion.identity;
-        transform.localScale = initialLocalScale;
+        return PlayerDamage.Weapon(Definition, GetComponentInParent<PlayerStats>());
     }
-
-    public void ConfigureRigMode(WeaponRigPointSourceMode rigMode, WeaponDefinitionSO definition)
-    {
-        CaptureInitialTransform();
-        transform.localPosition = Vector3.zero;
-        transform.localRotation = Quaternion.identity;
-        transform.localScale = Vector3.one;
-
-        if (rigMode == WeaponRigPointSourceMode.UsePresetRig)
-        {
-            EnableNeutralPresetVisual(definition);
-            return;
-        }
-
-        DisableNeutralPresetVisual();
-        transform.localScale = initialLocalScale;
-    }
-
-    private void EnableNeutralPresetVisual(WeaponDefinitionSO definition)
-    {
-        SpriteRenderer sourceRenderer = GetPrimaryRuntimeRenderer();
-        EnsureRuntimePresetRenderer();
-
-        if (runtimePresetRenderer == null)
-        {
-            return;
-        }
-
-        Transform presetTransform = runtimePresetRenderer.transform;
-        presetTransform.SetParent(GetPresetVisualParent(), false);
-        presetTransform.localPosition = Vector3.zero;
-        presetTransform.localRotation = Quaternion.identity;
-        presetTransform.localScale = Vector3.one;
-
-        runtimePresetRenderer.sprite = definition != null ? definition.ItemImage : null;
-        runtimePresetRenderer.color = sourceRenderer != null ? sourceRenderer.color : Color.white;
-        runtimePresetRenderer.sharedMaterial = sourceRenderer != null ? sourceRenderer.sharedMaterial : runtimePresetRenderer.sharedMaterial;
-        runtimePresetRenderer.sortingLayerID = sourceRenderer != null ? sourceRenderer.sortingLayerID : runtimePresetRenderer.sortingLayerID;
-        runtimePresetRenderer.sortingOrder = sourceRenderer != null ? sourceRenderer.sortingOrder : runtimePresetRenderer.sortingOrder;
-        runtimePresetRenderer.maskInteraction = sourceRenderer != null ? sourceRenderer.maskInteraction : runtimePresetRenderer.maskInteraction;
-        runtimePresetRenderer.enabled = true;
-        runtimePresetRenderer.gameObject.SetActive(true);
-
-        foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>(true))
-        {
-            if (renderer == runtimePresetRenderer)
-            {
-                continue;
-            }
-
-            renderer.enabled = false;
-        }
-    }
-
-    private void DisableNeutralPresetVisual()
-    {
-        foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>(true))
-        {
-            if (renderer == runtimePresetRenderer)
-            {
-                continue;
-            }
-
-            renderer.enabled = true;
-        }
-
-        if (runtimePresetRenderer != null)
-        {
-            runtimePresetRenderer.enabled = false;
-            runtimePresetRenderer.gameObject.SetActive(false);
-        }
-    }
-
-    private void EnsureRuntimePresetRenderer()
-    {
-        if (runtimePresetRenderer != null)
-        {
-            return;
-        }
-
-        Transform visualParent = GetPresetVisualParent();
-        Transform existing = visualParent.Find(RuntimePresetVisualName);
-        if (existing == null)
-        {
-            GameObject visualObject = new GameObject(RuntimePresetVisualName);
-            existing = visualObject.transform;
-            existing.SetParent(visualParent, false);
-        }
-
-        runtimePresetRenderer = existing.GetComponent<SpriteRenderer>();
-        if (runtimePresetRenderer == null)
-        {
-            runtimePresetRenderer = existing.gameObject.AddComponent<SpriteRenderer>();
-        }
-    }
-
-    private Transform GetPresetVisualParent()
-    {
-        return transform.parent != null ? transform.parent : transform;
-    }
-
-    private SpriteRenderer GetPrimaryRuntimeRenderer()
-    {
-        foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>(true))
-        {
-            if (renderer != null && renderer.transform.name != RuntimePresetVisualName)
-            {
-                return renderer;
-            }
-        }
-
-        return null;
-    }
-
-    protected Quaternion GetLocalRotationOffset()
-    {
-        return weaponDefinition != null ? Quaternion.Euler(weaponDefinition.LocalRotationOffset) : Quaternion.identity;
-    }
-
-    public virtual bool TryGetPoseAimDirectionOverride(out Vector2 aimDirection)
-    {
-        aimDirection = default;
-        return false;
-    }
-
-    public virtual WeaponAlignmentPose AdjustPose(WeaponAlignmentPose pose)
-    {
-        return pose;
-    }
-
-    private void CaptureInitialTransform()
-    {
-        if (capturedInitialTransform)
-        {
-            return;
-        }
-
-        initialLocalPosition = transform.localPosition;
-        initialLocalRotation = transform.localRotation;
-        initialLocalScale = transform.localScale;
-        capturedInitialTransform = true;
-    }
-
-    public abstract void Use();
 }

@@ -16,13 +16,17 @@ MonoBehaviour:
   <ItemId>k__BackingField: Diamond_boots
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Diamond boots
-  <Description>k__BackingField: Diamond Boots
-  <ItemImage>k__BackingField: {fileID: -930140748974030875, guid: 5a47c337dac262c4396477a30a066557, type: 3}
-  modifiersData: []
-  rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
-  series: 
+  <Description>k__BackingField: Diamond boots
+  <ItemImage>k__BackingField: {fileID: 522398015, guid: e4a7e8f0ec6293240ad859eb79668e87, type: 3}
+  modifiersData:
+  - statModifier: {fileID: 11400000, guid: f1fa5a31f0a30e1418c6e63144e9b296, type: 2}
+    value: 10
+  - statModifier: {fileID: 11400000, guid: 34326e805d7f3cf4d80794fb1ee272ed, type: 2}
+    value: 2
+  - statModifier: {fileID: 11400000, guid: 3ec0cd40a30ee194892f994f0aa13881, type: 2}
+    value: 0.5
+  rarity: 3
+  <BuyPrice>k__BackingField: 1500
+  <SellPrice>k__BackingField: 750
   equipmentClass: 
-  tags: []
   armorType: 3

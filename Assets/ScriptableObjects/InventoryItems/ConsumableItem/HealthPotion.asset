@@ -14,13 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConsumableItemSO
   <IsStackable>k__BackingField: 1
   <ItemId>k__BackingField: health_potion
+  formerIds: []
   <MaxStackSize>k__BackingField: 99
   <Name>k__BackingField: Health Potion
-  <Description>k__BackingField: A magic potion that restored your health
+  <Description>k__BackingField: Tastes of berries.
   <ItemImage>k__BackingField: {fileID: -300646117, guid: b25d1bfa6231f1d428f133746690c82f, type: 3}
   modifiersData:
   - statModifier: {fileID: 11400000, guid: ea52f68857758b2438c606069dac8421, type: 2}
-    value: 10
+    value: 50
   rarity: 0
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  <BuyPrice>k__BackingField: 50
+  <SellPrice>k__BackingField: 25

@@ -1,0 +1,437 @@
+fileFormatVersion: 2
+guid: 698492a9d7804544bbdaf85706435685
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7595259508712100334
+    second: Bnny_Death_0
+  - first:
+      213: -2510787189369691430
+    second: Bnny_Death_1
+  - first:
+      213: -44969020446653794
+    second: Bnny_Death_2
+  - first:
+      213: 4340804177817477840
+    second: Bnny_Death_3
+  - first:
+      213: -6702865529112423444
+    second: Bnny_Death_4
+  - first:
+      213: -3587203582085439919
+    second: Bnny_Death_5
+  - first:
+      213: -338495469267998998
+    second: Bnny_Death_6
+  - first:
+      213: -3256178942393530465
+    second: Bnny_Death_7
+  - first:
+      213: -148528204224083081
+    second: Bnny_Death_8
+  - first:
+      213: -1763930824270948041
+    second: Bnny_Death_9
+  - first:
+      213: 7519534389308517999
+    second: Bnny_Death_10
+  - first:
+      213: -5735416701412928643
+    second: Bnny_Death_11
+  - first:
+      213: -3998514256540899637
+    second: Bnny_Death_12
+  - first:
+      213: -1065068933889536613
+    second: Bnny_Death_13
+  - first:
+      213: 1792738317607911402
+    second: Bnny_Death_14
+  - first:
+      213: 3944875427235724353
+    second: Bnny_Death_15
+  - first:
+      213: -1400619764013416026
+    second: Bnny_Death_16
+  - first:
+      213: 2793153482294557072
+    second: Bnny_Death_17
+  - first:
+      213: -5238313584186702730
+    second: Bnny_Death_18
+  - first:
+      213: -4913557967934414787
+    second: Bnny_Death_19
+  - first:
+      213: -8917401957484699846
+    second: Bnny_Death_20
+  - first:
+      213: 7917106230937085179
+    second: Bnny_Death_21
+  - first:
+      213: -4073222435872158616
+    second: Bnny_Death_22
+  - first:
+      213: 2963085118661699798
+    second: Bnny_Death_23
+  - first:
+      213: -1152183024612082955
+    second: Bnny_Death_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bnny_Death_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fccf4c6e9d07e67458241bd768bab85c
+      internalID: -7595259508712100334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_1
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7628c4ad358071a459278846df19a611
+      internalID: -2510787189369691430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_2
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edd1311b99c68df4b95f5583af6a74e8
+      internalID: -44969020446653794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_3
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b299fad133a101248b855a2d3369bea1
+      internalID: 4340804177817477840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_4
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 214edef056ca2ca4baf6b0acdc9c0375
+      internalID: -6702865529112423444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_5
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 378f07df337ab5a4c85c3f9c1dd4796e
+      internalID: -3587203582085439919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_6
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f9b8b147e20c14b96cb6c7bb043d51
+      internalID: -338495469267998998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_7
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbf2ef06b112b0948bdb0209c5659c21
+      internalID: -3256178942393530465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_8
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ff3df289d180645bdb0cfcfaa6a79a
+      internalID: -148528204224083081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bnny_Death_9
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 0
+        width: 141
+        height: 125
+      alignment: 9
+      pivot: {x: 0.1986, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7318078a9bf64ad47b0ac8fe7f92a988
+      internalID: -1763930824270948041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 11b6137a465130c4184df8658e58dc9d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bnny_Death_0: -7595259508712100334
+      Bnny_Death_1: -2510787189369691430
+      Bnny_Death_10: 7519534389308517999
+      Bnny_Death_11: -5735416701412928643
+      Bnny_Death_12: -3998514256540899637
+      Bnny_Death_13: -1065068933889536613
+      Bnny_Death_14: 1792738317607911402
+      Bnny_Death_15: 3944875427235724353
+      Bnny_Death_16: -1400619764013416026
+      Bnny_Death_17: 2793153482294557072
+      Bnny_Death_18: -5238313584186702730
+      Bnny_Death_19: -4913557967934414787
+      Bnny_Death_2: -44969020446653794
+      Bnny_Death_20: -8917401957484699846
+      Bnny_Death_21: 7917106230937085179
+      Bnny_Death_22: -4073222435872158616
+      Bnny_Death_23: 2963085118661699798
+      Bnny_Death_24: -1152183024612082955
+      Bnny_Death_3: 4340804177817477840
+      Bnny_Death_4: -6702865529112423444
+      Bnny_Death_5: -3587203582085439919
+      Bnny_Death_6: -338495469267998998
+      Bnny_Death_7: -3256178942393530465
+      Bnny_Death_8: -148528204224083081
+      Bnny_Death_9: -1763930824270948041
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

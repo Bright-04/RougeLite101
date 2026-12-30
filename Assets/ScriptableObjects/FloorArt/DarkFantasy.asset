@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93913fdf05e8ee74d83de47711f1e9f2, type: 3}
+  m_Name: DarkFantasy
+  m_EditorClassIdentifier: Assembly-CSharp::FloorArtSO
+  ground:
+  - {fileID: 626799483, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: -1541056760, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1695321232, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: -1103118991, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1231557270, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1300957868, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 167044849, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 539431501, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1660790685, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1734960024, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 2138750549, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: -2013268181, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  details:
+  - {fileID: -286044316, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 525109767, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 421688353, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  detailChance: 0.015
+  walls:
+  - part: 0
+    sprites:
+    - {fileID: -1707561938, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: -1486755435, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: 1523820965, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: 118635864, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 1
+    sprites:
+    - {fileID: 413363692, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: -1257865073, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: 1147020204, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: 1810923726, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 2
+    sprites:
+    - {fileID: -1460448639, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: 1748555135, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: 977880145, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 3
+    sprites:
+    - {fileID: -346007627, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: -354038952, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    - {fileID: -296795430, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 4
+    sprites:
+    - {fileID: -240791014, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 5
+    sprites:
+    - {fileID: -898140230, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 6
+    sprites:
+    - {fileID: -84873533, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 7
+    sprites:
+    - {fileID: -3008348, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 8
+    sprites:
+    - {fileID: -1470448787, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 9
+    sprites:
+    - {fileID: -894591386, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 10
+    sprites:
+    - {fileID: -1636164426, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - part: 11
+    sprites:
+    - {fileID: -604675191, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  upperWall:
+  - {fileID: 1454678900, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 919482429, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1754013561, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1655723813, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  door: {fileID: 1512535128, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  obstacles:
+  - sprite: {fileID: -1386496281, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    size: {x: 2, y: 2}
+    shadow: {fileID: 937636785, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
+  - sprite: {fileID: -1850127219, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    size: {x: 2, y: 2}
+    shadow: {fileID: 959189940, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
+  pillar:
+    sprite: {fileID: -1224491575, guid: 815f284c8406097408e3cd91588def92, type: 3}
+    size: {x: 2, y: 2}
+    shadow: {fileID: -446260487, guid: 6d0fb67b5cd2b154ebe03af038f801d5, type: 3}
+  outsideColor: {r: 0.14509805, g: 0.07450981, b: 0.101960786, a: 1}
+  outsideObjects: []
+  rock:
+  - {fileID: -1861211473, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: -19066282, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 1571447109, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  - {fileID: 911294154, guid: 815f284c8406097408e3cd91588def92, type: 3}
+  groundTint: {r: 0.84, g: 0.82, b: 0.92, a: 1}
+  playerLamp:
+    color: {r: 1, g: 0.78, b: 0.5, a: 1}
+    intensity: 0.5
+    radius: 9
+  torch: {fileID: 1665639113, guid: b25d1bfa6231f1d428f133746690c82f, type: 3}
+  torchLamp:
+    color: {r: 1, g: 0.6, b: 0.3, a: 1}
+    intensity: 1.5
+    radius: 6
+  air:
+    color: {r: 1, g: 0.55, b: 0.3, a: 0.8}
+    perSecond: 7
+    drift: {x: 0.1, y: 0.6}

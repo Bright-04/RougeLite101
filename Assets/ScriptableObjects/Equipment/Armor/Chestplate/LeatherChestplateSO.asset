@@ -16,13 +16,13 @@ MonoBehaviour:
   <ItemId>k__BackingField: Leather_chestplate
   <MaxStackSize>k__BackingField: 1
   <Name>k__BackingField: Leather chestplate
-  <Description>k__BackingField: Leather Chestplate
-  <ItemImage>k__BackingField: {fileID: -4406594798227693872, guid: 5a47c337dac262c4396477a30a066557, type: 3}
-  modifiersData: []
+  <Description>k__BackingField: Leather chestplate
+  <ItemImage>k__BackingField: {fileID: -1735519500, guid: e4a7e8f0ec6293240ad859eb79668e87, type: 3}
+  modifiersData:
+  - statModifier: {fileID: 11400000, guid: f1fa5a31f0a30e1418c6e63144e9b296, type: 2}
+    value: 10
   rarity: 0
   <BuyPrice>k__BackingField: 100
   <SellPrice>k__BackingField: 50
-  series: 
   equipmentClass: 
-  tags: []
   armorType: 1
